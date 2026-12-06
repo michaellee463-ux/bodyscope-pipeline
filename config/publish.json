@@ -1,8 +1,8 @@
 {
  "channel": "BodyScope",
  "owner": "Hutch Media LLC",
- "live": false,
- "live_note": "Set to true only after Michael has approved the first video and the BodyScope YouTube + TikTok accounts are connected to their own Metricool brand. While false, the daily task builds the video, commits it and reports, but posts nothing.",
+ "live": true,
+ "live_note": "Live from 2026-12-06 (Michael approved). YouTube only until BodyScope TikTok exists.",
  "service": "metricool",
  "post_time_et": "16:00",
  "timezone": "America/New_York",
