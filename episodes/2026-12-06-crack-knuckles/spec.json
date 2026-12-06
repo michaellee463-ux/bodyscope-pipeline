@@ -1,0 +1,823 @@
+{
+ "slug": "2026-12-06-crack-knuckles",
+ "series": "One-off",
+ "topic": "What happens when you crack your knuckles (Unger's one-hand 50-year experiment; synovial fluid, pressure drop, gas cavity; 20-minute refractory; MRI vs 2018 model debate; 215-person and 300-patient studies)",
+ "using_vidiq": "Using vidIQ: credits are 0 until Dec 22, 2026, so no lookups ran; the channel has no posts yet, so Metricool has no BodyScope data. Chosen from the Nov 28 vidIQ study (plain body questions win; the first two made videos were both digestive journeys, so this one varies the lane) and a web check showing knuckle-cracking simulations still draw press coverage in 2026. Hook: a doctor's one-hand, 50-year experiment, result held to the end.",
+ "sentences": [
+  {
+   "say": "One doctor cracked the knuckles on only his left hand, for fifty years.",
+   "caption": "One doctor | cracked the knuckles | on only his | *left hand,* | for *50 years.*",
+   "shot": "hands",
+   "kind": "hook"
+  },
+  {
+   "say": "Which hand, if either, do you think got arthritis?",
+   "caption": "Which hand, | if either, | do you think | got *arthritis?*",
+   "shot": "hands",
+   "kind": "question"
+  },
+  {
+   "say": "Hold that guess, because scientists still argue about what makes the pop.",
+   "caption": "Hold that guess, | because scientists | *still argue* | about what makes | *the pop.*",
+   "shot": "knuckles",
+   "kind": "reveal"
+  },
+  {
+   "say": "Your knuckles are joints, where hand bones meet finger bones.",
+   "caption": "Your knuckles | are *joints,* | where *hand bones* | meet *finger bones.*",
+   "shot": "knuckles"
+  },
+  {
+   "say": "A capsule wraps each joint, filled with synovial fluid that holds dissolved gas.",
+   "caption": "A *capsule* wraps | each joint, | filled with | *synovial fluid* | that holds | *dissolved gas.*",
+   "shot": "joint"
+  },
+  {
+   "say": "When the bones are pulled apart, their surfaces resist, then suddenly sepperate.",
+   "caption": "When the bones | are *pulled apart,* | their surfaces | *resist,* then | *suddenly separate.*",
+   "shot": "joint",
+   "cam": {
+    "z": [
+     1.15,
+     1.35
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "Pressure in the fluid drops, and dissolved gas comes out as a bubble.",
+   "caption": "Pressure in | the fluid *drops,* | and dissolved gas | comes out | as a *bubble.*",
+   "shot": "joint",
+   "cam": {
+    "z": [
+     1.35,
+     1.6
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "And that knuckle cannot crack again for about twenty minutes.",
+   "caption": "And that knuckle | *cannot crack* again | for about | *20 minutes.*",
+   "shot": "knuckles"
+  },
+  {
+   "say": "In an MRI video of one person's ten knuckles, the bubble formed right at the pop, and was still there afterward.",
+   "caption": "In an *MRI video* | of one person's | *10 knuckles,* | the bubble *formed* | right at the pop, | and was | *still there* afterward.",
+   "shot": "joint"
+  },
+  {
+   "say": "But a later math model says the sound fits that bubble partly collapsing.",
+   "caption": "But a later | *math model* says | the sound fits | that bubble | *partly collapsing.*",
+   "shot": "joint",
+   "cam": {
+    "z": [
+     1.1,
+     1.3
+    ],
+    "c0": [
+     0.5,
+     0.48
+    ]
+   }
+  },
+  {
+   "say": "So the source of the sound is still debated.",
+   "caption": "So the source | of the sound | is *still debated.*",
+   "shot": "joint",
+   "cam": {
+    "z": [
+     1.3,
+     1.0
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "Which of the doctor's hands, if either, got arthritis?",
+   "caption": "Which of the | doctor's hands, | if either, | got *arthritis?*",
+   "shot": "hands",
+   "kind": "question"
+  },
+  {
+   "say": "Neither one, he reported, with no apparent difference between them.",
+   "caption": "*Neither one,* | he reported, | with *no apparent* | *difference* between them.",
+   "shot": "hands",
+   "kind": "reveal",
+   "cam": {
+    "z": [
+     1.0,
+     1.1
+    ],
+    "c0": [
+     0.5,
+     0.6
+    ]
+   }
+  },
+  {
+   "say": "But one man is an anecdote, not proof.",
+   "caption": "But *one man* | is an *anecdote,* | not proof.",
+   "shot": "hands"
+  },
+  {
+   "say": "A study of two hundred fifteen people found no link to osteo-arthritis in the hand.",
+   "caption": "A study of | *215 people* | found *no link* | to *osteoarthritis* | in the hand.",
+   "shot": "knuckles"
+  },
+  {
+   "say": "An older study of three hundred patients agreed, but linked habitual cracking to hand swelling and a weaker grip.",
+   "caption": "An older study | of *300 patients* | agreed, but linked | habitual cracking | to *hand swelling* | and a | *weaker grip.*",
+   "shot": "hands"
+  },
+  {
+   "say": "A link like that is not proof of cause.",
+   "caption": "A link like that | is *not proof* | of cause.",
+   "shot": "body"
+  },
+  {
+   "say": "Follow BodyScope for more.",
+   "caption": "Follow *BodyScope* | for more.",
+   "shot": "body"
+  }
+ ],
+ "shots": {
+  "hands": {
+   "organs": [
+    "re:^(First|Second|Third|Fourth|Fifth) metacarpal bone\\.(l|r)$|^(Proximal|Middle|Distal) phalanx of (first|second|third|fourth|fifth) finger of hand\\.(l|r)$"
+   ],
+   "glow": [
+    "re:^(First|Second|Third|Fourth|Fifth) metacarpal bone\\.l$|^(Proximal|Middle|Distal) phalanx of (first|second|third|fourth|fifth) finger of hand\\.l$"
+   ],
+   "frame": {
+    "on": [
+     "Third metacarpal bone.l",
+     "Third metacarpal bone.r",
+     "Distal phalanx of third finger of hand.l",
+     "Distal phalanx of third finger of hand.r",
+     "Body of sternum"
+    ],
+    "margin": 1.9
+   },
+   "anchors": {
+    "lefthand": "center:Third metacarpal bone.l",
+    "righthand": "center:Third metacarpal bone.r"
+   },
+   "colors": {
+    "metacarpal|phalanx": [
+     0.95,
+     0.88,
+     0.72
+    ]
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "c0": [
+     0.5,
+     0.58
+    ],
+    "c1": [
+     0.5,
+     0.6
+    ]
+   }
+  },
+  "knuckles": {
+   "organs": [
+    "re:^(First|Second|Third|Fourth|Fifth) metacarpal bone\\.l$|^(Proximal|Middle|Distal) phalanx of (first|second|third|fourth|fifth) finger of hand\\.l$"
+   ],
+   "see": [
+    "Articular capsules of metacarpophalangeal joints.l"
+   ],
+   "glow": [
+    "Articular capsules of metacarpophalangeal joints.l"
+   ],
+   "frame": {
+    "on": [
+     "Second metacarpal bone.l",
+     "Fifth metacarpal bone.l",
+     "Proximal phalanx of third finger of hand.l",
+     "Proximal phalanx of fifth finger of hand.l"
+    ],
+    "margin": 1.15
+   },
+   "anchors": {
+    "meta": "center:Third metacarpal bone.l",
+    "phal": "center:Proximal phalanx of third finger of hand.l",
+    "j3": "bottom:Third metacarpal bone.l"
+   },
+   "colors": {
+    "metacarpal|phalanx": [
+     0.95,
+     0.88,
+     0.72
+    ],
+    "capsule": [
+     0.45,
+     0.85,
+     1.0
+    ]
+   },
+   "see_alpha": 0.45,
+   "cam": {
+    "z": [
+     1.0,
+     1.15
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.55
+    ]
+   }
+  },
+  "joint": {
+   "organs": [
+    "Third metacarpal bone.l",
+    "Proximal phalanx of third finger of hand.l"
+   ],
+   "see": [
+    "Articular capsules of metacarpophalangeal joints.l"
+   ],
+   "glow": [
+    "Articular capsules of metacarpophalangeal joints.l"
+   ],
+   "frame": {
+    "on": [
+     "Third metacarpal bone.l",
+     "Proximal phalanx of third finger of hand.l"
+    ],
+    "margin": 0.75,
+    "shift_up": 0.0
+   },
+   "anchors": {
+    "joint": "bottom:Third metacarpal bone.l",
+    "tip": "bottom:Proximal phalanx of third finger of hand.l"
+   },
+   "paths": {
+    "pull": [
+     "bottom:Third metacarpal bone.l",
+     "bottom:Proximal phalanx of third finger of hand.l"
+    ]
+   },
+   "colors": {
+    "metacarpal|phalanx": [
+     0.95,
+     0.88,
+     0.72
+    ],
+    "capsule": [
+     0.45,
+     0.85,
+     1.0
+    ]
+   },
+   "see_alpha": 0.4,
+   "cam": {
+    "z": [
+     1.0,
+     1.2
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "body": {
+   "organs": [
+    "re:^(First|Second|Third|Fourth|Fifth) metacarpal bone\\.(l|r)$|^(Proximal|Middle|Distal) phalanx of (first|second|third|fourth|fifth) finger of hand\\.(l|r)$"
+   ],
+   "glow": [
+    "re:^(First|Second|Third|Fourth|Fifth) metacarpal bone\\.(l|r)$|^(Proximal|Middle|Distal) phalanx of (first|second|third|fourth|fifth) finger of hand\\.(l|r)$"
+   ],
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Distal phalanx of third finger of hand.l",
+     "Distal phalanx of third finger of hand.r"
+    ],
+    "margin": 1.05
+   },
+   "colors": {
+    "metacarpal|phalanx": [
+     0.95,
+     0.88,
+     0.72
+    ]
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "c0": [
+     0.5,
+     0.45
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "fx": [
+  {
+   "type": "title",
+   "span": [
+    0,
+    1
+   ],
+   "text": "ONE HAND.\n*50 YEARS.*",
+   "fade_in": 0
+  },
+  {
+   "type": "pulse",
+   "span": [
+    0,
+    1
+   ],
+   "strength": 0.8,
+   "period": 1.2
+  },
+  {
+   "type": "label",
+   "span": [
+    0,
+    0
+   ],
+   "anchor": "lefthand",
+   "text": "LEFT HAND: *CRACKED*",
+   "dx": -120,
+   "dy": -260,
+   "t0": 0.3
+  },
+  {
+   "type": "label",
+   "span": [
+    1,
+    1
+   ],
+   "anchor": "righthand",
+   "text": "RIGHT HAND: *THE CONTROL*",
+   "dx": 120,
+   "dy": -260,
+   "t0": 0.1
+  },
+  {
+   "type": "pulse",
+   "span": [
+    2,
+    3
+   ],
+   "strength": 0.6,
+   "period": 1.4
+  },
+  {
+   "type": "label",
+   "span": [
+    3,
+    3
+   ],
+   "anchor": "meta",
+   "text": "HAND BONE",
+   "dx": -260,
+   "dy": -120,
+   "t0": 0.2
+  },
+  {
+   "type": "label",
+   "span": [
+    3,
+    3
+   ],
+   "anchor": "phal",
+   "text": "FINGER BONE",
+   "dx": -260,
+   "dy": 120,
+   "t0": 0.7
+  },
+  {
+   "type": "pulse",
+   "span": [
+    4,
+    4
+   ],
+   "strength": 0.9,
+   "period": 1.0
+  },
+  {
+   "type": "label",
+   "span": [
+    4,
+    4
+   ],
+   "anchor": "joint",
+   "text": "*SYNOVIAL FLUID*\n+ DISSOLVED GAS",
+   "dx": -250,
+   "dy": -300,
+   "t0": 0.4
+  },
+  {
+   "type": "stream",
+   "span": [
+    5,
+    5
+   ],
+   "path": "pull",
+   "n": 14,
+   "period": 1.2,
+   "grow": 0.3,
+   "size": 12,
+   "color": [
+    150,
+    230,
+    255
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    5,
+    5
+   ],
+   "anchor": "tip",
+   "text": "PULLED *APART*",
+   "dx": -240,
+   "dy": 160,
+   "t0": 0.2
+  },
+  {
+   "type": "burst",
+   "span": [
+    6,
+    6
+   ],
+   "anchor": "joint",
+   "radius": 110,
+   "n": 34,
+   "size": 16,
+   "t0": 0.35,
+   "color": [
+    230,
+    250,
+    255
+   ]
+  },
+  {
+   "type": "spot",
+   "span": [
+    6,
+    6
+   ],
+   "anchors": [
+    "joint"
+   ],
+   "size": 60,
+   "t0": 0.4,
+   "color": [
+    230,
+    250,
+    255
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    6,
+    6
+   ],
+   "anchor": "joint",
+   "text": "PRESSURE DROPS:\n*GAS BUBBLE* FORMS",
+   "dx": -260,
+   "dy": -320,
+   "t0": 0.5
+  },
+  {
+   "type": "spot",
+   "span": [
+    7,
+    7
+   ],
+   "anchors": [
+    "j3"
+   ],
+   "size": 55,
+   "color": [
+    255,
+    205,
+    70
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    7,
+    7
+   ],
+   "anchor": "j3",
+   "text": "CAN'T CRACK AGAIN:\n*ABOUT 20 MIN*",
+   "dx": -250,
+   "dy": -330,
+   "t0": 0.4
+  },
+  {
+   "type": "spot",
+   "span": [
+    8,
+    8
+   ],
+   "anchors": [
+    "joint"
+   ],
+   "size": 60,
+   "color": [
+    230,
+    250,
+    255
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    8,
+    8
+   ],
+   "anchor": "joint",
+   "text": "MRI STUDY: BUBBLE\n*FORMS* AT THE POP",
+   "dx": -260,
+   "dy": -320,
+   "t0": 0.4
+  },
+  {
+   "type": "burst",
+   "span": [
+    9,
+    9
+   ],
+   "anchor": "joint",
+   "radius": 70,
+   "n": 22,
+   "size": 12,
+   "t0": 0.6,
+   "color": [
+    230,
+    250,
+    255
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    9,
+    9
+   ],
+   "anchor": "joint",
+   "text": "2018 MODEL: *PARTIAL\nCOLLAPSE* FITS THE SOUND",
+   "dx": -260,
+   "dy": -320,
+   "t0": 0.3
+  },
+  {
+   "type": "pulse",
+   "span": [
+    10,
+    10
+   ],
+   "strength": 0.6,
+   "period": 1.0
+  },
+  {
+   "type": "label",
+   "span": [
+    10,
+    10
+   ],
+   "anchor": "joint",
+   "text": "60+ YEARS OF RESEARCH:\n*STILL DEBATED*",
+   "dx": -260,
+   "dy": -320,
+   "t0": 0.2
+  },
+  {
+   "type": "pulse",
+   "span": [
+    11,
+    13
+   ],
+   "strength": 0.8,
+   "period": 1.3
+  },
+  {
+   "type": "label",
+   "span": [
+    11,
+    11
+   ],
+   "anchor": "lefthand",
+   "text": "CRACKED AT LEAST\n*36,500* TIMES",
+   "dx": -120,
+   "dy": -280,
+   "t0": 0.2
+  },
+  {
+   "type": "label",
+   "span": [
+    12,
+    12
+   ],
+   "anchor": "lefthand",
+   "text": "NO ARTHRITIS IN\n*EITHER* HAND",
+   "dx": -120,
+   "dy": -280,
+   "t0": 0.3
+  },
+  {
+   "type": "label",
+   "span": [
+    13,
+    13
+   ],
+   "anchor": "righthand",
+   "text": "ONE PERSON =\n*ANECDOTE*",
+   "dx": 120,
+   "dy": -280,
+   "t0": 0.2
+  },
+  {
+   "type": "pulse",
+   "span": [
+    14,
+    14
+   ],
+   "strength": 0.5,
+   "period": 1.6
+  },
+  {
+   "type": "label",
+   "span": [
+    14,
+    14
+   ],
+   "anchor": "meta",
+   "text": "215 PEOPLE: *NO LINK*\nTO HAND OSTEOARTHRITIS",
+   "dx": -200,
+   "dy": -330,
+   "t0": 0.4
+  },
+  {
+   "type": "label",
+   "span": [
+    15,
+    15
+   ],
+   "anchor": "lefthand",
+   "text": "300 PATIENTS: CRACKERS HAD MORE\n*SWELLING*, WEAKER *GRIP*",
+   "dx": -150,
+   "dy": -300,
+   "t0": 0.6
+  },
+  {
+   "type": "pulse",
+   "span": [
+    16,
+    16
+   ],
+   "strength": 0.6,
+   "period": 1.2
+  },
+  {
+   "type": "endcard",
+   "span": [
+    17,
+    17
+   ],
+   "text": "FOLLOW *BODYSCOPE*",
+   "credit": "3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0"
+  }
+ ],
+ "calc": [
+  {
+   "id": "cracks_50y",
+   "what": "50 years x 365 days x twice a day",
+   "expr": "50 * 365 * 2",
+   "equals": 36500
+  }
+ ],
+ "facts": [
+  {
+   "claim": "A doctor (Unger) cracked only his left hand's knuckles at least twice a day for 50 years; the right hand was the control.",
+   "source": "Gaetano, letter, J Rheumatol 2009;36(11):2624, summarising Unger, Arthritis Rheum 1998",
+   "url": "https://www.jrheum.org/content/jrheum/36/11/2624.1.full.pdf",
+   "quote": "For 50 years, a rheumatologist, Dr. Donald Unger, cracked the knuckles of his left hand at least twice a day... and left those on the right as a control."
+  },
+  {
+   "claim": "Left hand cracked at least 36,500 times; no arthritis in either hand, no apparent difference.",
+   "source": "Gaetano 2009 (J Rheumatol)",
+   "url": "https://www.jrheum.org/content/jrheum/36/11/2624.1.full.pdf",
+   "quote": "After 50 years, the knuckles on the left were cracked at least 36,500 times... There was no arthritis in either hand, and no apparent differences between the 2 hands after 50 years."
+  },
+  {
+   "claim": "Knuckles are the MCP joints between metacarpal bones and finger bones; synovial fluid fills the space inside the joint; the joint has a fibrous capsule.",
+   "source": "Chandran Suja & Barakat, Sci Rep 2018 (PMC5876406)",
+   "url": "https://doi.org/10.1038/s41598-018-22664-4",
+   "quote": "The MCP joint is the joint between the metacarpal bones and the phalanges of the fingers, more commonly referred to as the knuckles. ... The synovial fluid is a viscous and non-Newtonian fluid that occupies the space inside the joint. ... the fibrous capsule about the joint"
+  },
+  {
+   "claim": "Surfaces resist separation then separate rapidly; pressure drop lets dissolved gas come out of solution as a cavity.",
+   "source": "Kawchuk et al., PLoS One 2015 (PMC4398549)",
+   "url": "https://doi.org/10.1371/journal.pone.0119470",
+   "quote": "With a greater distraction force, the surfaces resist separation until a critical point after which they separate rapidly. ... The resulting drop in synovial pressure allows dissolved gas to come out of solution"
+  },
+  {
+   "claim": "About 20 minutes before the same joint can crack again.",
+   "source": "Kawchuk 2015; Chandran Suja 2018",
+   "url": "https://doi.org/10.1038/s41598-018-22664-4",
+   "quote": "joints once cracked cannot be cracked again for approximately 20 minutes"
+  },
+  {
+   "claim": "MRI of ten knuckles of one person: cavity formed at the pop and remained visible.",
+   "source": "Kawchuk et al., PLoS One 2015",
+   "url": "https://doi.org/10.1371/journal.pone.0119470",
+   "quote": "Ten MCP joints from a single participant were studied ... rapid cavity inception at the time of joint separation and sound production after which the resulting cavity remained visible."
+  },
+  {
+   "claim": "2018 model: partial collapse of the bubble fits the sound; source still debated after 60+ years.",
+   "source": "Chandran Suja & Barakat, Sci Rep 2018",
+   "url": "https://doi.org/10.1038/s41598-018-22664-4",
+   "quote": "Despite over sixty years of research, the source of the knuckle cracking sound continues to be debated ... only a partial collapse of the bubble is needed to replicate the experimentally observed acoustic spectra"
+  },
+  {
+   "claim": "215 respondents: knuckle cracking not a risk factor for hand osteoarthritis.",
+   "source": "deWeber et al., J Am Board Fam Med 2011",
+   "url": "https://doi.org/10.3122/jabfm.2011.02.100156",
+   "quote": "The prevalence of KC among 215 respondents ... A history of habitual KC-including the total duration and total cumulative exposure-does not seem to be a risk factor for hand OA."
+  },
+  {
+   "claim": "300 patients: no more hand arthritis, but habitual crackers more likely to have hand swelling and lower grip strength.",
+   "source": "Castellanos & Axelrod, Ann Rheum Dis 1990",
+   "url": "https://doi.org/10.1136/ard.49.5.308",
+   "quote": "300 consecutive patients aged 45 years or above ... There was no increased preponderance of arthritis of the hand in either group; however, habitual knuckle crackers were more likely to have hand swelling and lower grip strength."
+  }
+ ],
+ "thumbnail": {
+  "shot": "knuckles",
+  "top": "ONE HAND",
+  "bottom": "*50 YEARS*",
+  "zoom": 1.1,
+  "center": [
+   0.5,
+   0.5
+  ]
+ },
+ "metadata": {
+  "youtube_title": "What Happens When You Crack Your Knuckles? 👊 A Doctor Cracked Only One Hand for 50 Years",
+  "youtube_tags": [
+   "what happens when you crack your knuckles",
+   "cracking knuckles",
+   "why do knuckles crack",
+   "does cracking knuckles cause arthritis",
+   "knuckle cracking sound",
+   "synovial fluid",
+   "human body",
+   "anatomy",
+   "3d animation",
+   "bodyscope"
+  ],
+  "hashtags": [
+   "#shorts",
+   "#humanbody",
+   "#anatomy",
+   "#3danimation",
+   "#science",
+   "#howitworks",
+   "#knuckles",
+   "#joints",
+   "#didyouknow",
+   "#bodyscope"
+  ],
+  "description": "One doctor cracked the knuckles of only his left hand, at least twice a day, for 50 years, and kept his right hand as the control. That is at least 36,500 times. His result: no arthritis in either hand and no apparent difference between the two. He is one person, so this is an anecdote, not proof.\n\nWhat happens inside: each knuckle is a joint where a hand bone meets a finger bone, wrapped in a capsule and filled with synovial fluid that holds dissolved gas. When the bones are pulled apart, the joint surfaces resist, then separate rapidly. The pressure in the fluid drops and dissolved gas comes out of solution as a bubble (a cavity). After a crack, that joint cannot crack again for approximately 20 minutes.\n\nWhat makes the sound is still debated. In real-time MRI of one person's 10 knuckle joints (2015), the cavity appeared at the moment of the crack and was still visible afterwards; each crack was over within one frame of the scan, less than 310 milliseconds. A 2018 mathematical model found that a partial collapse of the bubble fits the sound, and that would still leave a bubble behind. Its authors wrote that after more than 60 years of research the source of the sound was still debated.\n\nLarger studies: a 2011 study of 215 people aged 50 to 89 concluded that a history of habitual knuckle cracking does not seem to be a risk factor for hand osteoarthritis. A 1990 study of 300 patients aged 45 or older also found no extra arthritis of the hand, but its habitual knuckle crackers were more likely to have hand swelling and lower grip strength. That is an association in one study, not proof of cause.\n\nDo you crack your knuckles? 👇\n\n#shorts #humanbody #anatomy #3danimation #science #howitworks #knuckles #joints #didyouknow #bodyscope\n\nSources:\n• Unger DL, Does knuckle cracking lead to arthritis of the fingers?, Arthritis Rheum 1998 (PubMed 9588755), https://doi.org/10.1002/1529-0131(199805)41:5%3C949::AID-ART36%3E3.0.CO;2-3\n• Gaetano, letter, J Rheumatol 2009;36(11):2624 (summarises Unger's letter), https://www.jrheum.org/content/jrheum/36/11/2624.1.full.pdf\n• Kawchuk GN et al., Real-time visualization of joint cavitation, PLoS One 2015, https://doi.org/10.1371/journal.pone.0119470\n• Chandran Suja V, Barakat AI, A mathematical model for the sounds produced by knuckle cracking, Sci Rep 2018, https://doi.org/10.1038/s41598-018-22664-4\n• deWeber K et al., Knuckle cracking and hand osteoarthritis, J Am Board Fam Med 2011, https://doi.org/10.3122/jabfm.2011.02.100156\n• Castellanos J, Axelrod D, Effect of habitual knuckle cracking on hand function, Ann Rheum Dis 1990, https://doi.org/10.1136/ard.49.5.308\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "pinned_comment": "Do you crack your knuckles? 👇",
+  "tiktok_caption": "One doctor cracked the knuckles on only his left hand for 50 years. Which hand, if either, got arthritis? 👊 A gas bubble forms in your joint fluid, and scientists still debate what makes the sound. Do you crack your knuckles? 👇\n▶ More inside-the-body science on YouTube: search \"BodyScope\" 🫀\n#anatomy #humanbody #knuckles #sciencetok #learnontiktok #bodyscope\n3D models: Z-Anatomy / BodyParts3D (CC BY-SA). Sources in the YouTube description. Not medical advice."
+ }
+}
