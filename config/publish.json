@@ -1,0 +1,52 @@
+{
+ "channel": "BodyScope",
+ "owner": "Hutch Media LLC",
+ "live": false,
+ "live_note": "Set to true only after Michael has approved the first video and the BodyScope YouTube + TikTok accounts are connected to their own Metricool brand. While false, the daily task builds the video, commits it and reports, but posts nothing.",
+ "service": "metricool",
+ "post_time_et": "16:00",
+ "timezone": "America/New_York",
+ "tiktok_fallback_time_et": "17:00",
+ "metricool": {
+  "brand_id": 8613814,
+  "brand_label": "BodyScope",
+  "youtube_channel_id": "UCK3dMOqwAGq0f1Lpcl-cGZg",
+  "youtube_handle": "@BodyScopeExplained",
+  "tiktok_account": null,
+  "youtube": {
+   "type": "short",
+   "privacy": "public",
+   "category": "EDUCATION",
+   "madeForKids": false,
+   "isAiGeneratedContent": false
+  },
+  "tiktok": {
+   "privacyOption": "PUBLIC_TO_EVERYONE",
+   "disableComment": false,
+   "disableDuet": false,
+   "disableStitch": false,
+   "commercialContentThirdParty": false,
+   "commercialContentOwnBrand": false,
+   "autoAddMusic": false,
+   "isAigc": true
+  }
+ },
+ "forbidden": {
+  "why": "These belong to Michael's other channels. BodyScope must never post to them.",
+  "metricool_brand_ids": [
+   7928588,
+   8429668
+  ],
+  "youtube_channel_ids": [
+   "UCxg5spwhAkHj7STl7kJswrg",
+   "UCBFUkbS5HzFmqqbdLAbw3Qw",
+   "UCGvD5Ded5WZlcwMiVI6IKmA"
+  ],
+  "tiktok_accounts": [
+   "explorermans4r",
+   "Explorerman-s4r",
+   "MoneyScope"
+  ]
+ },
+ "media_host": "https://raw.githubusercontent.com/michaellee463-ux/bodyscope-pipeline/<commit-sha>/episodes/<slug>/"
+}

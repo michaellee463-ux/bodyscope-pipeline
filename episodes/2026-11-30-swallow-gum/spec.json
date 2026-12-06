@@ -1,0 +1,917 @@
+{
+ "slug": "2026-11-30-swallow-gum",
+ "series": "Swallowed",
+ "topic": "What happens when you swallow gum (the seven-year myth; gum base indigestible; route mouth to exit; capsule transit times; rare blockages)",
+ "test_only": true,
+ "using_vidiq": "vidIQ credits are 0 until Dec 22, 2026, so no lookups ran. Chosen from the Nov 28 vidIQ study: 'What happens when you swallow X?' is the niche's breakout family, and 'swallow gum' is #2 on the planned topic list (a famous myth question).",
+ "sentences": [
+  {
+   "say": "Who told you gum stays in your stomach for seven years?",
+   "caption": "Who told you | *gum* stays | in your stomach | for *7 years?*",
+   "kind": "question",
+   "shot": "swallow"
+  },
+  {
+   "say": "They were half right.",
+   "caption": "They were *half right.*",
+   "kind": "reveal",
+   "shot": "swallow"
+  },
+  {
+   "say": "Chewing releases the sweeteners and flavor.",
+   "caption": "Chewing releases | the *sweeteners* | and *flavor.*",
+   "shot": "swallow"
+  },
+  {
+   "say": "The gum base that carried them never dissolves.",
+   "caption": "The *gum base* | that carried them | *never dissolves.*",
+   "shot": "swallow"
+  },
+  {
+   "say": "When you swallow it, a wave of muscle pushes it down your esophagus, just like food.",
+   "caption": "When you swallow it, | a wave of muscle | pushes it | down your *esophagus,* | just like food.",
+   "shot": "torso"
+  },
+  {
+   "say": "It lands in your stomach, a bath of acid and digestive enzymes.",
+   "caption": "It lands in | your *stomach,* | a bath of | *acid* and digestive | *enzymes.*",
+   "shot": "torso"
+  },
+  {
+   "say": "But they can't break down the gum base.",
+   "caption": "But they *can't* | break down | the gum base.",
+   "kind": "reveal",
+   "shot": "stomach"
+  },
+  {
+   "say": "The half they got right is that your body never digests it.",
+   "caption": "The half | they *got right* | is that your body | *never digests it.*",
+   "shot": "stomach"
+  },
+  {
+   "say": "How does it ever get out?",
+   "caption": "How does it | ever *get out?*",
+   "kind": "question",
+   "shot": "stomach"
+  },
+  {
+   "say": "Between meals, bursts of contractions sweep down your stomach and small intestine.",
+   "caption": "Between meals, | *bursts of contractions* | sweep down your stomach | and small intestine.",
+   "shot": "stomach"
+  },
+  {
+   "say": "They're thought to help clear out solids that can't be digested.",
+   "caption": "They're *thought* | to help | clear out solids | that *can't be digested.*",
+   "shot": "gut"
+  },
+  {
+   "say": "Scientists timed that trip, not with gum, but with a sensor capsule that also can't be digested.",
+   "caption": "Scientists *timed* | that trip, | *not with gum,* | but with a | *sensor capsule* | that also | can't be digested.",
+   "shot": "gut"
+  },
+  {
+   "say": "In healthy volunteers who swallowed it with a test meal, the typical capsule left the stomach in about three hours.",
+   "caption": "In healthy volunteers | who swallowed it | with a *test meal,* | the typical capsule | left the stomach | in about | *3 hours.*",
+   "shot": "gut"
+  },
+  {
+   "say": "It crossed the small intestine in just under four hours.",
+   "caption": "It crossed | the small intestine | in just under | *4 hours.*",
+   "shot": "gut"
+  },
+  {
+   "say": "Then came the large intestine, the last stretch.",
+   "caption": "Then came | the *large intestine,* | the last stretch.",
+   "shot": "colon"
+  },
+  {
+   "say": "From swallow to exit, the typical capsule took a little over one day.",
+   "caption": "From swallow to exit, | the typical capsule | took a little | over *1 day.*",
+   "shot": "colon"
+  },
+  {
+   "say": "The half they got wrong is the seven years.",
+   "caption": "The half | they *got wrong* | is the *7 years.*",
+   "kind": "reveal",
+   "shot": "finale"
+  },
+  {
+   "say": "Your gut can still move out what it can't digest, in days, not years.",
+   "caption": "Your gut | can still *move out* | what it | can't digest, | in *days,* | not years.",
+   "shot": "finale"
+  },
+  {
+   "say": "Gum getting stuck is rarely reported, but a medical paper describes three children whose swallowed gum caused a blockage.",
+   "caption": "Gum *getting stuck* | is *rarely reported,* | but a | medical paper describes | *3 children* | whose swallowed | gum caused | a *blockage.*",
+   "shot": "finale"
+  },
+  {
+   "say": "Follow BodyScope for more.",
+   "caption": "Follow *BodyScope* | for more.",
+   "shot": "finale"
+  }
+ ],
+ "shots": {
+  "swallow": {
+   "organs": [
+    "Tongue",
+    "Oropharynx",
+    "Laryngopharynx"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Mandible",
+     "Vertebra C7"
+    ],
+    "yaw": 40,
+    "margin": 1.12,
+    "shift_up": 0.02
+   },
+   "paths": {
+    "swallow": [
+     "out:Tongue",
+     "top:Tongue",
+     "center:Oropharynx",
+     "center:Laryngopharynx",
+     "along:Oesophagus:0:0.22"
+    ]
+   },
+   "anchors": {
+    "mouth": "out:Tongue",
+    "gum": "top:Tongue"
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.25
+    ],
+    "c0": [
+     0.42,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.62
+    ]
+   }
+  },
+  "torso": {
+   "organs": [
+    "Tongue",
+    "Oropharynx",
+    "Laryngopharynx",
+    "Duodenum",
+    "Jejunum",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon",
+    "Vermiform appendix",
+    "Liver",
+    "Gallbladder",
+    "Pancreas"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "frame": {
+    "on": [
+     "Mandible",
+     "Sigmoid colon",
+     "Liver",
+     "Descending colon"
+    ],
+    "yaw": 14,
+    "margin": 1.05
+   },
+   "paths": {
+    "down": [
+     "center:Laryngopharynx",
+     "along:Oesophagus",
+     "at:Stomach:0.7,0.5,0.45"
+    ]
+   },
+   "anchors": {
+    "stomach": "at:Stomach:0.7,0.5,0.45"
+   },
+   "see_alpha": 0.5
+  },
+  "stomach": {
+   "organs": [
+    "Duodenum",
+    "Liver",
+    "Pancreas",
+    "Jejunum"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "glow": [
+    "Stomach"
+   ],
+   "frame": {
+    "on": [
+     "Stomach",
+     "Duodenum"
+    ],
+    "yaw": 12,
+    "margin": 1.15
+   },
+   "paths": {
+    "exit": [
+     "at:Stomach:0.7,0.5,0.45",
+     "center:Stomach",
+     "along:Duodenum"
+    ]
+   },
+   "anchors": {
+    "stomach": "at:Stomach:0.7,0.5,0.45",
+    "outlet": "center:Duodenum"
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.15
+    ],
+    "c0": [
+     0.5,
+     0.45
+    ]
+   }
+  },
+  "gut": {
+   "organs": [
+    "Duodenum",
+    "Jejunum",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon",
+    "Liver",
+    "Pancreas",
+    "Gallbladder"
+   ],
+   "see": [
+    "Stomach"
+   ],
+   "glow": [
+    "Jejunum",
+    "Duodenum"
+   ],
+   "frame": {
+    "on": [
+     "Jejunum",
+     "Stomach"
+    ],
+    "yaw": 8,
+    "margin": 1.1
+   },
+   "paths": {
+    "gut": [
+     "center:Stomach",
+     "along:Duodenum",
+     "along:Jejunum"
+    ]
+   },
+   "anchors": {
+    "coil": "center:Jejunum",
+    "coil_top": "top:Jejunum",
+    "stomach": "center:Stomach"
+   }
+  },
+  "colon": {
+   "organs": [
+    "Jejunum",
+    "Liver",
+    "Stomach",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon"
+   ],
+   "glow": [
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon"
+   ],
+   "frame": {
+    "on": [
+     "Ascending colon",
+     "Transverse colon",
+     "Descending colon",
+     "Sigmoid colon"
+    ],
+    "yaw": 0,
+    "margin": 1.12
+   },
+   "paths": {
+    "colon": [
+     "bottom:Ascending colon",
+     "along:Ascending colon",
+     "along:Transverse colon",
+     "along:Descending colon",
+     "along:Sigmoid colon",
+     "at:Sigmoid colon:0.5,0.5,-0.35"
+    ]
+   },
+   "anchors": {
+    "large": "center:Transverse colon",
+    "exit": "at:Sigmoid colon:0.5,0.5,-0.35",
+    "ascending": "center:Ascending colon"
+   }
+  },
+  "finale": {
+   "organs": [
+    "Tongue",
+    "Oropharynx",
+    "Laryngopharynx",
+    "Duodenum",
+    "Jejunum",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon",
+    "Liver"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "see_alpha": 0.5,
+   "glow": [
+    "Stomach",
+    "Jejunum",
+    "Transverse colon"
+   ],
+   "frame": {
+    "on": [
+     "Mandible",
+     "Sigmoid colon",
+     "Liver",
+     "Descending colon"
+    ],
+    "yaw": 0,
+    "margin": 1.06
+   },
+   "paths": {
+    "whole": [
+     "center:Laryngopharynx",
+     "along:Oesophagus",
+     "center:Stomach",
+     "center:Duodenum",
+     "along:Jejunum",
+     "bottom:Ascending colon",
+     "along:Ascending colon",
+     "along:Transverse colon",
+     "along:Descending colon",
+     "along:Sigmoid colon",
+     "at:Sigmoid colon:0.5,0.5,-0.35"
+    ]
+   },
+   "anchors": {
+    "stomach": "center:Stomach",
+    "belly": "center:Jejunum",
+    "exit": "at:Sigmoid colon:0.5,0.5,-0.35",
+    "gullet": "center:Oesophagus",
+    "rectum": "bottom:Sigmoid colon"
+   }
+  }
+ },
+ "fx": [
+  {
+   "type": "title",
+   "span": [
+    0,
+    1
+   ],
+   "text": "WHO TOLD YOU *GUM*\nSTAYS FOR *7 YEARS?*",
+   "fade_in": 0
+  },
+  {
+   "type": "mover",
+   "span": [
+    0,
+    2
+   ],
+   "path": "swallow",
+   "from": 0.0,
+   "to": 0.3,
+   "sprite": "gum",
+   "fade_in": 0,
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "burst",
+   "span": [
+    2,
+    2
+   ],
+   "anchor": "gum",
+   "radius": 120,
+   "n": 30,
+   "size": 15,
+   "t0": 0.2,
+   "color": [
+    255,
+    170,
+    210
+   ]
+  },
+  {
+   "type": "mover",
+   "span": [
+    3,
+    3
+   ],
+   "path": "swallow",
+   "from": 0.3,
+   "to": 0.3,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    3,
+    3
+   ],
+   "anchor": "gum",
+   "text": "GUM BASE: *INSOLUBLE*",
+   "dx": 120,
+   "dy": -330,
+   "t0": 0.4
+  },
+  {
+   "type": "mover",
+   "span": [
+    4,
+    4
+   ],
+   "path": "down",
+   "from": 0.0,
+   "to": 1.0,
+   "t1": 0.45,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "mover",
+   "span": [
+    5,
+    5
+   ],
+   "path": "down",
+   "from": 1.0,
+   "to": 1.0,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "burst",
+   "span": [
+    5,
+    5
+   ],
+   "anchor": "stomach",
+   "radius": 90,
+   "n": 36,
+   "size": 16,
+   "t0": 0.3,
+   "color": [
+    190,
+    255,
+    120
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    5,
+    5
+   ],
+   "anchor": "stomach",
+   "text": "*ACID* + ENZYMES",
+   "dx": 230,
+   "dy": -330,
+   "t0": 0.5
+  },
+  {
+   "type": "mover",
+   "span": [
+    6,
+    8
+   ],
+   "path": "exit",
+   "from": 0.0,
+   "to": 0.08,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "pulse",
+   "span": [
+    6,
+    8
+   ],
+   "strength": 0.5,
+   "period": 2.0
+  },
+  {
+   "type": "label",
+   "span": [
+    7,
+    7
+   ],
+   "anchor": "stomach",
+   "text": "NEVER *DIGESTED*",
+   "dx": 200,
+   "dy": -360,
+   "t0": 0.4
+  },
+  {
+   "type": "pulse",
+   "span": [
+    9,
+    9
+   ],
+   "strength": 0.75,
+   "period": 0.8
+  },
+  {
+   "type": "mover",
+   "span": [
+    9,
+    9
+   ],
+   "path": "exit",
+   "from": 0.08,
+   "to": 1.0,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "pulse",
+   "span": [
+    10,
+    13
+   ],
+   "strength": 0.6,
+   "period": 1.4
+  },
+  {
+   "type": "stream",
+   "span": [
+    10,
+    10
+   ],
+   "path": "gut",
+   "n": 18,
+   "period": 2.4,
+   "grow": 0.4,
+   "size": 14
+  },
+  {
+   "type": "mover",
+   "span": [
+    11,
+    11
+   ],
+   "path": "gut",
+   "from": 0.0,
+   "to": 0.0,
+   "sprite": "pill"
+  },
+  {
+   "type": "label",
+   "span": [
+    11,
+    11
+   ],
+   "anchor": "stomach",
+   "text": "SENSOR *CAPSULE*",
+   "dx": 180,
+   "dy": 300,
+   "t0": 1.2
+  },
+  {
+   "type": "mover",
+   "span": [
+    12,
+    12
+   ],
+   "path": "gut",
+   "from": 0.0,
+   "to": 0.04,
+   "sprite": "pill"
+  },
+  {
+   "type": "label",
+   "span": [
+    12,
+    12
+   ],
+   "anchor": "stomach",
+   "text": "STOMACH: ABOUT *3 HOURS*",
+   "dx": 180,
+   "dy": 300,
+   "t0": 0.8,
+   "max_w": 900
+  },
+  {
+   "type": "mover",
+   "span": [
+    13,
+    13
+   ],
+   "path": "gut",
+   "from": 0.04,
+   "to": 1.0,
+   "sprite": "pill"
+  },
+  {
+   "type": "label",
+   "span": [
+    13,
+    13
+   ],
+   "anchor": "coil",
+   "text": "SMALL INTESTINE: *JUST UNDER 4 HOURS*",
+   "dx": 0,
+   "dy": -430,
+   "max_w": 900,
+   "t0": 0.6
+  },
+  {
+   "type": "pulse",
+   "span": [
+    14,
+    15
+   ],
+   "strength": 0.6,
+   "period": 1.6
+  },
+  {
+   "type": "mover",
+   "span": [
+    14,
+    15
+   ],
+   "path": "colon",
+   "from": 0.0,
+   "to": 1.0,
+   "sprite": "pill"
+  },
+  {
+   "type": "label",
+   "span": [
+    14,
+    14
+   ],
+   "anchor": "ascending",
+   "text": "LARGE *INTESTINE*",
+   "dx": 260,
+   "dy": -300,
+   "t0": 0.4
+  },
+  {
+   "type": "label",
+   "span": [
+    15,
+    15
+   ],
+   "anchor": "exit",
+   "text": "TO THE EXIT: *JUST OVER 1 DAY*",
+   "dx": 0,
+   "dy": -560,
+   "max_w": 900,
+   "t0": 1.0
+  },
+  {
+   "type": "pulse",
+   "span": [
+    16,
+    19
+   ],
+   "strength": 0.6,
+   "period": 1.3
+  },
+  {
+   "type": "mover",
+   "span": [
+    16,
+    17
+   ],
+   "path": "whole",
+   "from": 0.0,
+   "to": 1.0,
+   "sprite": "gum",
+   "color": [
+    255,
+    120,
+    185
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    17,
+    17
+   ],
+   "anchor": "exit",
+   "text": "*DAYS,* NOT YEARS",
+   "dx": 0,
+   "dy": -520,
+   "t0": 1.0
+  },
+  {
+   "type": "spot",
+   "span": [
+    18,
+    18
+   ],
+   "anchors": [
+    "gullet",
+    "rectum"
+   ],
+   "stagger": 0.5,
+   "size": 50,
+   "color": [
+    255,
+    120,
+    120
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    18,
+    18
+   ],
+   "anchor": "rectum",
+   "text": "CASE REPORT: *3 CHILDREN*",
+   "dx": 0,
+   "dy": -520,
+   "max_w": 900,
+   "t0": 2.0
+  },
+  {
+   "type": "endcard",
+   "span": [
+    19,
+    19
+   ],
+   "text": "FOLLOW *BODYSCOPE*",
+   "credit": "3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0"
+  }
+ ],
+ "calc": [
+  {
+   "id": "capsule_whole_gut_hours",
+   "what": "1.2 days in hours; must be a little over one day (24 h)",
+   "expr": "1.2 * 24",
+   "between": [
+    24.01,
+    36
+   ]
+  },
+  {
+   "id": "small_bowel_under_4h",
+   "what": "3.8 h small bowel transit is just under 4 hours",
+   "expr": "3.8",
+   "between": [
+    3.5,
+    3.99
+   ]
+  },
+  {
+   "id": "stomach_about_3h",
+   "what": "gastric emptying median 3.0 h",
+   "expr": "3.0",
+   "equals": 3.0
+  }
+ ],
+ "facts": [
+  {
+   "claim": "Chewing gum base is inert, indigestible and insoluble; it carries the sweeteners and flavorings.",
+   "source": "Kaveh et al., J Texture Stud 2023 (review), via PubMed",
+   "url": "https://doi.org/10.1111/jtxs.12793",
+   "quote": "which is an inert, non-nutritious, indigestible, and insoluble part of chewing gum, therefore this substance does not dissolve in the mouth when chewed ... it acts as a delivery system to transport sweeteners, flavorings, and other ingredients"
+  },
+  {
+   "claim": "Coordinated muscle contractions of the esophagus carry swallowed material to the stomach.",
+   "source": "Tutuian, Gastrointest Endosc Clin N Am 2014, via PubMed",
+   "url": "https://doi.org/10.1016/j.giec.2014.06.009",
+   "quote": "The function of the esophagus is transporting nutrients from the oropharyngeal cavity to the stomach. This is achieved by coordinated contractions and relaxation of the tubular esophagus"
+  },
+  {
+   "claim": "Gastric juice combines hydrochloric acid with the digestive enzymes lipase and pepsin.",
+   "source": "Martinsen et al., Int J Mol Sci 2019 (review), via PubMed",
+   "url": "https://doi.org/10.3390/ijms20236031",
+   "quote": "Gastric juice is a unique combination of hydrochloric acid (HCl), lipase, and pepsin."
+  },
+  {
+   "claim": "Between meals, the migrating motor complex sweeps bursts of contractions down the stomach and small bowel; its role is incompletely understood.",
+   "source": "Deloose et al., Nat Rev Gastroenterol Hepatol 2012 (review), via PubMed",
+   "url": "https://doi.org/10.1038/nrgastro.2012.57",
+   "quote": "a cyclic, recurring motility pattern that occurs in the stomach and small bowel during fasting; it is interrupted by feeding ... phase III is the most active, with a burst of contractions originating from the antrum or duodenum and migrating distally ... The physiological role of the MMC is incompletely understood"
+  },
+  {
+   "claim": "These fasting contraction patterns are thought to clear indigestible solids (animal study, hedged as 'thought to').",
+   "source": "Heddle et al., Dig Dis Sci 1993 (dogs), via PubMed",
+   "url": "https://doi.org/10.1007/BF01295912",
+   "quote": "The integrated patterns likely account for the efficient clearance of indigestible solids during fasting"
+  },
+  {
+   "claim": "Wireless motility capsule in 87 healthy volunteers: gastric emptying median 3.0 h, small bowel transit median 3.8 h, passed after median 1.2 days.",
+   "source": "Rauch et al., J Crit Care 2012, via PubMed",
+   "url": "https://doi.org/10.1016/j.jcrc.2011.12.002",
+   "quote": "healthy volunteers (median, 3.0; IQR, 2.5-3.9 hours) ... (median, 6.7 hours; IQR, 4.4-8.5 hours vs median, 3.8 hours; IQR, 3.1-4.7 hours) ... the capsules passed after 10 (IQR, 8.5-13) days in the critical care group and 1.2 (IQR, 0.9-1.9) days in healthy volunteers"
+  },
+  {
+   "claim": "A paper describes three children whose swallowed gum caused gut or esophageal obstruction; literature on gum's adverse effects is scant.",
+   "source": "Milov et al., Pediatrics 1998, via PubMed",
+   "url": "https://doi.org/10.1542/peds.102.2.e22",
+   "quote": "the medical literature contains very little information about the adverse effects of chewing gum. In the present report, we briefly review gum-chewing complications and describe three children who developed intestinal tract and esophageal obstruction as a consequence of swallowing gum."
+  },
+  {
+   "claim": "The 87 healthy subjects swallowed a nondigestible capsule (SmartPill) with a radio-labelled test meal after fasting.",
+   "source": "Kuo et al., Aliment Pharmacol Ther 2008, via PubMed",
+   "url": "https://doi.org/10.1111/j.1365-2036.2007.03564.x",
+   "quote": "A nondigestible capsule, SmartPill ... Eighty-seven healthy subjects ... Fasted subjects were ingested capsule and [(99m)Tc]-SC radio-labelled meal."
+  }
+ ],
+ "thumbnail": {
+  "shot": "torso",
+  "top": "*7-YEAR*\nGUM MYTH",
+  "bottom": "*HALF RIGHT*",
+  "zoom": 1.25,
+  "center": [
+   0.5,
+   0.42
+  ],
+  "mark": "stomach",
+  "sprite": "gum"
+ },
+ "metadata": {
+  "youtube_title": "What Happens When You Swallow Gum? 🍬 The 7-Year Myth Is Half Right",
+  "youtube_tags": [
+   "what happens when you swallow gum",
+   "does gum stay in your stomach for 7 years",
+   "swallowed gum",
+   "chewing gum myth",
+   "digestion",
+   "human body",
+   "anatomy",
+   "3d animation",
+   "digestive system",
+   "bodyscope"
+  ],
+  "hashtags": [
+   "#shorts",
+   "#humanbody",
+   "#anatomy",
+   "#3danimation",
+   "#science",
+   "#howitworks",
+   "#digestion",
+   "#biology",
+   "#didyouknow",
+   "#bodyscope"
+  ],
+  "description": "They say swallowed gum stays in your stomach for seven years. That is half right. Chewing releases the sweeteners and flavor, but the gum base that carried them is insoluble and indigestible. A wave of muscle pushes it down the esophagus, and the stomach's acid and digestive enzymes cannot break it down. It does not have to be digested to move on.\n\nThe timing numbers are not from gum. They come from a swallowed sensor capsule that also can't be digested: in 87 healthy volunteers who swallowed it with a test meal it left the stomach in about 3 hours, crossed the small intestine in about 3.8 hours and passed in about 1.2 days (median values). Between meals, bursts of contractions sweep the stomach and small intestine. Their role is not fully understood, but they are thought to help clear solids that can't be digested. So the half the myth gets wrong is the seven years: this clock runs in days.\n\nProblems from swallowed gum are rarely reported in the medical literature. One medical paper describes three children whose swallowed gum caused a blockage.\n\nWho told you the seven-year gum story? 👇\n\n#shorts #humanbody #anatomy #3danimation #science #howitworks #digestion #biology #didyouknow #bodyscope\n\nSources:\n• Kaveh et al., Chewing gum base: a comprehensive review, J Texture Stud 2023, https://doi.org/10.1111/jtxs.12793\n• Tutuian, Evaluating esophageal bolus transit, Gastrointest Endosc Clin N Am 2014, https://doi.org/10.1016/j.giec.2014.06.009\n• Martinsen et al., The phylogeny and biological function of gastric juice, Int J Mol Sci 2019, https://doi.org/10.3390/ijms20236031\n• Deloose et al., The migrating motor complex, Nat Rev Gastroenterol Hepatol 2012, https://doi.org/10.1038/nrgastro.2012.57\n• Heddle et al., Dig Dis Sci 1993 (animal study), https://doi.org/10.1007/BF01295912\n• Rauch et al., Wireless motility capsule transit times, J Crit Care 2012, https://doi.org/10.1016/j.jcrc.2011.12.002\n• Kuo et al., Gastric emptying of a nondigestible capsule, Aliment Pharmacol Ther 2008, https://doi.org/10.1111/j.1365-2036.2007.03564.x\n• Milov et al., Chewing gum bezoars of the gastrointestinal tract, Pediatrics 1998, https://doi.org/10.1542/peds.102.2.e22\n(all via PubMed)\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "pinned_comment": "Who told you gum stays in your stomach for 7 years? 👇",
+  "tiktok_caption": "What happens when you swallow gum? 🍬 The seven-year myth is half right: your body never digests the gum base, but your gut doesn't need to digest something to move it out. Who told you the seven-year story? 👇\n▶ More inside-the-body science on YouTube: search \"BodyScope\" 🫀\n#anatomy #humanbody #digestion #sciencetok #learnontiktok #bodyscope\n3D models: Z-Anatomy / BodyParts3D (CC BY-SA). Sources in the YouTube description. Not medical advice."
+ }
+}

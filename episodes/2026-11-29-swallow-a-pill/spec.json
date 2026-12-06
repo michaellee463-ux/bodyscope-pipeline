@@ -1,0 +1,1174 @@
+{
+ "slug": "2026-11-29-swallow-a-pill",
+ "series": "Swallowed",
+ "topic": "What happens after you swallow a pill (route of an oral painkiller through the body)",
+ "using_vidiq": "Nov 28, 2026 outlier search (Shorts, 3 months, channels under 300K subs): 'What Happens After You Swallow a Pill? | 3D Medical Animation' is the top breakout at 8.0M views from a 10.8K-subscriber channel. Chosen as video 1 for that reason; the title keeps the same question.",
+ "sentences": [
+  {
+   "say": "You swallow a painkiller for a headache.",
+   "caption": "You swallow a | *painkiller* | for a headache.",
+   "shot": "swallow"
+  },
+  {
+   "say": "How does the pill know to go to your head?",
+   "caption": "How does the pill | *know* to go | to your head?",
+   "kind": "question",
+   "shot": "swallow"
+  },
+  {
+   "say": "It doesn't.",
+   "caption": "*It doesn't.*",
+   "kind": "reveal",
+   "shot": "swallow"
+  },
+  {
+   "say": "First, muscles in your esophagus squeeze it down into your stomach.",
+   "caption": "First, muscles in | your *esophagus* | squeeze it down | into your stomach.",
+   "shot": "torso",
+   "cam": {
+    "z": [
+     1.25,
+     1.5
+    ],
+    "c0": [
+     0.5,
+     0.2
+    ],
+    "c1": [
+     0.53,
+     0.4
+    ]
+   }
+  },
+  {
+   "say": "There, the pill breaks apart and dissolves.",
+   "caption": "There, the pill | *breaks apart* | and dissolves.",
+   "shot": "torso",
+   "cam": {
+    "z": [
+     1.95,
+     2.15
+    ],
+    "c0": [
+     0.61,
+     0.47
+    ]
+   }
+  },
+  {
+   "say": "But for most drugs, little gets into your blood here.",
+   "caption": "But for most drugs, | *little* gets into | your blood here.",
+   "shot": "torso"
+  },
+  {
+   "say": "The real doorway is your small intestine.",
+   "caption": "The real doorway | is your | *small intestine.*",
+   "shot": "gut",
+   "cam": {
+    "z": [
+     1.0,
+     1.12
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "Its lining is folded into tiny fingers, with about thirty square meters of surface.",
+   "caption": "Its lining is folded | into *tiny fingers,* | with about | *30 square meters* | of surface.",
+   "shot": "gut",
+   "cam": {
+    "z": [
+     1.6,
+     1.8
+    ],
+    "c0": [
+     0.42,
+     0.6
+    ],
+    "c1": [
+     0.46,
+     0.62
+    ]
+   }
+  },
+  {
+   "say": "That's a bit under half a badminton court, coiled up inside you.",
+   "caption": "That's a bit under | *half a badminton court,* | coiled up | inside you.",
+   "shot": "gut",
+   "cam": {
+    "z": [
+     1.3,
+     1.0
+    ],
+    "c0": [
+     0.5,
+     0.55
+    ]
+   }
+  },
+  {
+   "say": "The drug slips through that wall into your blood.",
+   "caption": "The drug slips | through that wall | into your *blood.*",
+   "shot": "liver",
+   "cam": {
+    "z": [
+     1.5,
+     1.65
+    ],
+    "c0": [
+     0.45,
+     0.6
+    ]
+   }
+  },
+  {
+   "say": "But all of that blood goes to your liver first.",
+   "caption": "But all of that blood | goes to your | *liver first.*",
+   "shot": "liver",
+   "cam": {
+    "z": [
+     1.3,
+     1.2
+    ],
+    "c0": [
+     0.48,
+     0.52
+    ],
+    "c1": [
+     0.48,
+     0.36
+    ]
+   }
+  },
+  {
+   "say": "And for many drugs, your liver breaks some of it down before it has done anything.",
+   "caption": "And for many drugs, | your liver | *breaks some of it down* | before it has | done anything.",
+   "shot": "liver",
+   "cam": {
+    "z": [
+     1.5,
+     1.7
+    ],
+    "c0": [
+     0.49,
+     0.26
+    ]
+   }
+  },
+  {
+   "say": "What gets through reaches your heart, and your heart sends it everywhere.",
+   "caption": "What gets through | reaches your *heart,* | and your heart | sends it *everywhere.*",
+   "shot": "body",
+   "cam": {
+    "z": [
+     2.2,
+     1.0
+    ],
+    "c0": [
+     0.54,
+     0.3
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "Your toes, your knees, your head.",
+   "caption": "Your *toes,* | your *knees,* | your *head.*",
+   "shot": "body",
+   "cam": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "At rest, your heart pumps about your whole blood supply every minute.",
+   "caption": "At rest, your heart | pumps about your | *whole blood supply* | every minute.",
+   "shot": "body",
+   "cam": {
+    "z": [
+     1.0,
+     1.9
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.54,
+     0.33
+    ]
+   }
+  },
+  {
+   "say": "A painkiller like ibuprofen only works where it finds its target, enzymes that make chemicals involved in pain.",
+   "caption": "A painkiller | like ibuprofen | only works where | it finds its *target:* | enzymes that make | chemicals involved | in *pain.*",
+   "shot": "head"
+  },
+  {
+   "say": "Then your liver breaks it down, and your kidneys flush the pieces out in your urine.",
+   "caption": "Then your *liver* | breaks it down, | and your *kidneys* | flush the pieces | out in your urine.",
+   "shot": "exit"
+  },
+  {
+   "say": "So the pill never found your headache.",
+   "caption": "So the pill | *never found* | your headache.",
+   "kind": "reveal",
+   "shot": "finale",
+   "cam": {
+    "z": [
+     1.7,
+     1.4
+    ],
+    "c0": [
+     0.5,
+     0.2
+    ]
+   }
+  },
+  {
+   "say": "It flooded your whole body, and the headache was in its way.",
+   "caption": "It flooded your | *whole body,* | and the headache | was in its way.",
+   "shot": "finale",
+   "cam": {
+    "z": [
+     1.4,
+     1.0
+    ],
+    "c0": [
+     0.5,
+     0.33
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  {
+   "say": "Follow BodyScope for more.",
+   "caption": " ",
+   "shot": "finale"
+  }
+ ],
+ "shots": {
+  "swallow": {
+   "organs": [
+    "Tongue",
+    "Oropharynx",
+    "Laryngopharynx"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Mandible",
+     "Vertebra C7"
+    ],
+    "yaw": 40,
+    "margin": 1.12,
+    "shift_up": 0.02
+   },
+   "paths": {
+    "swallow": [
+     "out:Tongue",
+     "top:Tongue",
+     "center:Oropharynx",
+     "center:Laryngopharynx",
+     "along:Oesophagus:0:0.22"
+    ]
+   },
+   "anchors": {
+    "mouth": "out:Tongue"
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.25
+    ],
+    "c0": [
+     0.42,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.62
+    ]
+   }
+  },
+  "torso": {
+   "organs": [
+    "Tongue",
+    "Oropharynx",
+    "Laryngopharynx",
+    "Duodenum",
+    "Jejunum",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon",
+    "Vermiform appendix",
+    "Liver",
+    "Gallbladder",
+    "Pancreas"
+   ],
+   "see": [
+    "Oesophagus",
+    "Stomach"
+   ],
+   "frame": {
+    "on": [
+     "Mandible",
+     "Sigmoid colon",
+     "Liver",
+     "Descending colon"
+    ],
+    "yaw": 14,
+    "margin": 1.05
+   },
+   "paths": {
+    "down": [
+     "center:Laryngopharynx",
+     "along:Oesophagus",
+     "at:Stomach:0.7,0.5,0.45"
+    ]
+   },
+   "anchors": {
+    "stomach": "at:Stomach:0.7,0.5,0.45"
+   },
+   "see_alpha": 0.5
+  },
+  "gut": {
+   "organs": [
+    "Duodenum",
+    "Jejunum",
+    "Ascending colon",
+    "Transverse colon",
+    "Descending colon",
+    "Sigmoid colon",
+    "Liver",
+    "Pancreas",
+    "Gallbladder"
+   ],
+   "see": [
+    "Stomach"
+   ],
+   "glow": [
+    "Jejunum",
+    "Duodenum"
+   ],
+   "frame": {
+    "on": [
+     "Jejunum",
+     "Stomach"
+    ],
+    "yaw": 8,
+    "margin": 1.1
+   },
+   "paths": {
+    "gut": [
+     "center:Stomach",
+     "center:Duodenum",
+     "along:Jejunum"
+    ]
+   },
+   "anchors": {
+    "coil": "center:Jejunum",
+    "coil_top": "top:Jejunum"
+   }
+  },
+  "liver": {
+   "organs": [
+    "Jejunum"
+   ],
+   "see": [
+    "Liver",
+    "Duodenum",
+    "Pancreas"
+   ],
+   "see_alpha": 0.38,
+   "vessels": [
+    "Hepatic portal vein",
+    "Superior mesenteric vein",
+    "Splenic vein"
+   ],
+   "glow": [
+    "Hepatic portal vein",
+    "Liver"
+   ],
+   "frame": {
+    "on": [
+     "Liver",
+     "Jejunum"
+    ],
+    "yaw": -10,
+    "margin": 1.08
+   },
+   "paths": {
+    "portal": [
+     "bottom:Superior mesenteric vein",
+     "along:Superior mesenteric vein",
+     "along:Hepatic portal vein",
+     "center:Liver"
+    ]
+   },
+   "anchors": {
+    "liver": "center:Liver",
+    "gutwall": "bottom:Superior mesenteric vein"
+   }
+  },
+  "body": {
+   "organs": [
+    "Left ventricle",
+    "Right ventricle",
+    "Left atrium",
+    "Right atrium",
+    "Liver"
+   ],
+   "vessel_collections": [
+    "Aorta"
+   ],
+   "glow_collections": [
+    "Aorta"
+   ],
+   "glow": [
+    "Left ventricle",
+    "Right ventricle"
+   ],
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Parietal bone.l",
+     "Talus.l",
+     "Talus.r",
+     "Radius.l",
+     "Radius.r"
+    ],
+    "yaw": 0,
+    "margin": 1.14,
+    "shift_up": -0.01
+   },
+   "paths": {
+    "to_head": [
+     "center:Left ventricle",
+     "center:Aortic arch",
+     "center:Left common carotid artery",
+     "center:Frontal bone"
+    ],
+    "to_leg_l": [
+     "center:Left ventricle",
+     "along:Thoracic aorta",
+     "along:Abdominal aorta",
+     "center:Common iliac artery.l",
+     "along:Femoral artery.l",
+     "center:Patella.l",
+     "center:Talus.l"
+    ],
+    "to_leg_r": [
+     "center:Left ventricle",
+     "along:Thoracic aorta",
+     "along:Abdominal aorta",
+     "center:Common iliac artery.r",
+     "along:Femoral artery.r",
+     "center:Patella.r",
+     "center:Talus.r"
+    ],
+    "to_arm_l": [
+     "center:Aortic arch",
+     "along:Brachial artery.l",
+     "bottom:Radius.l"
+    ],
+    "to_arm_r": [
+     "center:Aortic arch",
+     "along:Brachial artery.r",
+     "bottom:Radius.r"
+    ]
+   },
+   "anchors": {
+    "heart": "center:Left ventricle",
+    "head": "center:Frontal bone",
+    "knee_l": "center:Patella.l",
+    "knee_r": "center:Patella.r",
+    "toe_l": "center:Talus.l",
+    "toe_r": "center:Talus.r",
+    "hand_l": "bottom:Radius.l",
+    "hand_r": "bottom:Radius.r",
+    "liver": "center:Liver"
+   }
+  },
+  "head": {
+   "organ_collections": [
+    "Brain"
+   ],
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Occipital bone",
+     "Mandible"
+    ],
+    "yaw": 50,
+    "margin": 1.25,
+    "shift_up": 0.05
+   },
+   "anchors": {
+    "forehead": "front:Frontal bone",
+    "temple_l": "center:Temporal bone.l",
+    "crown": "top:Parietal bone.l",
+    "back": "center:Occipital bone"
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.18
+    ],
+    "c0": [
+     0.45,
+     0.42
+    ]
+   }
+  },
+  "exit": {
+   "organs": [
+    "Liver",
+    "Ureter.l",
+    "Ureter.r",
+    "Urinary bladder"
+   ],
+   "glow": [
+    "Liver",
+    "Ureter.l",
+    "Ureter.r",
+    "Urinary bladder"
+   ],
+   "frame": {
+    "on": [
+     "Liver",
+     "Urinary bladder",
+     "Ureter.l",
+     "Ureter.r"
+    ],
+    "yaw": 0,
+    "margin": 1.15
+   },
+   "paths": {
+    "out_l": [
+     "top:Ureter.l",
+     "along:Ureter.l",
+     "center:Urinary bladder"
+    ],
+    "out_r": [
+     "top:Ureter.r",
+     "along:Ureter.r",
+     "center:Urinary bladder"
+    ]
+   },
+   "anchors": {
+    "liver": "center:Liver",
+    "kidney_l": "top:Ureter.l",
+    "kidney_r": "top:Ureter.r",
+    "bladder": "center:Urinary bladder"
+   },
+   "cam": {
+    "z": [
+     1.05,
+     1.2
+    ],
+    "c0": [
+     0.52,
+     0.45
+    ]
+   }
+  },
+  "finale": {
+   "same_as": "body"
+  }
+ },
+ "fx": [
+  {
+   "type": "title",
+   "span": [
+    0,
+    2
+   ],
+   "text": "HOW DOES A *PILL* KNOW\nWHERE IT HURTS?",
+   "fade_in": 0
+  },
+  {
+   "type": "mover",
+   "span": [
+    0,
+    2
+   ],
+   "path": "swallow",
+   "from": 0.0,
+   "to": 1.0,
+   "fade_in": 0
+  },
+  {
+   "type": "mover",
+   "span": [
+    3,
+    3
+   ],
+   "path": "down",
+   "from": 0.0,
+   "to": 1.0,
+   "t1": 0.45
+  },
+  {
+   "type": "burst",
+   "span": [
+    4,
+    5
+   ],
+   "anchor": "stomach",
+   "radius": 70,
+   "n": 36,
+   "size": 17,
+   "t0": 0.15
+  },
+  {
+   "type": "label",
+   "span": [
+    4,
+    5
+   ],
+   "anchor": "stomach",
+   "text": "STOMACH",
+   "dx": 230,
+   "dy": -330,
+   "t0": 0.4
+  },
+  {
+   "type": "pulse",
+   "span": [
+    6,
+    8
+   ],
+   "strength": 0.6,
+   "period": 1.8
+  },
+  {
+   "type": "stream",
+   "span": [
+    6,
+    8
+   ],
+   "path": "gut",
+   "n": 24,
+   "period": 3.6,
+   "grow": 0.45,
+   "size": 17
+  },
+  {
+   "type": "villi",
+   "span": [
+    7,
+    7
+   ],
+   "anchor": "coil",
+   "x": 760,
+   "y": 620,
+   "r": 200,
+   "text": "VILLI: *TINY FINGERS*",
+   "t0": 0.3
+  },
+  {
+   "type": "label",
+   "span": [
+    8,
+    8
+   ],
+   "anchor": "coil",
+   "text": "SMALL INTESTINE: ABOUT *30 m²*",
+   "dx": 0,
+   "dy": -430,
+   "max_w": 900
+  },
+  {
+   "type": "stream",
+   "span": [
+    9,
+    11
+   ],
+   "path": "portal",
+   "n": 12,
+   "period": 2.2,
+   "grow": 0.3,
+   "size": 15,
+   "hold": true
+  },
+  {
+   "type": "spot",
+   "span": [
+    9,
+    9
+   ],
+   "anchors": [
+    "gutwall"
+   ],
+   "size": 50
+  },
+  {
+   "type": "pulse",
+   "span": [
+    10,
+    11
+   ],
+   "strength": 0.6,
+   "period": 1.5
+  },
+  {
+   "type": "label",
+   "span": [
+    11,
+    11
+   ],
+   "anchor": "liver",
+   "text": "LIVER: THE *FIRST PASS*",
+   "dx": 140,
+   "dy": -320,
+   "t0": 0.5
+  },
+  {
+   "type": "pulse",
+   "span": [
+    12,
+    14
+   ],
+   "strength": 0.6,
+   "period": 1.0
+  },
+  {
+   "type": "stream",
+   "span": [
+    12,
+    14
+   ],
+   "path": "to_head",
+   "n": 6,
+   "period": 1.6,
+   "grow": 0.3,
+   "size": 12
+  },
+  {
+   "type": "stream",
+   "span": [
+    12,
+    14
+   ],
+   "path": "to_leg_l",
+   "n": 12,
+   "period": 2.6,
+   "grow": 0.35,
+   "size": 12
+  },
+  {
+   "type": "stream",
+   "span": [
+    12,
+    14
+   ],
+   "path": "to_leg_r",
+   "n": 12,
+   "period": 2.6,
+   "grow": 0.35,
+   "size": 12
+  },
+  {
+   "type": "stream",
+   "span": [
+    12,
+    14
+   ],
+   "path": "to_arm_l",
+   "n": 7,
+   "period": 2.0,
+   "grow": 0.3,
+   "size": 11
+  },
+  {
+   "type": "stream",
+   "span": [
+    12,
+    14
+   ],
+   "path": "to_arm_r",
+   "n": 7,
+   "period": 2.0,
+   "grow": 0.3,
+   "size": 11
+  },
+  {
+   "type": "spot",
+   "span": [
+    13,
+    13
+   ],
+   "anchors": [
+    "toe_l",
+    "toe_r"
+   ],
+   "size": 44
+  },
+  {
+   "type": "spot",
+   "span": [
+    13,
+    13
+   ],
+   "anchors": [
+    "knee_l",
+    "knee_r"
+   ],
+   "size": 44,
+   "t0": 0.7
+  },
+  {
+   "type": "spot",
+   "span": [
+    13,
+    13
+   ],
+   "anchors": [
+    "head"
+   ],
+   "size": 54,
+   "t0": 1.4
+  },
+  {
+   "type": "label",
+   "span": [
+    14,
+    14
+   ],
+   "anchor": "heart",
+   "text": "ABOUT *5 LITERS* A MINUTE AT REST",
+   "dx": 40,
+   "dy": -330,
+   "t0": 0.9,
+   "max_w": 900
+  },
+  {
+   "type": "spot",
+   "span": [
+    15,
+    15
+   ],
+   "anchors": [
+    "forehead",
+    "temple_l",
+    "crown",
+    "back"
+   ],
+   "stagger": 0.5,
+   "size": 46
+  },
+  {
+   "type": "label",
+   "span": [
+    15,
+    15
+   ],
+   "anchor": "forehead",
+   "text": "TARGET: *COX ENZYMES*",
+   "dx": 230,
+   "dy": -300,
+   "t0": 2.6
+  },
+  {
+   "type": "pulse",
+   "span": [
+    16,
+    16
+   ],
+   "strength": 0.6,
+   "period": 1.4
+  },
+  {
+   "type": "spot",
+   "span": [
+    16,
+    16
+   ],
+   "anchors": [
+    "kidney_l",
+    "kidney_r"
+   ],
+   "bean": true,
+   "size": 250,
+   "dx": 60,
+   "dy": -25,
+   "t0": 1.3,
+   "color": [
+    225,
+    110,
+    95
+   ]
+  },
+  {
+   "type": "stream",
+   "span": [
+    16,
+    16
+   ],
+   "path": "out_l",
+   "n": 7,
+   "period": 2.0,
+   "grow": 0.4,
+   "t0": 1.5,
+   "color": [
+    255,
+    235,
+    150
+   ]
+  },
+  {
+   "type": "stream",
+   "span": [
+    16,
+    16
+   ],
+   "path": "out_r",
+   "n": 7,
+   "period": 2.0,
+   "grow": 0.4,
+   "t0": 1.5,
+   "color": [
+    255,
+    235,
+    150
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    16,
+    16
+   ],
+   "anchor": "liver",
+   "text": "LIVER",
+   "dx": -230,
+   "dy": -120
+  },
+  {
+   "type": "label",
+   "span": [
+    16,
+    16
+   ],
+   "anchor": "kidney_l",
+   "text": "KIDNEYS",
+   "dx": 150,
+   "dy": -290,
+   "t0": 1.4,
+   "adx": 60,
+   "ady": -25
+  },
+  {
+   "type": "pulse",
+   "span": [
+    17,
+    19
+   ],
+   "strength": 0.6,
+   "period": 1.2
+  },
+  {
+   "type": "spot",
+   "span": [
+    17,
+    17
+   ],
+   "anchors": [
+    "head"
+   ],
+   "size": 60
+  },
+  {
+   "type": "spot",
+   "span": [
+    18,
+    19
+   ],
+   "anchors": [
+    "head",
+    "heart",
+    "liver",
+    "hand_l",
+    "hand_r",
+    "knee_l",
+    "knee_r",
+    "toe_l",
+    "toe_r"
+   ],
+   "stagger": 0.14,
+   "size": 46
+  },
+  {
+   "type": "endcard",
+   "span": [
+    19,
+    19
+   ],
+   "text": "FOLLOW *BODYSCOPE*",
+   "credit": "3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0"
+  }
+ ],
+ "calc": [
+  {
+   "id": "small_intestine_area_m2",
+   "what": "digestive tract about 32 m2 minus large intestine about 2 m2; remainder taken as small intestine",
+   "expr": "32 - 2",
+   "equals": 30
+  },
+  {
+   "id": "half_badminton_court_doubles_m2",
+   "what": "13.4 m x 6.1 m court, halved; 30 m2 must be under it",
+   "expr": "13.4 * 6.1 / 2",
+   "between": [
+    30.01,
+    41
+   ]
+  },
+  {
+   "id": "half_badminton_court_singles_m2",
+   "what": "13.4 m x 5.18 m court, halved; 30 m2 must be under it",
+   "expr": "13.4 * 5.18 / 2",
+   "between": [
+    30.01,
+    41
+   ]
+  },
+  {
+   "id": "minutes_per_circulation_low",
+   "what": "about 5 L of blood / 6 L per minute at rest",
+   "expr": "5 / 6",
+   "between": [
+    0.8,
+    1.05
+   ]
+  },
+  {
+   "id": "minutes_per_circulation_high",
+   "what": "about 5 L of blood / 5 L per minute at rest",
+   "expr": "5 / 5",
+   "between": [
+    0.8,
+    1.05
+   ]
+  }
+ ],
+ "facts": [
+  {
+   "claim": "After swallowing, peristalsis pushes it down the esophagus into the stomach.",
+   "source": "NIDDK, Your Digestive System & How it Works (reviewed Dec 2017)",
+   "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+   "quote": "After you swallow, peristalsis pushes the food down your esophagus into your stomach."
+  },
+  {
+   "claim": "A tablet has to break apart and dissolve before the drug can be absorbed.",
+   "source": "Merck Manual Professional, Drug Absorption (full review Aug 2026)",
+   "url": "https://www.merckmanuals.com/professional/clinical-pharmacology/pharmacokinetics/drug-absorption",
+   "quote": "solid forms (eg, tablets) must be able to disintegrate and deaggregate"
+  },
+  {
+   "claim": "For most drugs little is absorbed in the stomach; most absorption is in the small intestine.",
+   "source": "Merck Manual Professional, Drug Absorption; StatPearls, Drug Absorption (updated Feb 27, 2024)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557405/",
+   "quote": "intestinal absorption is more critical for most drugs than any other site in the GI tract"
+  },
+  {
+   "claim": "The gut lining totals about 32 m2, about 2 m2 of it large intestine, 'half a badminton court'; villi and microvilli multiply the small-intestine surface 60-120 times.",
+   "source": "Helander HF, Fandriks L. Surface area of the digestive tract - revisited. Scand J Gastroenterol 2014;49(6):681-9 (via PubMed)",
+   "url": "https://doi.org/10.3109/00365521.2014.898326",
+   "quote": "The mean total mucosal surface of the digestive tract interior averages ~32 m(2), of which about 2 m(2) refers to the large intestine."
+  },
+  {
+   "claim": "Blood from the intestine carries an oral drug to the liver before the rest of the body; for many drugs the gut wall and liver break some of it down first (first-pass metabolism). Not all drugs: ibuprofen reaches the blood almost completely.",
+   "source": "Merck Manual Professional, Drug Bioavailability (full review Aug 2026)",
+   "url": "https://www.merckmanuals.com/professional/clinical-pharmacology/pharmacokinetics/drug-bioavailability",
+   "quote": "Orally administered drugs must pass through the intestinal wall and then the portal circulation to the liver ... many drugs may be metabolized before adequate plasma concentrations are reached."
+  },
+  {
+   "claim": "The liver is a major site of drug metabolism.",
+   "source": "StatPearls, First-Pass Effect",
+   "url": "https://www.statpearls.com/point-of-care/21783",
+   "quote": "The first-pass effect is often associated with the liver, a major site of drug metabolism."
+  },
+  {
+   "claim": "Resting cardiac output is about 5-6 L/min and an adult has nearly 5 L of blood, so the heart moves about one blood volume a minute.",
+   "source": "StatPearls, Physiology, Cardiac Output (updated Jul 17, 2023); StatPearls, Physiology, Blood Volume (updated Apr 10, 2023)",
+   "url": "https://www.statpearls.com/point-of-care/18897",
+   "quote": "Cardiac output in humans is generally 5-6 L/min in an at-rest ... / the average human adult has nearly 5 liters of circulating blood."
+  },
+  {
+   "claim": "Ibuprofen inhibits COX-1 and COX-2 enzymes, which lowers prostaglandins (chemicals involved in pain); it is absorbed rapidly and completely, metabolised, and its metabolites are excreted in urine.",
+   "source": "StatPearls, Ibuprofen (updated Aug 11, 2024)",
+   "url": "https://www.statpearls.com/point-of-care/23330",
+   "quote": "Inhibition of the COX-1 and COX-2 pathways reduces the expression of prostaglandin precursors ... Ibuprofen is absorbed rapidly and completely after oral administration ... Ibuprofen is primarily excreted through urine as metabolites and conjugates."
+  },
+  {
+   "claim": "A badminton court is 13.4 m by 6.1 m (5.18 m wide for singles), so half a court is about 35 to 41 m2 and 30 m2 is a bit under half.",
+   "source": "Government of Western Australia, Sports dimensions guide: Badminton (rules cited from the Badminton World Federation handbook)",
+   "url": "https://dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/badminton",
+   "quote": "The badminton court is 13.4m long and 6.1m wide. ... For singles the court is marked 5.18m wide."
+  }
+ ],
+ "thumbnail": {
+  "shot": "torso",
+  "top": "YOU SWALLOW\nA *PILL...*",
+  "bottom": "THEN *THIS* HAPPENS",
+  "zoom": 1.25,
+  "center": [
+   0.5,
+   0.42
+  ],
+  "mark": "stomach"
+ },
+ "metadata": {
+  "youtube_title": "What Happens After You Swallow a Pill? 💊 It Doesn't Know Where It Hurts",
+  "youtube_tags": [
+   "what happens when you swallow a pill",
+   "how do painkillers work",
+   "human body",
+   "anatomy",
+   "3d animation",
+   "first pass effect",
+   "small intestine",
+   "how medicine works",
+   "ibuprofen",
+   "bodyscope"
+  ],
+  "hashtags": [
+   "#shorts",
+   "#humanbody",
+   "#anatomy",
+   "#3danimation",
+   "#science",
+   "#howitworks",
+   "#medicine",
+   "#biology",
+   "#didyouknow",
+   "#bodyscope"
+  ],
+  "description": "A painkiller has no idea where your pain is. The real route: down the esophagus, dissolved in the stomach, absorbed through about 30 square meters of small-intestine lining (a bit under half a badminton court), sent to the liver first (the \"first pass\"), then pumped everywhere by a heart that, at rest, moves about your whole blood supply every minute. It only works where it meets its target.\n\nWhat should we follow through the body next? 👇\n\n#shorts #humanbody #anatomy #3danimation #science #howitworks #medicine #biology #didyouknow #bodyscope\n\nSources:\n• Merck Manual Professional: Drug Absorption; Drug Bioavailability (reviewed Aug 2026)\n• StatPearls: Drug Absorption (2024); First-Pass Effect; Ibuprofen (2024); Physiology, Cardiac Output (2023); Physiology, Blood Volume (2023)\n• Helander & Fändriks, Scand J Gastroenterol 2014, https://doi.org/10.3109/00365521.2014.898326 (via PubMed)\n• NIDDK: Your Digestive System & How it Works\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "pinned_comment": "What should we send through the body next? 👇",
+  "tiktok_caption": "What happens after you swallow a pill? 💊 It has no idea where your pain is. It goes everywhere and only works where it meets its target. What should we follow through the body next? 👇\n▶ More inside-the-body science on YouTube: search \"BodyScope\" 🫀\n#anatomy #humanbody #sciencetok #learnontiktok #bodyscope\n3D models: Z-Anatomy / BodyParts3D (CC BY-SA). Sources in the YouTube description. Not medical advice."
+ },
+ "fact_check": "Independent agent check, Nov 29, 2026: safe after fixes. Applied: first-pass wording made general ('for many drugs', 'what gets through'); kidneys redrawn at true size with the label on them; 30 m2 label moved onto the small intestine; 'at rest' added to the heart claim; 'chemicals involved in pain'; 'flush the pieces out in your urine'; 'pill' instead of 'tablet'; 'a bit under half a badminton court'; aortic arch colour; thumbnail pill no longer clipped; stomach label moved onto the visible stomach."
+}
