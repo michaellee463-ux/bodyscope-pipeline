@@ -16,3 +16,4 @@
 - 2026-11-28: channel planned; study done (10 vidIQ credits). Free plan = 150 credits/month, 25 left until Dec 22.
 - 2026-11-29: video 1 made (swallow a pill). No performance data yet.
 - 2026-11-30: test video 2 (swallow gum) made; vidIQ 0 credits. Voice pauses tightened (Michael: MoneyScope voice was choppy).
+- 2026-12-06: FIRST LIVE POST (YouTube only). vidIQ 0 credits. Topic: crack your knuckles (one-off; hook = doctor's one-hand 50-year experiment, result held to the end). 205 words → 70.8 s. Fact-check lessons: a hook question must not presuppose a false answer (add "if either"); one cross-sectional association ≠ effect; quote a study by its conclusion when its abstract and tables disagree. Kokoro reads "separate" (verb) as the adjective: respell "sepperate". shots.py: put several 're:' patterns in ONE regex per role (two entries break the expansion). Hands in anatomical position sit at the plate edges: frame margin ~1.9 to keep both hands in a 9:16 crop.
