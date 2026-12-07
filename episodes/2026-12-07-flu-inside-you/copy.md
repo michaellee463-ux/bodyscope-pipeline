@@ -1,6 +1,6 @@
 # Upload copy - BodyScope Short, 2026-12-07
 
-Episode: `episodes/2026-12-07-flu-inside-you` - video.mp4 (70.11 s, 1080x1920), thumbnail.jpg (1080x1920)
+Episode: `episodes/2026-12-07-flu-inside-you` - video.mp4 (73.47 s, 1080x1920), thumbnail.jpg (1080x1920)
 Topic (Michael's queue): Getting the flu: what the flu virus does inside your body
 Angle: invert the usual flu explainer - the virus works in the nose and throat lining, but the fever
 and the body aches are the body's own alarm signals; the payoff is held until the second half.
@@ -67,42 +67,42 @@ Your fever and body aches during flu are mostly your own alarm system, not the v
  0. [hook    ] Your fever and body aches are not the virus hurting you.
  1. [question] What is actually making you feel that bad?
  2. [normal  ] It starts in the lining of your nose and throat.
- 3. [normal  ] Each virus is a sphere about one hundred nanometres wide, covered in spikes.
+ 3. [normal  ] Many flu viruses are spheres about one hundred nanometres wide, covered in spikes.
  4. [normal  ] One spike grabs a sugar on your cell, and the cell pulls it in.
- 5. [normal  ] Eight gene segments reach the nucleus in about an hour.
+ 5. [normal  ] Eight gene segments can reach the nucleus in about an hour.
  6. [normal  ] Your own cell then builds the parts for new copies.
- 7. [normal  ] About six hours in, it starts producing them, for five hours more.
- 8. [normal  ] In one model, a single infected cell seeded about twenty-two more.
+ 7. [normal  ] In one model, it starts producing them about six hours in, for about five hours more.
+ 8. [normal  ] In that model, a single infected cell seeded about twenty-two more.
  9. [normal  ] A second spike cuts the sugars in your mucus, so copies spread.
-10. [normal  ] Shedding peaks on day two, and averages just under five days.
+10. [normal  ] In volunteers, shedding peaked on day two, and averaged just under five days.
 11. [reveal  ] Meanwhile, your infected cells are screaming for help.
 12. [normal  ] In volunteers, two of those signals peaked on day two, alongside the fever.
 13. [normal  ] They reset the thermostat in your hypothalimus.
 14. [normal  ] So you shiver and feel freezing while your temperature climbs.
-15. [normal  ] The same alarm drives prostaglandins in your muscles, the leading explanation for the ache.
+15. [normal  ] The same alarm drives prostaglandins in your muscles, a leading explanation for the ache.
 16. [normal  ] In mice, a tiny nerve cluster behind the nose carries that signal to the brain.
-17. [reveal  ] Why the same flu flattens one person and spares another is still unexplained.
+17. [reveal  ] Why the same flu flattens one person and spares another is still not fully explained.
 18. [normal  ] Follow BodyScope for more.
 
 ## On-screen captions
  0. Your *fever* | and body *aches* | are not | the virus | *hurting you.*
  1. What is *actually* | making you | feel *that bad?*
  2. It starts | in the *lining* | of your | *nose and throat.*
- 3. Each virus | is a sphere | about *100* | *nanometres* wide, | covered in *spikes.*
+ 3. Many flu viruses | are spheres | about *100* | *nanometres* wide, | covered in *spikes.*
  4. One spike | *grabs a sugar* | on your cell, | and the cell | *pulls it in.*
- 5. *8 gene segments* | reach the *nucleus* | in about | *an hour.*
+ 5. *8 gene segments* | can reach | the *nucleus* | in about | *an hour.*
  6. Your *own cell* | then builds | the parts | for *new copies.*
- 7. About *6 hours* in, | it starts | *producing them,* | for *5 hours* more.
- 8. In one *model,* | a single | infected cell | seeded about | *22 more.*
+ 7. In one *model,* | it starts | *producing them* | about *6 hours* in, | for about | *5 hours* more.
+ 8. In that *model,* | a single | infected cell | seeded about | *22 more.*
  9. A *second spike* | cuts the sugars | in your *mucus,* | so copies *spread.*
-10. Shedding peaks | on *day 2,* | and averages | just under *5 days.*
+10. In volunteers, | shedding peaked | on *day 2,* | and averaged | just under *5 days.*
 11. Meanwhile, your | infected cells | are *screaming* | for help.
 12. In volunteers, | two of those | signals peaked | on *day 2,* | alongside | *the fever.*
 13. They *reset* | the thermostat | in your *hypothalamus.*
 14. So you *shiver* | and feel *freezing* | while your | temperature *climbs.*
-15. The same alarm | drives *prostaglandins* | in your *muscles,* | the leading | explanation | for the *ache.*
+15. The same alarm | drives *prostaglandins* | in your *muscles,* | a leading | explanation | for the *ache.*
 16. In *mice,* | a tiny | *nerve cluster* | behind the nose | carries that signal | *to the brain.*
-17. Why the same flu | *flattens* one person | and *spares* another | is still | *unexplained.*
+17. Why the same flu | *flattens* one person | and *spares* another | is still | *not fully explained.*
 18. Follow *BodyScope* | for more.
 
 ## Phonemes (am_puck, en-us, read from build/phonemes.txt - build/ is gitignored)
@@ -113,22 +113,22 @@ Your fever and body aches during flu are mostly your own alarm system, not the v
     wˌʌt ɪz ˈæktʃuːəli mˌeɪkɪŋ juː fˈiːl ðæt bˈæd?
 [2] It starts in the lining of your nose and throat.
     ɪt stˈɑːɹts ɪnðə lˈaɪnɪŋ ʌv jʊɹ nˈoʊz ænd θɹˈoʊt.
-[3] Each virus is a sphere about one hundred nanometres wide, covered in spikes.
-    ˈiːtʃ vˈaɪɹəs ɪz ɐ sfˈɪɹ ɐbˌaʊt wˈʌn hˈʌndɹɪd nˌænoʊmˈiːɾɚz wˈaɪd, kˈʌvɚd ɪn spˈaɪks.
+[3] Many flu viruses are spheres about one hundred nanometres wide, covered in spikes.
+    mˈɛni flˈuː vˈaɪɹəsᵻz ɑːɹ sfˈɪɹz ɐbˌaʊt wˈʌn hˈʌndɹɪd nˌænoʊmˈiːɾɚz wˈaɪd, kˈʌvɚd ɪn spˈaɪks.
 [4] One spike grabs a sugar on your cell, and the cell pulls it in.
     wˈʌn spˈaɪk ɡɹˈæbz ɐ ʃˈʊɡɚɹ ˌɔn jʊɹ sˈɛl, ænd ðə sˈɛl pˈʊlz ɪɾ ˈɪn.
-[5] Eight gene segments reach the nucleus in about an hour.
-    ˈeɪt dʒˈiːn sˈɛɡmənts ɹˈiːtʃ ðə nˈuːklɪəs ɪn ɐbˌaʊt ɐn ˈaʊɚ.
+[5] Eight gene segments can reach the nucleus in about an hour.
+    ˈeɪt dʒˈiːn sˈɛɡmənts kæn ɹˈiːtʃ ðə nˈuːklɪəs ɪn ɐbˌaʊt ɐn ˈaʊɚ.
 [6] Your own cell then builds the parts for new copies.
     jʊɹ ˈoʊn sˈɛl ðˈɛn bˈɪldz ðə pˈɑːɹts fɔːɹ nˈuː kˈɑːpɪz.
-[7] About six hours in, it starts producing them, for five hours more.
-    ɐbˌaʊt sˈɪks ˈaʊɚz ˈɪn, ɪt stˈɑːɹts pɹədˈuːsɪŋ ðˌɛm, fɔːɹ fˈaɪv ˈaʊɚz mˈɔːɹ.
-[8] In one model, a single infected cell seeded about twenty-two more.
-    ɪn wˈʌn mˈɑːdəl, ɐ sˈɪŋɡəl ɪnfˈɛktᵻd sˈɛl sˈiːdᵻd ɐbˌaʊt twˈɛntitˈuː mˈɔːɹ.
+[7] In one model, it starts producing them about six hours in, for about five hours more.
+    ɪn wˈʌn mˈɑːdəl, ɪt stˈɑːɹts pɹədˈuːsɪŋ ðˌɛm ɐbˌaʊt sˈɪks ˈaʊɚz ˈɪn, fɔːɹ ɐbˌaʊt fˈaɪv ˈaʊɚz mˈɔːɹ.
+[8] In that model, a single infected cell seeded about twenty-two more.
+    ɪn ðæt mˈɑːdəl, ɐ sˈɪŋɡəl ɪnfˈɛktᵻd sˈɛl sˈiːdᵻd ɐbˌaʊt twˈɛntitˈuː mˈɔːɹ.
 [9] A second spike cuts the sugars in your mucus, so copies spread.
     ɐ sˈɛkənd spˈaɪk kˈʌts ðə ʃˈʊɡɚz ɪn jʊɹ mjˈuːkəs, sˌoʊ kˈɑːpɪz spɹˈɛd.
-[10] Shedding peaks on day two, and averages just under five days.
-    ʃˈɛdɪŋ pˈiːks ˌɔn dˈeɪ tˈuː, ænd ˈævɹɪdʒᵻz dʒˈʌst ˌʌndɚ fˈaɪv dˈeɪz.
+[10] In volunteers, shedding peaked on day two, and averaged just under five days.
+    ɪn vˌɑːləntˈɪɹz, ʃˈɛdɪŋ pˈiːkt ˌɔn dˈeɪ tˈuː, ænd ˈævɹɪdʒd dʒˈʌst ˌʌndɚ fˈaɪv dˈeɪz.
 [11] Meanwhile, your infected cells are screaming for help.
     mˈiːnwaɪl, jʊɹ ɪnfˈɛktᵻd sˈɛlz ɑːɹ skɹˈiːmɪŋ fɔːɹ hˈɛlp.
 [12] In volunteers, two of those signals peaked on day two, alongside the fever.
@@ -137,12 +137,12 @@ Your fever and body aches during flu are mostly your own alarm system, not the v
     ðeɪ ɹᵻsˈɛt ðə θˈɜːməstˌæt ɪn jʊɹ hˌaɪpoʊθˈælɪməs.
 [14] So you shiver and feel freezing while your temperature climbs.
     sˌoʊ juː ʃˈɪvɚ ænd fˈiːl fɹˈiːzɪŋ wˌaɪl jʊɹ tˈɛmpɹɪtʃɚ klˈaɪmz.
-[15] The same alarm drives prostaglandins in your muscles, the leading explanation for the ache.
-    ðə sˈeɪm ɐlˈɑːɹm dɹˈaɪvz pɹˈɑːstɐɡlˌændɪnz ɪn jʊɹ mˈʌsəlz, ðə lˈiːdɪŋ ɛksplɐnˈeɪʃən fɚðɪ ˈeɪk.
+[15] The same alarm drives prostaglandins in your muscles, a leading explanation for the ache.
+    ðə sˈeɪm ɐlˈɑːɹm dɹˈaɪvz pɹˈɑːstɐɡlˌændɪnz ɪn jʊɹ mˈʌsəlz, ɐ lˈiːdɪŋ ɛksplɐnˈeɪʃən fɚðɪ ˈeɪk.
 [16] In mice, a tiny nerve cluster behind the nose carries that signal to the brain.
     ɪn mˈaɪs, ɐ tˈaɪni nˈɜːv klˈʌstɚ bᵻhˌaɪnd ðə nˈoʊz kˈæɹiz ðæt sˈɪɡnəl tə ðə bɹˈeɪn.
-[17] Why the same flu flattens one person and spares another is still unexplained.
-    wˌaɪ ðə sˈeɪm flˈuː flˈæʔnz wˈʌn pˈɜːsən ænd spˈɛɹz ɐnˈʌðɚɹ ɪz stˈɪl ˌʌnɛksplˈeɪnd.
+[17] Why the same flu flattens one person and spares another is still not fully explained.
+    wˌaɪ ðə sˈeɪm flˈuː flˈæʔnz wˈʌn pˈɜːsən ænd spˈɛɹz ɐnˈʌðɚɹ ɪz stˈɪl nˌɑːt fˈʊli ɛksplˈeɪnd.
 [18] Follow BodyScope for more.
     fˈɑːloʊ bˈɑːdi skˈoʊp fɔːɹ mˈɔːɹ.
 ```

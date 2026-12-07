@@ -334,18 +334,21 @@ def draw_virion(can, t, R):
     cv2.circle(can, (c, c), env, (62, 42, 30, 255), -1, cv2.LINE_AA)
     cv2.circle(can, (c, c), env, (*bgr(MEMBR), 255), max(2, int(R * 0.022)), cv2.LINE_AA)
     cv2.circle(can, (c, c), int(env * 0.88), (*bgr(MEMBR), 110), max(1, int(R * 0.012)), cv2.LINE_AA)
-    for k in range(8):                                    # 1 + 7: one segment in the middle, seven around
+    # 1 + 7: one segment in the middle, seven around. The strands are kept short and spaced so that all
+    # EIGHT stay visibly separate (fact-check 2026-12-07: with longer strands the top one touched the
+    # middle one and only seven could be counted under a label that says eight).
+    for k in range(8):
         if k == 0:
-            gx, gy, ln = c, c, env * 0.60
+            gx, gy, ln = c, c, env * 0.42
         else:
             a = math.radians(k * 360 / 7 - 90)
-            gx, gy = c + env * 0.58 * math.cos(a), c + env * 0.58 * math.sin(a)
-            ln = env * 0.46
+            gx, gy = c + env * 0.64 * math.cos(a), c + env * 0.64 * math.sin(a)
+            ln = env * 0.34
         wob = 0.3 * math.sin(t * 1.6 + k)
         pts = []
         for i in range(13):                               # one gene segment: a short coiled strand
             f = i / 12 - 0.5
-            pts.append([gx + math.sin(f * 11 + wob) * env * 0.085, gy + f * ln])
+            pts.append([gx + math.sin(f * 9.5 + wob) * env * 0.07, gy + f * ln])
         cv2.polylines(can, [np.array(pts, np.int32)], False, (*bgr(GENES), 255),
                       max(2, int(R * 0.030)), cv2.LINE_AA)
 

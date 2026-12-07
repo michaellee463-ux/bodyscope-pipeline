@@ -77,7 +77,7 @@ during experimental human influenza A virus infection. Relation to symptom forma
 defense.** J Clin Invest 1998;101(3):643-9. PMID 9449698, PMC508608.
 https://doi.org/10.1172/JCI1355 (abstract read; 19 volunteers infected with A/Texas/36/91 H1N1)
 - "IL-6 and IFN-alpha levels in nasal lavage fluids peaked early (day 2) and correlated directly with
-  viral titres, temperature, mucus production, and symptom scores."
+  viral titers, temperature, mucus production, and symptom scores."
 - "These data implicate IL-6 and IFN-alpha as key factors both in symptom formation and host defense
   in influenza."
 => Script: "In volunteers, two of those signals peaked on day two, alongside the fever." Correlation,
@@ -157,3 +157,34 @@ PMC10283447. https://doi.org/10.1080/21505594.2023.2223057 (abstract read)
 - Numbers are written as words in "say" (pipeline rule); captions use numerals.
 - Watch pronunciation of: influenza, nanometres, hypothalamus, prostaglandins, interferon. Check
   build/phonemes.txt and respell if the voice gets one wrong.
+
+## After the independent fact-check (2026-12-07)
+The independent check (`check_report.md`) found four spoken lines more absolute than their sources. The
+wording was changed and the video rebuilt; the "=> Script:" lines above show the wording BEFORE the check.
+The final script, captions and phonemes are in `copy.md`. No new claim was added; every change narrows one.
+- Line 3: "Each virus is a sphere" -> "Many flu viruses are spheres". Flu particles are spheres or long
+  filaments (Dou 2018, quoted in section 1; Dadonaite 2016, https://doi.org/10.1099/jgv.0.000535, opened by
+  the checker: "Clinical isolates of influenza virus produce pleomorphic virus particles").
+- Line 5: "reach the nucleus" -> "can reach the nucleus" (Dou 2018 says "can deliver"; cell-culture timing).
+- Lines 7-8 and the label: the 6 h / 5 h figures now carry the model tag in the same sentence ("In one
+  model, ...", "In that model, ...", label "MODEL: ~6 H, THEN ~5 H"). Baccam 2006 re-opened in this step:
+  "We utilize a series of mathematical models ... The models were fit to data from an experimental H1N1
+  influenza A/Hong Kong/123/77 infection". The checker adds that a later review lists other estimates and
+  advises caution (Beauchemin & Handel 2011, https://doi.org/10.1186/1471-2458-11-S1-S7).
+- Line 10 and the label: "Shedding peaks ... averages" -> "In volunteers, shedding peaked ... averaged";
+  label "VOLUNTEER STUDIES: SHEDDING PEAKED DAY 2 / AVERAGE ABOUT 4.8 DAYS". Carrat 2008 re-opened in this
+  step: "volunteers challenged with wild-type influenza virus. A total of 56 different studies with 1,280
+  healthy participants"; "No such data exist for children or elderly subjects".
+- Label at line 12: now "ONE STUDY, 19 VOLUNTEERS: NASAL IL-6 + INTERFERON ALPHA PEAKED ON DAY 2". Hayden
+  1998 re-opened in this step: "obtained serially from 19 volunteers experimentally infected with influenza
+  A/Texas/36/91 (H1N1)". The checker notes a second volunteer study with another strain found nasal IL-6
+  peaking later (Gentile 1998, https://doi.org/10.1128/cdli.5.5.604-608.1998), hence "one study".
+- Line 15: "the leading explanation" -> "a leading explanation" (Eccles 2005 says "may explain"; a second
+  route has been shown in mice, Barragan-Iglesias 2020, https://doi.org/10.1523/JNEUROSCI.3055-19.2020,
+  opened by the checker).
+- Line 17: "is still unexplained" -> "is still not fully explained", the wording this file planned in
+  section 6 (Uyeki 2022: host factors such as age, genetics, overall health and immune history influence
+  severity; Van Goethem 2021, https://doi.org/10.1186/s12864-021-08240-7, opened by the checker).
+- Picture: the drawn virus now shows eight separate gene strands (it showed seven distinct ones under a
+  label that says eight); the pointers of the "second spike" and "shedding" labels land on the windpipe
+  instead of deep in a lung.

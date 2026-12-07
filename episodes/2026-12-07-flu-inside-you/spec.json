@@ -50,8 +50,8 @@
    }
   },
   {
-   "say": "Each virus is a sphere about one hundred nanometres wide, covered in spikes.",
-   "caption": "Each virus | is a sphere | about *100* | *nanometres* wide, | covered in *spikes.*",
+   "say": "Many flu viruses are spheres about one hundred nanometres wide, covered in spikes.",
+   "caption": "Many flu viruses | are spheres | about *100* | *nanometres* wide, | covered in *spikes.*",
    "shot": "throat"
   },
   {
@@ -74,8 +74,8 @@
    }
   },
   {
-   "say": "Eight gene segments reach the nucleus in about an hour.",
-   "caption": "*8 gene segments* | reach the *nucleus* | in about | *an hour.*",
+   "say": "Eight gene segments can reach the nucleus in about an hour.",
+   "caption": "*8 gene segments* | can reach | the *nucleus* | in about | *an hour.*",
    "shot": "throat"
   },
   {
@@ -98,13 +98,13 @@
    }
   },
   {
-   "say": "About six hours in, it starts producing them, for five hours more.",
-   "caption": "About *6 hours* in, | it starts | *producing them,* | for *5 hours* more.",
+   "say": "In one model, it starts producing them about six hours in, for about five hours more.",
+   "caption": "In one *model,* | it starts | *producing them* | about *6 hours* in, | for about | *5 hours* more.",
    "shot": "throat"
   },
   {
-   "say": "In one model, a single infected cell seeded about twenty-two more.",
-   "caption": "In one *model,* | a single | infected cell | seeded about | *22 more.*",
+   "say": "In that model, a single infected cell seeded about twenty-two more.",
+   "caption": "In that *model,* | a single | infected cell | seeded about | *22 more.*",
    "shot": "chest"
   },
   {
@@ -127,8 +127,8 @@
    }
   },
   {
-   "say": "Shedding peaks on day two, and averages just under five days.",
-   "caption": "Shedding peaks | on *day 2,* | and averages | just under *5 days.*",
+   "say": "In volunteers, shedding peaked on day two, and averaged just under five days.",
+   "caption": "In volunteers, | shedding peaked | on *day 2,* | and averaged | just under *5 days.*",
    "shot": "chest",
    "cam": {
     "z": [
@@ -195,8 +195,8 @@
    }
   },
   {
-   "say": "The same alarm drives prostaglandins in your muscles, the leading explanation for the ache.",
-   "caption": "The same alarm | drives *prostaglandins* | in your *muscles,* | the leading | explanation | for the *ache.*",
+   "say": "The same alarm drives prostaglandins in your muscles, a leading explanation for the ache.",
+   "caption": "The same alarm | drives *prostaglandins* | in your *muscles,* | a leading | explanation | for the *ache.*",
    "shot": "muscles"
   },
   {
@@ -205,8 +205,8 @@
    "shot": "throat"
   },
   {
-   "say": "Why the same flu flattens one person and spares another is still unexplained.",
-   "caption": "Why the same flu | *flattens* one person | and *spares* another | is still | *unexplained.*",
+   "say": "Why the same flu flattens one person and spares another is still not fully explained.",
+   "caption": "Why the same flu | *flattens* one person | and *spares* another | is still | *not fully explained.*",
    "shot": "body",
    "kind": "reveal"
   },
@@ -529,6 +529,15 @@
  },
  "fx": [
   {
+   "type": "pulse",
+   "span": [
+    0,
+    2
+   ],
+   "strength": 0.85,
+   "period": 1.3
+  },
+  {
    "type": "title",
    "span": [
     0,
@@ -537,15 +546,6 @@
    "text": "YOUR FEVER IS\n*YOUR OWN ALARM*",
    "fade_in": 0,
    "size": 74
-  },
-  {
-   "type": "pulse",
-   "span": [
-    0,
-    2
-   ],
-   "strength": 0.85,
-   "period": 1.3
   },
   {
    "type": "label",
@@ -629,9 +629,10 @@
      "dy": -292
     },
     {
-     "text": "~*6 H*, THEN ~*5 H*",
-     "dx": 250,
-     "dy": 345
+     "text": "MODEL: ~*6 H*, THEN ~*5 H*",
+     "dx": 170,
+     "dy": 375,
+     "max_w": 480
     }
    ]
   },
@@ -671,10 +672,10 @@
     9,
     9
    ],
-   "anchor": "lungL",
+   "anchor": "windpipe",
    "text": "SECOND SPIKE CUTS\n*MUCUS SUGARS*",
-   "dx": 150,
-   "dy": -250,
+   "dx": 254,
+   "dy": 151,
    "t0": 0.25
   },
   {
@@ -692,10 +693,10 @@
     10,
     10
    ],
-   "anchor": "lungR",
-   "text": "SHEDDING PEAKS *DAY 2*\nAVERAGE ABOUT *4.8 DAYS*",
-   "dx": -120,
-   "dy": -280,
+   "anchor": "windpipe",
+   "text": "VOLUNTEER STUDIES:\nSHEDDING PEAKED *DAY 2*\nAVERAGE ABOUT *4.8 DAYS*",
+   "dx": -140,
+   "dy": 300,
    "t0": 0.2,
    "max_w": 680
   },
@@ -732,9 +733,9 @@
     12
    ],
    "anchor": "npx",
-   "text": "NASAL IL-6 + INTERFERON ALPHA\nPEAKED ON *DAY 2*",
+   "text": "ONE STUDY, 19 VOLUNTEERS:\nNASAL IL-6 + INTERFERON ALPHA\nPEAKED ON *DAY 2*",
    "dx": -60,
-   "dy": -300,
+   "dy": -250,
    "t0": 0.25,
    "max_w": 720,
    "size": 36
@@ -941,7 +942,7 @@
    "claim": "In 19 experimentally infected volunteers, nasal IL-6 and interferon alpha peaked on day 2 and correlated with temperature, mucus production and symptom scores.",
    "source": "Hayden FG et al., J Clin Invest 1998 (PMC508608)",
    "url": "https://doi.org/10.1172/JCI1355",
-   "quote": "IL-6 and IFN-alpha levels in nasal lavage fluids peaked early (day 2) and correlated directly with viral titres, temperature, mucus production, and symptom scores."
+   "quote": "nasal lavage fluid, plasma, and serum obtained serially from 19 volunteers experimentally infected with influenza A/Texas/36/91 (H1N1) ... IL-6 and IFN-alpha levels in nasal lavage fluids peaked early (day 2) and correlated directly with viral titers, temperature, mucus production, and symptom scores."
   },
   {
    "claim": "Cytokines signal the hypothalamus to raise the temperature set point, which starts shivering, skin vessel narrowing and the feeling of chilliness; body temperature rises while the person feels cold.",
