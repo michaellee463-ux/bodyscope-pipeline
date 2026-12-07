@@ -104,3 +104,47 @@ Your fever and body aches during flu are mostly your own alarm system, not the v
 16. In *mice,* | a tiny | *nerve cluster* | behind the nose | carries that signal | *to the brain.*
 17. Why the same flu | *flattens* one person | and *spares* another | is still | *unexplained.*
 18. Follow *BodyScope* | for more.
+
+## Phonemes (am_puck, en-us, read from build/phonemes.txt - build/ is gitignored)
+```
+[0] Your fever and body aches are not the virus hurting you.
+    jʊɹ fˈiːvɚ ænd bˈɑːdi ˈeɪkz ɑːɹ nˌɑːt ðə vˈaɪɹəs hˈɜːɾɪŋ juː.
+[1] What is actually making you feel that bad?
+    wˌʌt ɪz ˈæktʃuːəli mˌeɪkɪŋ juː fˈiːl ðæt bˈæd?
+[2] It starts in the lining of your nose and throat.
+    ɪt stˈɑːɹts ɪnðə lˈaɪnɪŋ ʌv jʊɹ nˈoʊz ænd θɹˈoʊt.
+[3] Each virus is a sphere about one hundred nanometres wide, covered in spikes.
+    ˈiːtʃ vˈaɪɹəs ɪz ɐ sfˈɪɹ ɐbˌaʊt wˈʌn hˈʌndɹɪd nˌænoʊmˈiːɾɚz wˈaɪd, kˈʌvɚd ɪn spˈaɪks.
+[4] One spike grabs a sugar on your cell, and the cell pulls it in.
+    wˈʌn spˈaɪk ɡɹˈæbz ɐ ʃˈʊɡɚɹ ˌɔn jʊɹ sˈɛl, ænd ðə sˈɛl pˈʊlz ɪɾ ˈɪn.
+[5] Eight gene segments reach the nucleus in about an hour.
+    ˈeɪt dʒˈiːn sˈɛɡmənts ɹˈiːtʃ ðə nˈuːklɪəs ɪn ɐbˌaʊt ɐn ˈaʊɚ.
+[6] Your own cell then builds the parts for new copies.
+    jʊɹ ˈoʊn sˈɛl ðˈɛn bˈɪldz ðə pˈɑːɹts fɔːɹ nˈuː kˈɑːpɪz.
+[7] About six hours in, it starts producing them, for five hours more.
+    ɐbˌaʊt sˈɪks ˈaʊɚz ˈɪn, ɪt stˈɑːɹts pɹədˈuːsɪŋ ðˌɛm, fɔːɹ fˈaɪv ˈaʊɚz mˈɔːɹ.
+[8] In one model, a single infected cell seeded about twenty-two more.
+    ɪn wˈʌn mˈɑːdəl, ɐ sˈɪŋɡəl ɪnfˈɛktᵻd sˈɛl sˈiːdᵻd ɐbˌaʊt twˈɛntitˈuː mˈɔːɹ.
+[9] A second spike cuts the sugars in your mucus, so copies spread.
+    ɐ sˈɛkənd spˈaɪk kˈʌts ðə ʃˈʊɡɚz ɪn jʊɹ mjˈuːkəs, sˌoʊ kˈɑːpɪz spɹˈɛd.
+[10] Shedding peaks on day two, and averages just under five days.
+    ʃˈɛdɪŋ pˈiːks ˌɔn dˈeɪ tˈuː, ænd ˈævɹɪdʒᵻz dʒˈʌst ˌʌndɚ fˈaɪv dˈeɪz.
+[11] Meanwhile, your infected cells are screaming for help.
+    mˈiːnwaɪl, jʊɹ ɪnfˈɛktᵻd sˈɛlz ɑːɹ skɹˈiːmɪŋ fɔːɹ hˈɛlp.
+[12] In volunteers, two of those signals peaked on day two, alongside the fever.
+    ɪn vˌɑːləntˈɪɹz, tˈuː ʌv ðoʊz sˈɪɡnəlz pˈiːkt ˌɔn dˈeɪ tˈuː, ɐlˈɔŋsaɪd ðə fˈiːvɚ.
+[13] They reset the thermostat in your hypothalimus.
+    ðeɪ ɹᵻsˈɛt ðə θˈɜːməstˌæt ɪn jʊɹ hˌaɪpoʊθˈælɪməs.
+[14] So you shiver and feel freezing while your temperature climbs.
+    sˌoʊ juː ʃˈɪvɚ ænd fˈiːl fɹˈiːzɪŋ wˌaɪl jʊɹ tˈɛmpɹɪtʃɚ klˈaɪmz.
+[15] The same alarm drives prostaglandins in your muscles, the leading explanation for the ache.
+    ðə sˈeɪm ɐlˈɑːɹm dɹˈaɪvz pɹˈɑːstɐɡlˌændɪnz ɪn jʊɹ mˈʌsəlz, ðə lˈiːdɪŋ ɛksplɐnˈeɪʃən fɚðɪ ˈeɪk.
+[16] In mice, a tiny nerve cluster behind the nose carries that signal to the brain.
+    ɪn mˈaɪs, ɐ tˈaɪni nˈɜːv klˈʌstɚ bᵻhˌaɪnd ðə nˈoʊz kˈæɹiz ðæt sˈɪɡnəl tə ðə bɹˈeɪn.
+[17] Why the same flu flattens one person and spares another is still unexplained.
+    wˌaɪ ðə sˈeɪm flˈuː flˈæʔnz wˈʌn pˈɜːsən ænd spˈɛɹz ɐnˈʌðɚɹ ɪz stˈɪl ˌʌnɛksplˈeɪnd.
+[18] Follow BodyScope for more.
+    fˈɑːloʊ bˈɑːdi skˈoʊp fɔːɹ mˈɔːɹ.
+```
+Only fix needed: line 13 is spoken from the respelling "hypothalimus" (hˌaɪpoʊθˈælɪməs); the
+correct spelling made am_puck say "thal-AM-us" (hˌaɪpoʊθˈælæməs). Captions show "hypothalamus".
