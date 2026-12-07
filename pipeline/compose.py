@@ -270,9 +270,11 @@ def path_at(pts, f):
 
 def env(fx, t, fo=0.3):
     fi = fx.get("fade_in", 0.25)
+    fo = fx.get("fade_out", fo)
     if t < fx["_t0"] or t > fx["_t1"]:
         return 0.0
-    return max(0.0, min(1.0, (t - fx["_t0"]) / fi if fi > 0 else 1.0, (fx["_t1"] - t) / fo))
+    return max(0.0, min(1.0, (t - fx["_t0"]) / fi if fi > 0 else 1.0,
+                        (fx["_t1"] - t) / fo if fo > 0 else 1.0))
 
 
 def bean(frame, cx, cy, size, rgb, strength, flip=False):
@@ -295,6 +297,114 @@ def bean(frame, cx, cy, size, rgb, strength, flip=False):
     if xa < xb and ya < yb:
         roi = frame[ya:yb, xa:xb]
         cv2.add(roi, can[ya - y0:yb - y0, xa - x0:xb - x0], dst=roi)
+
+
+# ------------------------------------------------------------------ drawn diagrams (illustrations)
+# These are hand-drawn schematics, not atlas anatomy. Every spec that uses them marks them
+# "ILLUSTRATION" on screen, because they are stylised and not to scale.
+SPIKE_A = (90, 205, 255)     # the spike that grabs the cell's sugar (RGB)
+SPIKE_B = (120, 255, 170)    # the spike that cuts sugars
+GENES = (255, 205, 70)
+MEMBR = (235, 150, 165)
+
+
+def draw_virion(can, t, R):
+    """One flu virus particle: envelope, two kinds of surface spike, eight gene segments (1 + 7)."""
+    n = can.shape[0]
+    c = n // 2
+    env = int(R * 0.52)
+    spin = t * 9.0
+    tip = max(3, int(R * 0.05))
+    for k in range(28):
+        a = math.radians(spin + k * 360 / 28)
+        ca, sa = math.cos(a), math.sin(a)
+        x0, y0 = c + env * ca, c + env * sa
+        L = R * 0.19
+        x1, y1 = c + (env + L) * ca, c + (env + L) * sa
+        cut = k % 4 == 3
+        col = (*bgr(SPIKE_B if cut else SPIKE_A), 255)
+        cv2.line(can, (int(x0), int(y0)), (int(x1), int(y1)), col, max(2, int(R * 0.022)), cv2.LINE_AA)
+        if cut:
+            cv2.circle(can, (int(x1), int(y1)), tip, col, -1, cv2.LINE_AA)
+        else:
+            w = R * 0.045
+            pts = np.array([[x1 + w * -sa, y1 + w * ca], [x1 + w * sa, y1 - w * ca],
+                            [x1 + L * 0.42 * ca, y1 + L * 0.42 * sa]], np.int32)
+            cv2.fillConvexPoly(can, pts, col, cv2.LINE_AA)
+    cv2.circle(can, (c, c), env, (62, 42, 30, 255), -1, cv2.LINE_AA)
+    cv2.circle(can, (c, c), env, (*bgr(MEMBR), 255), max(2, int(R * 0.022)), cv2.LINE_AA)
+    cv2.circle(can, (c, c), int(env * 0.88), (*bgr(MEMBR), 110), max(1, int(R * 0.012)), cv2.LINE_AA)
+    for k in range(8):                                    # 1 + 7: one segment in the middle, seven around
+        if k == 0:
+            gx, gy, ln = c, c, env * 0.60
+        else:
+            a = math.radians(k * 360 / 7 - 90)
+            gx, gy = c + env * 0.58 * math.cos(a), c + env * 0.58 * math.sin(a)
+            ln = env * 0.46
+        wob = 0.3 * math.sin(t * 1.6 + k)
+        pts = []
+        for i in range(13):                               # one gene segment: a short coiled strand
+            f = i / 12 - 0.5
+            pts.append([gx + math.sin(f * 11 + wob) * env * 0.085, gy + f * ln])
+        cv2.polylines(can, [np.array(pts, np.int32)], False, (*bgr(GENES), 255),
+                      max(2, int(R * 0.030)), cv2.LINE_AA)
+
+
+def draw_cell(can, t, R):
+    """An airway lining cell being used to make copies: virus in, nucleus, new copies budding out."""
+    n = can.shape[0]
+    c = n // 2
+    cx, cy = c, c + int(R * 0.14)
+    ax, by = int(R * 0.72), int(R * 0.52)
+    cv2.ellipse(can, (cx, cy), (ax, by), 0, 0, 360, (78, 54, 44, 255), -1, cv2.LINE_AA)
+    cv2.ellipse(can, (cx, cy), (ax, by), 0, 0, 360, (*bgr(MEMBR), 255), max(2, int(R * 0.024)), cv2.LINE_AA)
+    for k in range(13):                                   # sugars on the cell surface (what a spike grabs)
+        a = math.radians(-170 + k * 14)
+        px, py = cx + ax * math.cos(a), cy + by * math.sin(a)
+        cv2.circle(can, (int(px), int(py)), max(2, int(R * 0.022)), (*bgr((255, 240, 180)), 255), -1, cv2.LINE_AA)
+    nx, ny, nr = cx - int(R * 0.18), cy + int(R * 0.06), int(R * 0.24)
+    cv2.circle(can, (nx, ny), nr, (52, 30, 24, 255), -1, cv2.LINE_AA)
+    cv2.circle(can, (nx, ny), nr, (*bgr((190, 160, 255)), 255), max(2, int(R * 0.02)), cv2.LINE_AA)
+    for k in range(4):
+        a = math.radians(t * 22 + k * 90)
+        gx, gy = nx + nr * 0.5 * math.cos(a), ny + nr * 0.5 * math.sin(a)
+        cv2.circle(can, (int(gx), int(gy)), max(2, int(R * 0.025)), (*bgr(GENES), 255), -1, cv2.LINE_AA)
+    for k in range(5):                                    # fresh parts moving from the nucleus to the surface
+        q = (t / 2.6 + k / 5) % 1.0
+        a = math.radians(-60 + k * 26)
+        px = nx + (cx + ax * 0.82 * math.cos(a) - nx) * q
+        py = ny + (cy + by * 0.82 * math.sin(a) - ny) * q
+        cv2.circle(can, (int(px), int(py)), max(2, int(R * 0.022)),
+                   (*bgr(GENES), int(230 * (1 - q) ** 0.6)), -1, cv2.LINE_AA)
+    p = (t / 3.4) % 1.0
+    road = [(c - R * 0.62, c - R * 0.72), (cx - ax * 0.55, cy - by * 0.80), (nx - nr * 0.8, ny - nr * 0.8)]
+    if p < 0.5:                                           # one virus arriving and being taken inside
+        u = smooth(p / 0.5) * (len(road) - 1)
+        i = min(len(road) - 2, int(u))
+        f = u - i
+        vx = road[i][0] + (road[i + 1][0] - road[i][0]) * f
+        vy = road[i][1] + (road[i + 1][1] - road[i][1]) * f
+        cv2.circle(can, (int(vx), int(vy)), max(4, int(R * 0.07)), (*bgr(SPIKE_A), 255), -1, cv2.LINE_AA)
+        for k in range(8):                                # its spikes
+            a = math.radians(k * 45 + t * 60)
+            cv2.line(can, (int(vx), int(vy)),
+                     (int(vx + R * 0.105 * math.cos(a)), int(vy + R * 0.105 * math.sin(a))),
+                     (*bgr(SPIKE_A), 255), max(1, int(R * 0.016)), cv2.LINE_AA)
+    for k in range(3):                                    # new copies budding off the far side
+        q = (p + 0.55 + k * 0.17) % 1.0
+        if q > 0.55:
+            continue
+        a = math.radians(-34 + k * 34)
+        ca, sa = math.cos(a), math.sin(a)
+        d = 1.0 + smooth(q / 0.55) * 0.42
+        bx, byy = cx + ax * ca * d, cy + by * sa * d
+        fade = int(255 * (1 - smooth(max(0.0, (q - 0.32) / 0.23))))
+        cv2.circle(can, (int(bx), int(byy)), max(3, int(R * 0.055)), (*bgr(SPIKE_A), fade), -1, cv2.LINE_AA)
+        for j in range(6):
+            aa = math.radians(j * 60 + t * 50)
+            cv2.line(can, (int(bx), int(byy)),
+                     (int(bx + R * 0.085 * math.cos(aa)), int(byy + R * 0.085 * math.sin(aa))),
+                     (*bgr(SPIKE_A), fade), max(1, int(R * 0.014)), cv2.LINE_AA)
 
 
 # ------------------------------------------------------------------ one segment frame
@@ -420,6 +530,29 @@ def draw_segment(ep, g, t):
             blit(frame, can, cx, cy, e)
             if fx.get("text"):
                 blit(frame, text_sprite(fx["text"], 38, 460, stroke=4, box=(8, 16, 38, 215)), cx, cy + R + 52, e)
+        elif kind == "diagram":
+            # A drawn diagram in a circular inset, clearly marked as an illustration (never atlas anatomy):
+            # "virion" = one flu virus particle, "cell" = an airway cell being used to make copies.
+            cx, cy, R = fx.get("x", 540), fx.get("y", 640), fx.get("r", 230)
+            if fx.get("anchor"):
+                ax, ay = P(meta["anchors"][fx["anchor"]])
+                if e > 0.35:
+                    cv2.line(frame, (int(ax), int(ay)), (int(cx), int(cy)), bgr(CYAN), 3, cv2.LINE_AA)
+                    cv2.circle(frame, (int(ax), int(ay)), 9, bgr(CYAN), -1, cv2.LINE_AA)
+            n = 2 * R + 12
+            can = np.zeros((n, n, 4), np.uint8)
+            cv2.circle(can, (n // 2, n // 2), R, (26, 16, 8, 255), -1, cv2.LINE_AA)
+            (draw_cell if fx.get("kind") == "cell" else draw_virion)(can, t, R)
+            mask = np.zeros((n, n), np.uint8)
+            cv2.circle(mask, (n // 2, n // 2), R, 255, -1, cv2.LINE_AA)
+            can[..., 3] = np.minimum(can[..., 3], mask)
+            cv2.circle(can, (n // 2, n // 2), R, (255, 225, 120, 255), 6, cv2.LINE_AA)
+            blit(frame, can, cx, cy, e)
+            for lab in fx.get("labels", []):
+                blit(frame, text_sprite(lab["text"], lab.get("size", 32), lab.get("max_w", 330), stroke=3,
+                                        box=(8, 16, 38, 230)), cx + lab.get("dx", 0), cy + lab.get("dy", 0), e)
+            if fx.get("text"):
+                blit(frame, text_sprite(fx["text"], 34, 560, stroke=4, box=(8, 16, 38, 215)), cx, cy + R + 46, e)
         elif kind == "title":
             band = np.zeros((1, 1, 3), np.uint8)
             y1 = fx.get("y", 330)

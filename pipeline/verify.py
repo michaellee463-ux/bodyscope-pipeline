@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-FX_TYPES = {"title", "mover", "stream", "burst", "pulse", "spot", "label", "villi", "endcard"}
+FX_TYPES = {"title", "mover", "stream", "burst", "pulse", "spot", "label", "villi", "diagram", "endcard"}
 NC = re.compile(r"kidney|renal (pelvis|pyramid|column|cortex|medulla|papilla|sinus)|caly[xc]|cochlea|labyrinth|"
                 r"semicircular|vestibul|saccule|utricle", re.I)
 # Explain, never advise: no instructions, doses, remedies or treatment claims.

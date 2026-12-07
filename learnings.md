@@ -11,9 +11,19 @@
 5. "Foods that cleanse/fix organ X" lists get views (12.2M, 10.3M) but are health advice. Never make them.
 6. The niche is full of near-identical AI clips. Real anatomy, a real explanation, sources and a twist are our
    difference; YouTube will not monetize template content.
+7. (New, 2026-12-07, tentative) Invert the standard framing of a topic rather than retelling it. Every flu
+   explainer narrates the virus attacking; ours opens with "your fever and body aches are not the virus
+   hurting you" and holds the answer to the second half. Costs nothing, and it is still true to the sources.
+8. (New, 2026-12-07) Mix drawn diagrams with the atlas where the atlas cannot show the thing. Cells and
+   viruses have no atlas model, so compose.py now has a "diagram" fx (virion, infected cell) drawn in a
+   circular inset and always captioned "ILLUSTRATION". Keep real anatomy and drawings visibly different.
+9. (New, 2026-12-07) Say the limit out loud when the evidence has one: "in one model", "in volunteers",
+   "in mice", "still unexplained". It costs about five words per beat and it is what keeps a health Short
+   honest; it also gives the video its ending (an open question), which is a better close than a summary.
 
 ## Log
 - 2026-11-28: channel planned; study done (10 vidIQ credits). Free plan = 150 credits/month, 25 left until Dec 22.
 - 2026-11-29: video 1 made (swallow a pill). No performance data yet.
 - 2026-11-30: test video 2 (swallow gum) made; vidIQ 0 credits. Voice pauses tightened (Michael: MoneyScope voice was choppy).
 - 2026-12-06: FIRST LIVE POST (YouTube only). vidIQ 0 credits. Topic: crack your knuckles (one-off; hook = doctor's one-hand 50-year experiment, result held to the end). 205 words → 70.8 s. Fact-check lessons: a hook question must not presuppose a false answer (add "if either"); one cross-sectional association ≠ effect; quote a study by its conclusion when its abstract and tables disagree. Kokoro reads "separate" (verb) as the adjective: respell "sepperate". shots.py: put several 're:' patterns in ONE regex per role (two entries break the expansion). Hands in anatomical position sit at the plate edges: frame margin ~1.9 to keep both hands in a 9:16 crop.
+- 2026-12-07: Short 2 (flu: what the flu virus does inside your body; Michael's queued topic). 206 words -> 70.1 s. vidIQ 0 credits (renews Dec 22), Metricool brand 8613814 still has no metrics on the one published video, so no new performance data; angle from the Nov 28 study + a web check. New in the pipeline: compose.py "diagram" fx (virion + infected-cell illustrations, labelled ILLUSTRATION) and a per-fx "fade_out" so two diagram fx can hand over without a blink (fade_out 0 used to divide by zero in env()). Atlas trap: the Z-Anatomy "Hypothalamus" mesh has ONE stray vertex at z=1.148, 46 cm below the organ (core z 1.604-1.624, centre 0,-0.0116,1.6139) - framing or anchoring on it zooms the camera out to the whole torso; frame on Thalamus/Pons/Midbrain and anchor with "xyz:". Kokoro reads "hypothalamus" as thal-AM-us; respell "hypothalimus". Label boxes: measure wrapped line widths before rendering (a 3-line label with a one-word last line looks broken) - max_w 640 is too narrow for a two-line label of about 20 characters per line.
