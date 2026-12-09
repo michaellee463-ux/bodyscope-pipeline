@@ -11,6 +11,8 @@ elif command -v blender >/dev/null; then BLENDER=blender;
 elif [ -x /Applications/Blender.app/Contents/MacOS/Blender ]; then BLENDER=/Applications/Blender.app/Contents/MacOS/Blender;
 else echo "no Blender found (run pipeline/setup.sh)"; exit 1; fi
 mkdir -p "$EP/build"
+FMT="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1])).get("format","short"))' "$EP/spec.json")"
+if [ "$FMT" = long ]; then export BS_PLATE="${BS_PLATE:-2880x1620}"; fi   # 16:9 plates for long-form
 
 echo "== 1/7 verify spec";            "$PY" "$HERE/verify.py" "$EP"
 echo "== 2/7 narration";              "$PY" "$HERE/voice.py" "$EP"
@@ -21,7 +23,12 @@ if [ "${SKIP_SHOTS:-0}" != 1 ]; then
   grep -E "^SHOT" "$EP/build/shots.log" || true
   grep -q "SHOTS DONE" "$EP/build/shots.log" || { grep -E "ERROR|Error|Traceback" -A4 "$EP/build/shots.log" | tail -30; echo "3D render failed"; exit 1; }
 fi
-echo "== 5/7 compose";                "$PY" "$HERE/compose.py" "$EP" --preview; "$PY" "$HERE/compose.py" "$EP"
+if [ "$FMT" = long ]; then
+  echo "== 5/7 compose";              "$PY" "$HERE/compose.py" "$EP" --preview --every 15; "$PY" "$HERE/compose.py" "$EP"
+else
+  echo "== 5/7 compose";              "$PY" "$HERE/compose.py" "$EP" --preview; "$PY" "$HERE/compose.py" "$EP"
+fi
 echo "== 6/7 video QC";               "$PY" "$HERE/finalize.py" "$EP"
+echo "== 6b narration QC (cut-off + captions)"; "$PY" "$HERE/narration_qc.py" "$EP"
 echo "== 7/7 thumbnail";              "$PY" "$HERE/thumbnail.py" "$EP"
 echo "BUILD OK: $EP/video.mp4  $EP/thumbnail.jpg   (look at $EP/build/contact.jpg before posting)"

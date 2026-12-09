@@ -9,7 +9,8 @@ import re
 import sys
 from pathlib import Path
 
-FX_TYPES = {"title", "mover", "stream", "burst", "pulse", "spot", "label", "villi", "diagram", "endcard"}
+FX_TYPES = {"title", "mover", "stream", "burst", "pulse", "spot", "label", "villi", "diagram", "endcard",
+            "panel", "chapter", "bigtext", "count"}
 NC = re.compile(r"kidney|renal (pelvis|pyramid|column|cortex|medulla|papilla|sinus)|caly[xc]|cochlea|labyrinth|"
                 r"semicircular|vestibul|saccule|utricle", re.I)
 # Explain, never advise: no instructions, doses, remedies or treatment claims.
@@ -86,7 +87,13 @@ def main(ep):
         if len(m["youtube_title"]) > 100:
             bad.append("youtube_title over 100 characters")
         tags = m["hashtags"]
-        if len(tags) != 10 or tags[0].lower() != "#shorts" or tags[-1].lower() != "#bodyscope":
+        if s.get("format") == "long":   # long-form: no #shorts, chapters in the description
+            if not (3 <= len(tags) <= 10) or any(x.lower() == "#shorts" for x in tags) or tags[-1].lower() != "#bodyscope":
+                bad.append("hashtags (long-form): 3-10, no #shorts, last #bodyscope")
+            chap = re.findall(r"^(\d+):(\d\d) ", m["description"], re.M)
+            if len(chap) < 3 or chap[0] != ("0", "00"):
+                bad.append("long-form description needs chapters: at least 3 lines 'M:SS Title', first 0:00")
+        elif len(tags) != 10 or tags[0].lower() != "#shorts" or tags[-1].lower() != "#bodyscope":
             bad.append("hashtags: need exactly 10, first #shorts, last #bodyscope")
         for need in ("Sources:", "Z-Anatomy", "BodyParts3D", "CC BY-SA", "Not medical advice."):
             if need not in m["description"]:
@@ -99,7 +106,8 @@ def main(ep):
         text = " ".join([x["say"] + " " + x.get("caption", "") for x in s["sentences"]] +
                         [m["youtube_title"], m["description"].replace("Not medical advice.", ""),
                          m["tiktok_caption"].replace("Not medical advice.", "")] +
-                        [fx.get("text", "") for fx in s["fx"]])
+                        [fx.get("text", "") + " " + fx.get("title", "") + " " +
+                         " ".join(l.get("text", "") for l in fx.get("labels", [])) for fx in s["fx"]])
         hit = ADVICE.search(text)
         if hit:
             bad.append(f"advice / treatment wording found: {hit.group(0)!r} (explain how the body works; never advise)")

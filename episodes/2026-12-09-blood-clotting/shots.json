@@ -1,0 +1,203 @@
+{
+ "hand": {
+  "vessels": [
+   "Radial artery.l",
+   "Ulnar artery.l",
+   "Superficial palmar arch.l",
+   "Deep palmar arch.l",
+   "Common palmar digital arteries.l",
+   "Proper palmar digital arteries.l",
+   "Palmar metacarpal arteries.l",
+   "Palmar digital veins.l",
+   "Superficial venous palmar arch.l",
+   "Deep venous palmar arch.l",
+   "Cephalic vein.l",
+   "Basilic vein.l"
+  ],
+  "glow": [
+   "Proper palmar digital arteries.l",
+   "Common palmar digital arteries.l",
+   "Superficial palmar arch.l"
+  ],
+  "frame": {
+   "on": [
+    "Distal phalanx of third finger of hand.l",
+    "Distal phalanx of first finger of hand.l",
+    "Fifth metacarpal bone.l",
+    "First metacarpal bone.l"
+   ],
+   "margin": 1.22,
+   "shift_up": 0.0,
+   "shift_right": 0.17,
+   "roll": 180
+  },
+  "ghost_alpha": 0.08,
+  "anchors": {
+   "cut": "at:Distal phalanx of second finger of hand.l:0.5,0.0,0.55",
+   "palm": "center:Third metacarpal bone.l",
+   "thumb": "center:First metacarpal bone.l"
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.04
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  },
+  "ghost_exclude": "Femur|Hip bone|Patella|Tibia|Fibula|Sacrum|Coccyx|vertebra|Rib|Costal|Sternum|Xiphoid|Manubrium"
+ },
+ "finger": {
+  "vessels": [
+   "Proper palmar digital arteries.l",
+   "Common palmar digital arteries.l",
+   "Palmar digital veins.l",
+   "Dorsal digital arteries of hand.l",
+   "Superficial palmar arch.l",
+   "Superficial venous palmar arch.l"
+  ],
+  "glow": [
+   "Proper palmar digital arteries.l"
+  ],
+  "ghost_alpha": 0.08,
+  "frame": {
+   "on": [
+    "Distal phalanx of second finger of hand.l",
+    "Middle phalanx of second finger of hand.l",
+    "Proximal phalanx of second finger of hand.l"
+   ],
+   "margin": 1.35,
+   "shift_up": 0.0,
+   "shift_right": 0.2,
+   "roll": 180
+  },
+  "anchors": {
+   "cut": "at:Distal phalanx of second finger of hand.l:0.5,0.0,0.55",
+   "tip": "top:Distal phalanx of second finger of hand.l",
+   "mid": "center:Middle phalanx of second finger of hand.l"
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.05
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  },
+  "ghost_exclude": "Femur|Hip bone|Patella|Tibia|Fibula|Sacrum|Coccyx|vertebra|Rib|Costal|Sternum|Xiphoid|Manubrium"
+ },
+ "marrow": {
+  "organs": [
+   "Hip bone.l",
+   "Hip bone.r",
+   "Manubrium of sternum",
+   "Body of sternum",
+   "Xiphoid process"
+  ],
+  "glow": [
+   "Hip bone.l",
+   "Hip bone.r",
+   "Manubrium of sternum",
+   "Body of sternum"
+  ],
+  "colors": {
+   "Hip bone|Sternum": [
+    1.0,
+    0.55,
+    0.45
+   ]
+  },
+  "ghost_alpha": 0.07,
+  "frame": {
+   "on": [
+    "Frontal bone",
+    "Hip bone.l",
+    "Hip bone.r",
+    "Clavicle.l",
+    "Clavicle.r"
+   ],
+   "margin": 1.06,
+   "shift_up": 0.0,
+   "shift_right": 0.17
+  },
+  "anchors": {
+   "hip": "center:Hip bone.r",
+   "sternum": "center:Body of sternum"
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.06
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.52
+   ]
+  }
+ },
+ "body": {
+  "vessel_collections": [
+   "Systemic arteries",
+   "Systemic veins"
+  ],
+  "organ_collections": [
+   "Heart"
+  ],
+  "glow": [
+   "Thoracic aorta",
+   "Abdominal aorta"
+  ],
+  "ghost_alpha": 0.05,
+  "frame": {
+   "on": [
+    "Frontal bone",
+    "Hip bone.l",
+    "Hip bone.r",
+    "Humerus.l",
+    "Humerus.r"
+   ],
+   "margin": 1.05,
+   "shift_up": 0.0
+  },
+  "paths": {
+   "aorta": [
+    "along:Thoracic aorta",
+    "along:Abdominal aorta"
+   ]
+  },
+  "anchors": {
+   "heart": "center:Left ventricle",
+   "aorta": "center:Abdominal aorta"
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.05
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

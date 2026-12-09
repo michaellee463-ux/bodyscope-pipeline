@@ -19,9 +19,66 @@ BIG_PILL = make_pill(250)
 BIG_GUM = make_gum(240)   # drawn at full size: scaling the small sprite up inside its own canvas clips it
 
 
+def main_long(ep, spec):
+    """Long-form thumbnail: 1280x720 JPEG. Drawn at 1920x1080 (the video frame), then resized.
+    spec["thumbnail"]: shot, zoom, center, mark (anchor for a red glow), text (*word* = accent), text_y,
+    inset {kind, p, x, y, r} = a round magnifier with a drawn diagram (pipeline/diagrams.py), tag."""
+    import compose
+    import diagrams
+    compose.set_format("long")
+    th = spec["thumbnail"]
+    base, _, meta = compose.plate(ep, th["shot"])
+    PH, PW = base.shape[:2]
+    W, H = compose.W, compose.H
+    z = th.get("zoom", 1.0)
+    cx, cy = th.get("center", [0.5, 0.5])
+    w, h = PW / z, PH / z
+    x0 = min(PW - w, max(0.0, cx * PW - w / 2))
+    y0 = min(PH - h, max(0.0, cy * PH - h / 2))
+    s = W / w
+    frame = cv2.warpAffine(base, np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (W, H),
+                           flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+    frame = cv2.convertScaleAbs(frame, alpha=1.15, beta=4)
+    mx = my = None
+    if th.get("mark"):
+        ax, ay = meta["anchors"][th["mark"]]
+        mx, my = (ax * PW - x0) * s, (ay * PH - y0) * s
+        compose.glow(frame, mx, my, 120, (255, 60, 60), 1.0)
+        compose.glow(frame, mx, my, 50, (255, 120, 110), 1.0)
+    ins = th.get("inset")
+    if ins:
+        R = ins.get("r", 320)
+        n = 2 * R
+        can = np.empty((n, n, 3), np.uint8)
+        can[:] = (40, 22, 12)
+        diagrams.draw(ins["kind"], can, ins.get("t", 2.0), 1.0, {"p": [ins.get("p", 3.0), ins.get("p", 3.0)]})
+        m = np.zeros((n, n), np.uint8)
+        cv2.circle(m, (R, R), R - 2, 255, -1, cv2.LINE_AA)
+        if mx is not None:
+            cv2.line(frame, (int(mx), int(my)), (int(ins["x"] - R * 0.7), int(ins["y"] - R * 0.7)), (255, 225, 120), 6, cv2.LINE_AA)
+        compose.blit(frame, np.dstack([can, m]), ins["x"], ins["y"])
+        cv2.circle(frame, (int(ins["x"]), int(ins["y"])), R, (255, 225, 120), 8, cv2.LINE_AA)
+    if th.get("text"):
+        y = th.get("text_y", 900)
+        band = frame[max(0, y - 190):min(H, y + 190)]
+        ramp = 1 - 0.55 * np.sin(np.linspace(0, np.pi, band.shape[0], dtype=np.float32))[:, None, None]
+        band[:] = (band * ramp).astype(np.uint8)
+        compose.blit(frame, compose.text_sprite(th["text"], th.get("size", 150), 1800, stroke=16), W / 2, y)
+    if th.get("tag"):
+        spr = compose.text_sprite(th["tag"], 30, 800, fill=(205, 215, 235), stroke=3, box=(30, 18, 10, 230))
+        compose.blit(frame, spr, ins["x"], ins["y"] + ins.get("r", 320) + 30)
+    out = ep / "thumbnail.jpg"
+    small = cv2.resize(frame, (1280, 720), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(str(out), small, [cv2.IMWRITE_JPEG_QUALITY, 90])
+    print("thumbnail (1280x720) ->", out)
+
+
 def main(ep):
     ep = Path(ep)
-    th = json.loads((ep / "spec.json").read_text())["thumbnail"]
+    spec = json.loads((ep / "spec.json").read_text())
+    if spec.get("format") == "long":
+        return main_long(ep, spec)
+    th = spec["thumbnail"]
     base, _, meta = plate(ep, th["shot"])
     PH, PW = base.shape[:2]
     z = th.get("zoom", 1.2)

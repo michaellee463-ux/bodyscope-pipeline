@@ -38,7 +38,8 @@ ONLY = set(argv[1:])
 ROOT = Path(__file__).resolve().parent.parent
 LIB = str(ROOT / "assets" / "atlas" / "Startup.blend")
 OUT = EP / "build" / "shots"
-PW, PH = [int(v) for v in os.environ.get("BS_PLATE", "1620x2880").split("x")]  # 1.5x the frame: room to zoom
+# 1.5x the frame: room to zoom. Shorts 1620x2880 (9:16); long-form sets BS_PLATE=2880x1620 (16:9)
+PW, PH = [int(v) for v in os.environ.get("BS_PLATE", "1620x2880").split("x")]
 SAMPLES = int(os.environ.get("BS_SAMPLES", "16"))
 FRONT = -1.0  # the atlas body faces -Y
 GEO = ("MESH", "CURVE")
@@ -354,11 +355,19 @@ def build(sid, shot):
     tan_h = tan_v * PW / PH
     dist = max(half_h / tan_v, half_w / tan_h) * fr.get("margin", 1.15) + depth
     tgt = ctr - u * (fr.get("shift_up", 0.06) * 2 * dist * tan_v)
+    # shift_right > 0 moves the subject LEFT on the plate (room for a diagram panel on the right; long-form)
+    roll = fr.get("roll", 0)          # 0 or 180: 180 turns the picture upside down (e.g. a hand with fingers up)
+    flip = -1.0 if roll == 180 else 1.0
+    tgt = tgt + r * (flip * fr.get("shift_right", 0.0) * 2 * dist * tan_h)
     cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d)
     scene.collection.objects.link(cam)
     cam_d.lens = lens; cam_d.sensor_fit = "VERTICAL"; cam_d.sensor_height = 36
     cam.location = tgt + d * dist
-    cam.rotation_euler = (tgt - cam.location).to_track_quat("-Z", "Y").to_euler()
+    q = (tgt - cam.location).to_track_quat("-Z", "Y")
+    if roll == 180:
+        from mathutils import Quaternion
+        q = q @ Quaternion((0.0, 0.0, 1.0), math.pi)
+    cam.rotation_euler = q.to_euler()
     cam_d.clip_start = max(0.001, dist / 200); cam_d.clip_end = dist * 20
     scene.camera = cam
 

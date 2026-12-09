@@ -229,7 +229,10 @@ def main(ep):
     qc["checks"]["clicks_at_pauses"] = {"ok": not clicks, "at_s": clicks}
 
     dur = len(final) / SR
-    qc["checks"]["duration_61_75"] = {"ok": 61.0 <= dur <= 75.0, "value": round(dur, 2)}
+    if json.loads((ep / "spec.json").read_text()).get("format") == "long":
+        qc["checks"]["duration_180_360"] = {"ok": 180.0 <= dur <= 360.0, "value": round(dur, 2)}
+    else:
+        qc["checks"]["duration_61_75"] = {"ok": 61.0 <= dur <= 75.0, "value": round(dur, 2)}
     qc["ok"] = all(c["ok"] for c in qc["checks"].values())
     qc["duration"] = dur
     (b / "audio_qc.json").write_text(json.dumps(qc, indent=1, default=lambda o: o.item()))

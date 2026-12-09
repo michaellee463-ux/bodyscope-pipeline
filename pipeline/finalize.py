@@ -21,14 +21,19 @@ def main(ep):
     d = re.search(r"Duration: (\d+):(\d+):([\d.]+)", info)
     dur = int(d.group(1)) * 3600 + int(d.group(2)) * 60 + float(d.group(3)) if d else 0.0
     size_mb = out.stat().st_size / 1e6
+    long_form = json.loads((ep / "spec.json").read_text()).get("format") == "long"
     checks = {
         "h264": bool(v and v.group(1) == "h264"),
-        "1080x1920": bool(v and (v.group(2), v.group(3)) == ("1080", "1920")),
         "30fps": bool(v and abs(float(v.group(4)) - 30) < 0.01),
         "aac": bool(a and a.group(1) == "aac"),
-        "duration_61_75": 61 <= dur <= 75,
         "under_100mb": size_mb < 100,
     }
+    if long_form:   # Wednesday long-form: 16:9, 3-6 minutes
+        checks["1920x1080"] = bool(v and (v.group(2), v.group(3)) == ("1920", "1080"))
+        checks["duration_180_360"] = 180 <= dur <= 360
+    else:
+        checks["1080x1920"] = bool(v and (v.group(2), v.group(3)) == ("1080", "1920"))
+        checks["duration_61_75"] = 61 <= dur <= 75
     res = {"ok": all(checks.values()), "checks": checks, "duration": round(dur, 2), "size_mb": round(size_mb, 1)}
     (ep / "build" / "video_qc.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))

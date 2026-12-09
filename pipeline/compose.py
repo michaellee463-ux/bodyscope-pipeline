@@ -32,12 +32,14 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
+FMT = "short"                # "long" = 16:9 long-form (set_format)
 ROOT = Path(__file__).resolve().parent.parent
 FONT = str(ROOT / "assets" / "fonts" / "ArchivoBlack-Regular.ttf")
 ACCENT = (255, 205, 70)      # RGB, the "drug" colour and caption highlight
 CYAN = (120, 225, 255)
 XFADE = 8                    # frames of dissolve between segments
 CAP_Y, CAP_X, CAP_W = 1385, 520, 830   # caption block centre and max width (clear of the Shorts buttons)
+CAP_SIZE, LABEL_TOP = 86, 230
 
 
 def smooth(u):
@@ -498,7 +500,7 @@ def draw_segment(ep, g, t):
             lx, ly = ax + fx.get("dx", 0), ay + fx.get("dy", -160)
             spr = text_sprite(fx["text"], fx.get("size", 44), fx.get("max_w", 640), stroke=4, box=(8, 16, 38, 215))
             lx = min(W - spr.shape[1] / 2 - 24, max(spr.shape[1] / 2 + 24, lx))   # keep the box on screen
-            ly = min(CAP_Y - 190, max(230, ly))                                   # clear of the top bar and captions
+            ly = min(CAP_Y - (110 if FMT == "long" else 190), max(LABEL_TOP, ly))   # clear of the top bar and captions
             if e > 0.35:
                 cv2.line(frame, (int(ax), int(ay)), (int(lx), int(ly)), bgr(CYAN), 3, cv2.LINE_AA)
                 cv2.circle(frame, (int(ax), int(ay)), 9, bgr(CYAN), -1, cv2.LINE_AA)
@@ -562,12 +564,29 @@ def draw_segment(ep, g, t):
             roi = frame[0:y1 + 260]
             ramp = np.linspace(0.62 * e, 0, roi.shape[0], dtype=np.float32)[:, None, None]
             roi[:] = (roi * (1 - ramp)).astype(np.uint8)
-            blit(frame, text_sprite(fx["text"], fx.get("size", 78), 960, stroke=10), W / 2, y1, e)
+            blit(frame, text_sprite(fx["text"], fx.get("size", 78), fx.get("max_w", 960), stroke=10), fx.get("x", W / 2), y1, e)
         elif kind == "endcard":
             frame[:] = (frame * (1 - 0.45 * e)).astype(np.uint8)
-            blit(frame, text_sprite(fx["text"], fx.get("size", 96), 940, stroke=11), W / 2, fx.get("y", 760), e)
+            blit(frame, text_sprite(fx["text"], fx.get("size", 96), fx.get("max_w", 940), stroke=11), W / 2, fx.get("y", 760), e)
             if fx.get("credit"):
-                blit(frame, text_sprite(fx["credit"], 30, 900, fill=(205, 215, 235), stroke=3), W / 2, 1700, e)
+                blit(frame, text_sprite(fx["credit"], 30, 1400 if FMT == "long" else 900, fill=(205, 215, 235), stroke=3),
+                     W / 2, fx.get("credit_y", 890 if FMT == "long" else 1700), e)
+        elif kind == "panel":
+            frame = draw_panel(frame, fx, t, e, uu, P, meta)
+        elif kind == "chapter":
+            spr = text_sprite(fx["text"], fx.get("size", 34), 1100, fill=(255, 255, 255), stroke=3, box=(70, 30, 12, 225))
+            blit(frame, spr, 48 + spr.shape[1] / 2, 64, e)
+        elif kind == "bigtext":
+            spr = text_sprite(fx["text"], fx.get("size", 64), fx.get("max_w", 900), stroke=fx.get("stroke", 7),
+                              box=(8, 16, 38, 215) if fx.get("box", True) else None)
+            blit(frame, spr, fx.get("x", W / 2), fx.get("y", H / 2), e)
+        elif kind == "count":
+            k = smooth((t - fx["_t0"]) / fx.get("dur", 1.6))
+            v = fx["value"] * k
+            txt = fx.get("fmt", "{:,.0f}").format(v)
+            spr = text_sprite(fx.get("prefix", "") + txt + fx.get("suffix", ""), fx.get("size", 70), fx.get("max_w", 1000),
+                              stroke=7, box=(8, 16, 38, 215))
+            blit(frame, spr, fx.get("x", W / 2), fx.get("y", H / 2), e)
     return frame
 
 
@@ -586,7 +605,7 @@ def chunks(text, n=3):
 def caption(frame, spec, tim, t):
     for i, s in enumerate(tim):
         if s["start"] <= t < s["end"] + 0.12:
-            cs = chunks(spec["sentences"][i].get("caption") or spec["sentences"][i]["say"])
+            cs = chunks(spec["sentences"][i].get("caption") or spec["sentences"][i]["say"], 5 if FMT == "long" else 3)
             lens = [len(re.sub(r"[*]", "", c)) + 2 for c in cs]
             tot = float(sum(lens))
             u = (t - s["start"]) / max(1e-6, s["end"] - s["start"])
@@ -594,7 +613,7 @@ def caption(frame, spec, tim, t):
             for c, ln in zip(cs, lens):
                 if u < (acc + ln) / tot or c is cs[-1]:
                     local = (u - acc / tot) * (s["end"] - s["start"])
-                    spr = text_sprite(c.upper(), 86, CAP_W)
+                    spr = text_sprite(c.upper(), CAP_SIZE, CAP_W, stroke=9 if FMT != "long" else 7)
                     blit(frame, spr, CAP_X, CAP_Y, min(1.0, 0.35 + local / 0.07))
                     return
                 acc += ln
@@ -613,25 +632,108 @@ def render(ep, spec, tim, segs, t):
         frame = cv2.addWeighted(prev, 1 - a, frame, a, 0)
     cv2.subtract(frame, VIG, dst=frame)
     caption(frame, spec, tim, t)
-    blit(frame, text_sprite("BODYSCOPE", 26, 400, fill=(215, 225, 245), stroke=3), W / 2, 118, 0.4)
+    if FMT == "long":
+        blit(frame, text_sprite("BODYSCOPE", 24, 400, fill=(215, 225, 245), stroke=3), W - 130, 50, 0.45)
+    else:
+        blit(frame, text_sprite("BODYSCOPE", 26, 400, fill=(215, 225, 245), stroke=3), W / 2, 118, 0.4)
     return frame
 
 
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-_d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
-VIG = np.repeat((np.clip(_d - 0.55, 0, 1) * 90).astype(np.uint8)[..., None], 3, 2)
+def make_vig():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    if FMT == "long":
+        d = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
+    else:
+        d = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)
+    return np.repeat((np.clip(d - 0.55, 0, 1) * 90).astype(np.uint8)[..., None], 3, 2)
+
+
+VIG = make_vig()
+
+
+def set_format(fmt):
+    """'short' = 1080x1920 Shorts (default); 'long' = 1920x1080 long-form (spec.json "format": "long")."""
+    global W, H, FMT, CAP_Y, CAP_X, CAP_W, CAP_SIZE, LABEL_TOP, VIG
+    FMT = fmt
+    if fmt == "long":
+        W, H = 1920, 1080
+        CAP_Y, CAP_X, CAP_W, CAP_SIZE, LABEL_TOP = 990, 960, 1560, 50, 120
+    else:
+        W, H = 1080, 1920
+        CAP_Y, CAP_X, CAP_W, CAP_SIZE, LABEL_TOP = 1385, 520, 830, 86, 230
+    VIG = make_vig()
+
+
+_panel_masks = {}
+
+
+def draw_panel(frame, fx, t, e, uu, P, meta):
+    """Long-form illustration panel: a rounded box with a drawn diagram (pipeline/diagrams.py), a title strip,
+    an ILLUSTRATION tag and optional labels (x, y in panel pixels). dim darkens the 3D plate behind it."""
+    import diagrams
+    x, y, w, h = fx.get("x", 1340), fx.get("y", 470), fx.get("w", 980), fx.get("h", 680)
+    if fx.get("dim", 0.45) > 0:
+        frame = (frame * (1 - fx.get("dim", 0.45) * e)).astype(np.uint8)
+    if fx.get("anchor") and e > 0.35:
+        ax, ay = P(meta["anchors"][fx["anchor"]])
+        cv2.line(frame, (int(ax), int(ay)), (int(x - w / 2), int(y)), bgr(CYAN), 3, cv2.LINE_AA)
+        cv2.circle(frame, (int(ax), int(ay)), 10, bgr(CYAN), -1, cv2.LINE_AA)
+    can = np.empty((h, w, 3), np.uint8)
+    can[:] = (40, 22, 12)
+    diagrams.draw(fx["kind"], can, t - fx["_t0"], min(1.0, max(0.0, uu)), fx)
+    for lab in fx.get("labels", []):
+        if lab.get("after", 0) <= t - fx["_t0"]:
+            spr = text_sprite(lab["text"], lab.get("size", 30), lab.get("max_w", 460), stroke=3, box=(8, 16, 38, 225))
+            k = min(1.0, (t - fx["_t0"] - lab.get("after", 0)) / 0.25)
+            hh, ww = spr.shape[:2]
+            x0, y0 = int(lab["x"] - ww / 2), int(lab["y"] - hh / 2)
+            xa, ya, xb, yb = max(0, x0), max(0, y0), min(w, x0 + ww), min(h, y0 + hh)
+            if xa < xb and ya < yb:
+                s_ = spr[ya - y0:yb - y0, xa - x0:xb - x0]
+                a = s_[..., 3:4].astype(np.float32) / 255.0 * k
+                roi = can[ya:yb, xa:xb]
+                roi[:] = (roi * (1 - a) + s_[..., :3] * a).astype(np.uint8)
+    key = (w, h)
+    if key not in _panel_masks:
+        m = np.zeros((h, w), np.uint8)
+        cv2.rectangle(m, (26, 0), (w - 27, h - 1), 255, -1)
+        cv2.rectangle(m, (0, 26), (w - 1, h - 27), 255, -1)
+        for cx, cy in ((26, 26), (w - 27, 26), (26, h - 27), (w - 27, h - 27)):
+            cv2.circle(m, (cx, cy), 26, 255, -1, cv2.LINE_AA)
+        _panel_masks[key] = m
+    m = _panel_masks[key]
+    rgba = np.dstack([can, m])
+    blit(frame, rgba, x, y, e)
+    x0, y0 = int(x - w / 2), int(y - h / 2)
+    if e > 0.05:
+        overlay = frame.copy()
+        cv2.rectangle(overlay, (x0 + 2, y0 + 2), (x0 + w - 3, y0 + h - 3), (255, 225, 120), 3, cv2.LINE_AA)
+        frame = cv2.addWeighted(overlay, e, frame, 1 - e, 0)
+    if fx.get("title"):
+        spr = text_sprite(fx["title"], fx.get("title_size", 34), w - 60, stroke=4, box=(70, 30, 12, 235))
+        blit(frame, spr, x, y0 - spr.shape[0] / 2 + 6, e)
+    tag = fx.get("tag", "ILLUSTRATION")
+    if tag:
+        spr = text_sprite(tag, 22, 700, fill=(205, 215, 235), stroke=2, box=(30, 18, 10, 230))
+        blit(frame, spr, x0 + w - spr.shape[1] / 2 - 14, y0 + h - spr.shape[0] / 2 - 12, e)
+    return frame
 
 
 def main():
     ep = Path(sys.argv[1])
+    set_format(json.loads((ep / "spec.json").read_text()).get("format", "short"))
     spec, tim, dur, starts, segs = load(ep)
     b = ep / "build"
     nf = int(math.ceil(dur * FPS))
     if "--preview" in sys.argv:
         ts = [0.05] + [min(dur - 0.1, (s["start"] + s["end"]) / 2) for s in tim]
-        pick = ts if len(ts) <= 24 else ts[::2]
-        tiles = [cv2.resize(render(ep, spec, tim, segs, t), (270, 480), interpolation=cv2.INTER_AREA) for t in pick]
-        cols = 6
+        if "--every" in sys.argv:                    # long-form: one frame every N seconds
+            step = float(sys.argv[sys.argv.index("--every") + 1])
+            ts = [0.05] + [x for x in np.arange(step, dur, step)]
+        pick = ts if len(ts) <= 24 or FMT == "long" else ts[::2]
+        size = (480, 270) if FMT == "long" else (270, 480)
+        tiles = [cv2.resize(render(ep, spec, tim, segs, t), size, interpolation=cv2.INTER_AREA) for t in pick]
+        cols = 4 if FMT == "long" else 6
         while len(tiles) % cols:
             tiles.append(np.zeros_like(tiles[0]))
         sheet = np.vstack([np.hstack(tiles[i:i + cols]) for i in range(0, len(tiles), cols)])
@@ -643,7 +745,8 @@ def main():
     proc = subprocess.Popen([ff, "-hide_banner", "-loglevel", "error", "-y",
                              "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                              "-i", str(b / "mix.wav"),
-                             "-c:v", "libx264", "-preset", "medium", "-crf", "24", "-maxrate", "3200k", "-bufsize", "6400k",
+                             "-c:v", "libx264", "-preset", "medium", "-crf", "24",
+                             "-maxrate", "2600k" if FMT == "long" else "3200k", "-bufsize", "5200k" if FMT == "long" else "6400k",
                              "-pix_fmt", "yuv420p",
                              "-profile:v", "high", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                              "-shortest", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
