@@ -428,10 +428,10 @@
    "text": "Researchers call it a hemostatic envelope."
   },
   {
-   "say": "When blood touches it, tissue factor teams up with factor seven, and together they make the first trace of thrombin.",
+   "say": "When blood touches it, tissue factor teams up with factor seven, and together they set off the first trace of thrombin.",
    "shot": "finger",
-   "caption": "When blood touches it, | tissue factor teams up | with *factor VII*, | and together they make | the *first trace* of thrombin.",
-   "text": "When blood touches it, tissue factor teams up with factor seven, and together they make the first trace of thrombin."
+   "caption": "When blood touches it, | tissue factor teams up | with *factor VII*, | and together they set off | the *first trace* of thrombin.",
+   "text": "When blood touches it, tissue factor teams up with factor seven, and together they set off the first trace of thrombin."
   },
   {
    "say": "Thrombin is the master switch of clotting.",
@@ -460,9 +460,9 @@
    "text": "That first trace switches on platelets, and two helper factors, five and eight."
   },
   {
-   "say": "Then, on the surface of the switched-on platelets, those helpers build two enzyme machines that make thrombin on a massive scale.",
+   "say": "Then, on the surface of the switched-on platelets, those helpers build two linked enzyme machines that, together, make thrombin on a massive scale.",
    "shot": "finger",
-   "caption": "Then, on the surface | of the switched-on platelets, | those helpers build | *two enzyme machines* | that make thrombin | on a *massive scale.*",
+   "caption": "Then, on the surface | of the switched-on platelets, | those helpers build | *two linked enzyme machines* | that, together, make thrombin | on a *massive scale.*",
    "cam": {
     "z": [
      1.15,
@@ -477,13 +477,13 @@
      0.36
     ]
    },
-   "text": "Then, on the surface of the switched-on platelets, those helpers build two enzyme machines that make thrombin on a massive scale."
+   "text": "Then, on the surface of the switched-on platelets, those helpers build two linked enzyme machines that, together, make thrombin on a massive scale."
   },
   {
-   "say": "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave never comes.",
+   "say": "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave is weak or never comes.",
    "shot": "finger",
-   "caption": "This is the stage | that fails in *hemophilia*: | one of those machines | can't be built, | so the big wave | *never comes.*",
-   "text": "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave never comes."
+   "caption": "This is the stage | that fails in *hemophilia*: | one of those machines | can't be built, | so the big wave | is *weak* or *never comes.*",
+   "text": "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave is weak or never comes."
   },
   {
    "say": "And here is the strange part.",
@@ -535,9 +535,9 @@
    "text": "More than ninety-five percent arrives afterwards, and more thrombin makes a more stable clot."
   },
   {
-   "say": "Thrombin's main target is fy-brinnogen, which your blood carries at about two to four grams in every liter.",
+   "say": "Thrombin's main target is fy-brinnogen, which your blood plasma carries at about two to four grams in every liter.",
    "shot": "finger",
-   "caption": "Thrombin's main target | is *fibrinogen*, | which your blood carries | at about *2 to 4 grams* | in every liter.",
+   "caption": "Thrombin's main target | is *fibrinogen*, | which your blood plasma carries | at about *2 to 4 grams* | in every liter.",
    "cam": {
     "z": [
      1.05,
@@ -552,7 +552,7 @@
      0.38
     ]
    },
-   "text": "Thrombin's main target is fibrinogen, which your blood carries at about two to four grams in every liter."
+   "text": "Thrombin's main target is fibrinogen, which your blood plasma carries at about two to four grams in every liter."
   },
   {
    "say": "Thrombin snips small pieces off it, and the result, fy-brin, sticks to itself, building fibers that branch into a three-dimensional net.",
@@ -1773,7 +1773,7 @@
     33
    ],
    "kind": "fibrin",
-   "title": "FIBRINOGEN: 2–4 G PER LITER",
+   "title": "FIBRINOGEN: 2–4 G/L OF PLASMA",
    "fade_out": 0,
    "p": [
     0,
@@ -2101,7 +2101,8 @@
    "p": [
     1.3,
     2.0
-   ]
+   ],
+   "tag": "ILLUSTRATION · LAB"
   },
   {
    "type": "chapter",
@@ -2156,7 +2157,7 @@
     53
    ],
    "kind": "heal",
-   "title": "FROM ~12 H: EDGE CELLS CRAWL IN",
+   "title": "~12 H: EDGE CELLS SWITCH ON",
    "fade_in": 0,
    "fade_out": 0,
    "p": [
@@ -2341,13 +2342,13 @@
   },
   {
    "id": "fibrinogen_g_per_l_low",
-   "what": "2 mg/mL fibrinogen in g/L (x1000 mL/L, /1000 mg/g)",
+   "what": "2 mg/mL fibrinogen in plasma -> g per liter of plasma (x1000 mL/L, /1000 mg/g)",
    "expr": "2 * 1000 / 1000",
    "equals": 2.0
   },
   {
    "id": "fibrinogen_g_per_l_high",
-   "what": "4 mg/mL fibrinogen in g/L",
+   "what": "4 mg/mL fibrinogen in plasma -> g per liter of plasma",
    "expr": "4 * 1000 / 1000",
    "equals": 4.0
   },
@@ -2418,16 +2419,34 @@
    "quote": "We propose that coagulation occurs not as a \"cascade\", but in three overlapping stages: 1) initiation, which occurs on a tissue factor bearing cell; 2) amplification, in which platelets and cofactors are activated to set the stage for large scale thrombin generation; and 3) propagation, in which large amounts of thrombin are generated on the platelet surface."
   },
   {
+   "claim": "Initiation makes small amounts of FXa, FIXa and thrombin (tissue factor sets off the first thrombin); the activated cofactors then form two linked complexes, the intrinsic FX activator (FVIIIa-FIXa, makes FXa) and prothrombinase (FVa-FXa, makes thrombin), which together generate the bulk of thrombin.",
+   "source": "Mann, Brummel & Butenas, J Thromb Haemost 2003; Dahlback & Villoutreix, FEBS Lett 2005",
+   "url": "https://doi.org/10.1046/j.1538-7836.2003.00298.x",
+   "quote": "During an initiation phase, small amounts of factor (F)Xa, FIXa and thrombin are generated. The latter activates the procofactors FV and FVIII to the activated cofactors which together with their companion serine proteases form the intrinsic FX activator (FVIIIa-FIXa) and prothrombinase (FVa-FXa) which generate the bulk of FXa and thrombin during a propagation phase. [Dahlback 2005: factors VIIIa and Va, cofactors in the activation of factor X and prothrombin, respectively]"
+  },
+  {
    "claim": "Clotting happens at the start of propagation; >95% of thrombin is made after clotting; hemophilia A/B blood cannot build the intrinsic FXase and cannot support propagation.",
    "source": "Mann, Brummel & Butenas, J Thromb Haemost 2003",
    "url": "https://doi.org/10.1046/j.1538-7836.2003.00298.x",
    "quote": "The clotting process (fibrin formation) occurs at the inception of the propagation phase when only 5-10 nM thrombin has been produced. Consequently, the vast majority (greater than 95%) of thrombin is produced after clotting ... The blood of individuals with either hemophilia A or hemophilia B has no ability to generate the intrinsic FXase"
   },
   {
-   "claim": "Fibrinogen circulates at 2-4 mg/mL and is thrombin's major target; higher thrombin makes more stable clots; FXIIIa (activated by thrombin) cross-links fibrin; cells become incorporated.",
+   "claim": "Hemophilia severity correlates with how much factor VIII or IX remains, and thrombin generation is severely impaired; with Mann 2003 (no intrinsic FXase, no propagation) this gives 'the big wave is weak or never comes'.",
+   "source": "Riedl, Ay & Pabinger, Thromb Res 2017",
+   "url": "https://doi.org/10.1016/j.thromres.2017.05.013",
+   "quote": "Hemophilia A and B are inherited bleeding disorders due to deficiencies of the clotting factors VIII and IX, respectively. The severity of the disease correlates with remaining factor levels ... While thrombin generation is severely impaired in persons with hemophilia"
+  },
+  {
+   "claim": "Fibrinogen is normally present in blood PLASMA at about 1.5-4 g/L (about 3 g/L typical); said as about two to four grams per liter of plasma.",
+   "source": "Weisel & Litvinov, Subcell Biochem 2017 (PMC5536120); Chapin & Hajjar, Blood Rev 2015",
+   "url": "https://doi.org/10.1007/978-3-319-49674-0_13",
+   "quote": "It is a 340-kDa glycoprotein, normally present in human blood plasma at a concentration of about 1.5–4 g/L ... in normal human plasma with a fibrinogen concentration of about 3 g/L [Chapin & Hajjar 2015 give 2–4 mg/mL]"
+  },
+  {
+   "claim": "Fibrinogen is thrombin's major target; higher thrombin makes more stable clots; FXIIIa (activated by thrombin) cross-links fibrin; cells become incorporated.",
    "source": "Chapin & Hajjar, Blood Rev 2015 (PMC4314363)",
    "url": "https://doi.org/10.1016/j.blre.2014.09.003",
-   "quote": "Fibrinogen, a soluble 340-kDa protein, circulates in whole blood at concentrations of 2–4 mg/mL ... Thrombin's major molecular target is fibrinogen ... higher thrombin concentrations generate more stable clots ... fibrin becomes cross-linked through the action of factor XIIIa, which is also activated by thrombin"
+   "quote": "Thrombin's major molecular target is fibrinogen ... higher thrombin concentrations generate more stable clots ... circulating red blood cells, white blood cells, and platelets become incorporated into its structure. In addition, fibrin becomes cross-linked through the action of factor XIIIa, which is also activated by thrombin"
   },
   {
    "claim": "Fibrin fibers branch into a three-dimensional network; some basic aspects of clotting and fibrinolysis remain unknown.",
@@ -2460,7 +2479,7 @@
    "quote": "a close-packed, tessellated array of compressed polyhedral erythrocytes within ... contracted clots form an impermeable barrier important for hemostasis and wound healing"
   },
   {
-   "claim": "tPA is released by endothelial cells; fibrin-bound tPA is ~500-fold more efficient; fibrin facilitates its own destruction.",
+   "claim": "tPA is released by endothelial cells; fibrin-bound tPA is ~500-fold more efficient (a lab kinetics comparison with tPA in solution: tagged LAB on screen); fibrin facilitates its own destruction.",
    "source": "Chapin & Hajjar, Blood Rev 2015",
    "url": "https://doi.org/10.1016/j.blre.2014.09.003",
    "quote": "Whereas tPA is synthesized and released by endothelial cells ... Fibrin-bound tPA, for example, shows an approximately 500-fold increase in catalytic efficiency of plasminogen activation compared to tPA in the fluid phase ... they facilitate their own destruction"
@@ -2495,7 +2514,7 @@
  },
  "metadata": {
   "youtube_title": "How Your Blood Clots After a Cut 🩸 And Why It Doesn't Clot Everywhere Else",
-  "description": "Cut your finger and the blood in that cut becomes a solid plug, while the blood flowing right past it stays liquid. Here is how your body does both at once, step by step, on real 3D anatomy plus labelled illustrations.\n\nPlatelets are fragments shed by megakaryocytes in your bone marrow, with no nucleus; your body makes about 100 billion a day. A cut exposes collagen, von Willebrand factor makes the first catch in fast-flowing blood, and switched-on platelets recruit more and link up through fibrinogen. The real trigger for the rest sits outside the blood: tissue factor in the outer wall of your vessels, a \"hemostatic envelope\". It starts a trace of thrombin, which switches on platelets and helper factors V and VIII, and then a thrombin burst on the platelet surface. In lab measurements the clot forms when less than 5% of the thrombin has been made. Thrombin turns fibrinogen into a fibrin net that factor XIII cross-links. Brakes such as antithrombin, prostacyclin and protein C keep it local, the clot contracts, tPA on the fibrin takes it apart, and the skin rebuilds underneath.\n\nSome numbers come from lab studies (the thrombin timing, von Willebrand stretching, clot contraction) or mice (the core and shell of a plug), and the video says so where they appear.\n\n0:00 Liquid here, solid there\n0:25 Steps 1-2: The squeeze and the platelet plug\n1:33 Step 3: The thrombin burst\n2:37 Step 4: The fibrin net\n3:16 Step 5: The brakes\n3:48 Step 6: Shrink and clean up\n4:17 Step 7: Healing\n4:41 What we still don't know\n\nWhich step surprised you the most? Tell us in the comments. 👇\n\n#humanbody #anatomy #bloodclotting #science #3danimation #bodyscope\n\nThe 3D anatomy is from the Z-Anatomy atlas. Platelets, proteins, fibres and cells are drawn illustrations, marked on screen, and are not to scale.\n\nSources:\n• Hoffman M & Monroe DM, A cell-based model of hemostasis, Thromb Haemost 2001, https://pubmed.ncbi.nlm.nih.gov/11434702/\n• Mann KG, Brummel K & Butenas S, What is all that thrombin for?, J Thromb Haemost 2003, https://doi.org/10.1046/j.1538-7836.2003.00298.x\n• Yun SH et al., Platelet Activation: The Mechanisms and Potential Biomarkers, Biomed Res Int 2016, https://doi.org/10.1155/2016/9060143\n• Schneider SW et al., Shear-induced unfolding triggers adhesion of von Willebrand factor fibers, PNAS 2007, https://doi.org/10.1073/pnas.0608422104\n• Renné T et al., In vivo roles of factor XII, Blood 2012, https://doi.org/10.1182/blood-2012-07-292094\n• Drake TA, Morrissey JH & Edgington TS, Selective cellular expression of tissue factor in human tissues, Am J Pathol 1989, https://pubmed.ncbi.nlm.nih.gov/2719077/\n• Chapin JC & Hajjar KA, Fibrinolysis and the control of blood coagulation, Blood Rev 2015, https://doi.org/10.1016/j.blre.2014.09.003\n• Weisel JW & Litvinov RI, Fibrin Formation, Structure and Properties, Subcell Biochem 2017, https://doi.org/10.1007/978-3-319-49674-0_13\n• Stalker TJ et al., Hierarchical organization in the hemostatic response, Blood 2013, https://doi.org/10.1182/blood-2012-09-457739\n• Dahlbäck B & Villoutreix BO, The anticoagulant protein C pathway, FEBS Lett 2005, https://doi.org/10.1016/j.febslet.2005.03.001\n• Cines DB et al., Clot contraction: compression of erythrocytes into tightly packed polyhedra, Blood 2014, https://doi.org/10.1182/blood-2013-08-523860\n• Wilkinson HN & Hardman MJ, Wound healing: cellular mechanisms and pathological outcomes, Open Biol 2020, https://doi.org/10.1098/rsob.200223\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "description": "Cut your finger and the blood in that cut becomes a solid plug, while the blood flowing right past it stays liquid. Here is how your body does both at once, step by step, on real 3D anatomy plus labeled illustrations.\n\nPlatelets are fragments shed by megakaryocytes in your bone marrow, with no nucleus; your body makes about 100 billion a day. A cut exposes collagen, von Willebrand factor makes the first catch in fast-flowing blood, and switched-on platelets recruit more and link up through fibrinogen. The real trigger for the rest sits outside the blood: tissue factor in the outer wall of your vessels, a \"hemostatic envelope\". It starts a trace of thrombin, which switches on platelets and helper factors V and VIII, and then a thrombin burst on the platelet surface. In lab measurements the clot forms when less than 5% of the thrombin has been made. Thrombin turns fibrinogen into a fibrin net that factor XIII cross-links. Brakes such as antithrombin, prostacyclin and protein C keep it local, the clot contracts, tPA on the fibrin takes it apart, and the skin rebuilds underneath.\n\nSome numbers come from lab studies (the thrombin timing, von Willebrand stretching, clot contraction, the tPA boost on fibrin) or mice (the core and shell of a plug), and the video says so where they appear.\n\n0:00 Liquid here, solid there\n0:25 Steps 1-2: The squeeze and the platelet plug\n1:33 Step 3: The thrombin burst\n2:39 Step 4: The fibrin net\n3:18 Step 5: The brakes\n3:50 Step 6: Shrink and clean up\n4:19 Step 7: Healing\n4:43 What we still don't know\n\nWhich step surprised you the most? Tell us in the comments. 👇\n\n#humanbody #anatomy #bloodclotting #science #3danimation #bodyscope\n\nThe 3D anatomy is from the Z-Anatomy atlas. Platelets, proteins, fibers and cells are drawn illustrations, marked on screen, and are not to scale.\n\nSources:\n• Hoffman M & Monroe DM, A cell-based model of hemostasis, Thromb Haemost 2001, https://pubmed.ncbi.nlm.nih.gov/11434702/\n• Mann KG, Brummel K & Butenas S, What is all that thrombin for?, J Thromb Haemost 2003, https://doi.org/10.1046/j.1538-7836.2003.00298.x\n• Riedl J, Ay C & Pabinger I, Platelets and hemophilia: A review of the literature, Thromb Res 2017, https://doi.org/10.1016/j.thromres.2017.05.013\n• Yun SH et al., Platelet Activation: The Mechanisms and Potential Biomarkers, Biomed Res Int 2016, https://doi.org/10.1155/2016/9060143\n• Schneider SW et al., Shear-induced unfolding triggers adhesion of von Willebrand factor fibers, PNAS 2007, https://doi.org/10.1073/pnas.0608422104\n• Renné T et al., In vivo roles of factor XII, Blood 2012, https://doi.org/10.1182/blood-2012-07-292094\n• Drake TA, Morrissey JH & Edgington TS, Selective cellular expression of tissue factor in human tissues, Am J Pathol 1989, https://pubmed.ncbi.nlm.nih.gov/2719077/\n• Chapin JC & Hajjar KA, Fibrinolysis and the control of blood coagulation, Blood Rev 2015, https://doi.org/10.1016/j.blre.2014.09.003\n• Weisel JW & Litvinov RI, Fibrin Formation, Structure and Properties, Subcell Biochem 2017, https://doi.org/10.1007/978-3-319-49674-0_13\n• Stalker TJ et al., Hierarchical organization in the hemostatic response, Blood 2013, https://doi.org/10.1182/blood-2012-09-457739\n• Dahlbäck B & Villoutreix BO, The anticoagulant protein C pathway, FEBS Lett 2005, https://doi.org/10.1016/j.febslet.2005.03.001\n• Cines DB et al., Clot contraction: compression of erythrocytes into tightly packed polyhedra, Blood 2014, https://doi.org/10.1182/blood-2013-08-523860\n• Wilkinson HN & Hardman MJ, Wound healing: cellular mechanisms and pathological outcomes, Open Biol 2020, https://doi.org/10.1098/rsob.200223\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
   "hashtags": [
    "#humanbody",
    "#anatomy",

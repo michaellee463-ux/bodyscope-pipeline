@@ -98,19 +98,19 @@ say("tf", "Cells in the outer wall of your blood vessels carry a protein called 
     "kept out of the blood's reach.")
 say("envelope", "Researchers call it a hemostatic envelope.", "finger",
     "Researchers call it | a *hemostatic envelope.*", None, cam(1.14, 1.2, [0.38, 0.36], [0.37, 0.35]))
-say("trace", "When blood touches it, tissue factor teams up with factor seven, and together they make the first trace of thrombin.",
-    "finger", "When blood touches it, | tissue factor teams up | with *factor VII*, | and together they make | "
+say("trace", "When blood touches it, tissue factor teams up with factor seven, and together they set off the first trace of thrombin.",
+    "finger", "When blood touches it, | tissue factor teams up | with *factor VII*, | and together they set off | "
     "the *first trace* of thrombin.")
 say("switch", "Thrombin is the master switch of clotting.", "finger", "*Thrombin* is | the master switch | of clotting.",
     None, cam(1.08, 1.15, [0.42, 0.4], [0.4, 0.38]))
 say("amp", "That first trace switches on platelets, and two helper factors, five and eight.", "finger",
     "That first trace | switches on *platelets*, | and two helper factors, | *V and VIII.*")
-say("burst", "Then, on the surface of the switched-on platelets, those helpers build two enzyme machines that make thrombin on a massive scale.",
-    "finger", "Then, on the surface | of the switched-on platelets, | those helpers build | *two enzyme machines* | "
-    "that make thrombin | on a *massive scale.*", None, cam(1.15, 1.22, [0.4, 0.38], [0.38, 0.36]))
-say("hemo", "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave never comes.",
+say("burst", "Then, on the surface of the switched-on platelets, those helpers build two linked enzyme machines that, together, make thrombin on a massive scale.",
+    "finger", "Then, on the surface | of the switched-on platelets, | those helpers build | *two linked enzyme machines* | "
+    "that, together, make thrombin | on a *massive scale.*", None, cam(1.15, 1.22, [0.4, 0.38], [0.38, 0.36]))
+say("hemo", "This is the stage that fails in hemophilia: one of those machines can't be built, so the big wave is weak or never comes.",
     "finger", "This is the stage | that fails in *hemophilia*: | one of those machines | can't be built, | "
-    "so the big wave | *never comes.*")
+    "so the big wave | is *weak* or *never comes.*")
 say("strange", "And here is the strange part.", "hand", "And here is | the *strange part.*", "question",
     cam(1.1, 1.16, [0.42, 0.45], [0.41, 0.44]))
 say("lt5", "In lab measurements, the clot forms when less than five percent of the thrombin has been made.", "hand",
@@ -120,8 +120,8 @@ say("gt95", "More than ninety-five percent arrives afterwards, and more thrombin
     cam(1.16, 1.22, [0.41, 0.44], [0.4, 0.43]), pause=0.45)
 
 # Step 4
-say("fgn", "Thrombin's main target is fibrinogen, which your blood carries at about two to four grams in every liter.", "finger",
-    "Thrombin's main target | is *fibrinogen*, | which your blood carries | at about *2 to 4 grams* | in every liter.",
+say("fgn", "Thrombin's main target is fibrinogen, which your blood plasma carries at about two to four grams in every liter.", "finger",
+    "Thrombin's main target | is *fibrinogen*, | which your blood plasma carries | at about *2 to 4 grams* | in every liter.",
     None, cam(1.05, 1.12, [0.42, 0.4], [0.4, 0.38]))
 say("net", "Thrombin snips small pieces off it, and the result, fibrin, sticks to itself, building fibers that branch into a three-dimensional net.",
     "finger", "Thrombin *snips* small pieces off it, | and the result, *fibrin*, | sticks to itself, | building fibers | "
@@ -290,7 +290,7 @@ panel("gt95", "curve", "MORE THAN 95% COMES AFTER THE CLOT", draw=[XC, 1.0], fil
       labels=AX + [CLOT, {"text": "OVER 95%", "x": 760, "y": 480, "size": 34, "max_w": 300, "after": 1.5}])
 # step 4
 chapter("fgn", "STEP 4 · THE FIBRIN NET")
-panel("fgn", "fibrin", "FIBRINOGEN: 2–4 G PER LITER", p=[0, 1], chain="in")
+panel("fgn", "fibrin", "FIBRINOGEN: 2–4 G/L OF PLASMA", p=[0, 1], chain="in")
 panel("net", "fibrin", "THROMBIN MAKES A FIBRIN NET", p=[1, 2.6], chain="mid")
 panel("trap", "fibrin", "CELLS GET CAUGHT", p=[2.6, 3], chain="mid")
 panel("xiii", "fibrin", "FACTOR XIII CROSS-LINKS", p=[3, 3.9], chain="out")
@@ -317,12 +317,12 @@ chapter("contract", "STEP 6 · SHRINK AND CLEAN UP")
 panel("contract", "contract", "THE CLOT CONTRACTS", "poly", tag="ILLUSTRATION · LAB STUDIES")
 panel("apart", "lysis", "BUILT TO BE TAKEN APART", p=[0, 0.3], chain="in")
 panel("tpa", "lysis", "TPA: PLASMINOGEN → PLASMIN", p=[0.3, 1.3], chain="mid")
-panel("x500", "lysis", "ON FIBRIN: ~500 TIMES MORE EFFICIENT", p=[1.3, 2.0], chain="out")
+panel("x500", "lysis", "ON FIBRIN: ~500 TIMES MORE EFFICIENT", p=[1.3, 2.0], chain="out", tag="ILLUSTRATION · LAB")
 # step 7
 chapter("scaffold", "STEP 7 · HEALING")
 panel("scaffold", "heal", "THE CLOT AS SCAFFOLD", p=[0, 0], tl=[0.1, 0.1], chain="in")
 panel("gf", "heal", "GROWTH FACTORS FROM PLATELETS", p=[0, 0.15], tl=[0.1, 0.1], chain="mid")
-panel("crawl", "heal", "FROM ~12 H: EDGE CELLS CRAWL IN", p=[0.15, 1.0], tl=[0.1, 0.3], chain="mid")
+panel("crawl", "heal", "~12 H: EDGE CELLS SWITCH ON", p=[0.15, 1.0], tl=[0.1, 0.3], chain="mid")
 panel("fibro", "heal", "FIBROBLASTS BUILD NEW TISSUE", p=[1.0, 2.0], tl=[0.3, 0.7], chain="mid")
 panel("scar", "heal", "A SCAR: UP TO 80% OF THE STRENGTH", p=[2.0, 2.0], tl=[0.7, 0.7], chain="out")
 # unknowns
@@ -348,9 +348,10 @@ CALC = [
      "expr": "400e9 * 1e-6", "equals": 400000.0},
     {"id": "share_at_clot", "what": ">95% of thrombin made after clotting (Mann 2003) -> <5% made before",
      "expr": "100 - 95", "equals": 5},
-    {"id": "fibrinogen_g_per_l_low", "what": "2 mg/mL fibrinogen in g/L (x1000 mL/L, /1000 mg/g)",
+    {"id": "fibrinogen_g_per_l_low", "what": "2 mg/mL fibrinogen in plasma -> g per liter of plasma (x1000 mL/L, /1000 mg/g)",
      "expr": "2 * 1000 / 1000", "equals": 2.0},
-    {"id": "fibrinogen_g_per_l_high", "what": "4 mg/mL fibrinogen in g/L", "expr": "4 * 1000 / 1000", "equals": 4.0},
+    {"id": "fibrinogen_g_per_l_high", "what": "4 mg/mL fibrinogen in plasma -> g per liter of plasma",
+     "expr": "4 * 1000 / 1000", "equals": 4.0},
     {"id": "hundred_billion", "what": "10^11 written out", "expr": "10 ** 11", "equals": 100000000000},
 ]
 
@@ -381,12 +382,23 @@ FACTS = [
     {"claim": "Coagulation runs in three overlapping stages on cells: initiation on tissue-factor cells, amplification (platelets + cofactors), propagation (large thrombin generation on platelets).",
      "source": "Hoffman & Monroe, Thromb Haemost 2001", "url": "https://pubmed.ncbi.nlm.nih.gov/11434702/",
      "quote": "We propose that coagulation occurs not as a \"cascade\", but in three overlapping stages: 1) initiation, which occurs on a tissue factor bearing cell; 2) amplification, in which platelets and cofactors are activated to set the stage for large scale thrombin generation; and 3) propagation, in which large amounts of thrombin are generated on the platelet surface."},
+    {"claim": "Initiation makes small amounts of FXa, FIXa and thrombin (tissue factor sets off the first thrombin); the activated cofactors then form two linked complexes, the intrinsic FX activator (FVIIIa-FIXa, makes FXa) and prothrombinase (FVa-FXa, makes thrombin), which together generate the bulk of thrombin.",
+     "source": "Mann, Brummel & Butenas, J Thromb Haemost 2003; Dahlback & Villoutreix, FEBS Lett 2005",
+     "url": D + "10.1046/j.1538-7836.2003.00298.x",
+     "quote": "During an initiation phase, small amounts of factor (F)Xa, FIXa and thrombin are generated. The latter activates the procofactors FV and FVIII to the activated cofactors which together with their companion serine proteases form the intrinsic FX activator (FVIIIa-FIXa) and prothrombinase (FVa-FXa) which generate the bulk of FXa and thrombin during a propagation phase. [Dahlback 2005: factors VIIIa and Va, cofactors in the activation of factor X and prothrombin, respectively]"},
     {"claim": "Clotting happens at the start of propagation; >95% of thrombin is made after clotting; hemophilia A/B blood cannot build the intrinsic FXase and cannot support propagation.",
      "source": "Mann, Brummel & Butenas, J Thromb Haemost 2003", "url": D + "10.1046/j.1538-7836.2003.00298.x",
      "quote": "The clotting process (fibrin formation) occurs at the inception of the propagation phase when only 5-10 nM thrombin has been produced. Consequently, the vast majority (greater than 95%) of thrombin is produced after clotting ... The blood of individuals with either hemophilia A or hemophilia B has no ability to generate the intrinsic FXase"},
-    {"claim": "Fibrinogen circulates at 2-4 mg/mL and is thrombin's major target; higher thrombin makes more stable clots; FXIIIa (activated by thrombin) cross-links fibrin; cells become incorporated.",
+    {"claim": "Hemophilia severity correlates with how much factor VIII or IX remains, and thrombin generation is severely impaired; with Mann 2003 (no intrinsic FXase, no propagation) this gives 'the big wave is weak or never comes'.",
+     "source": "Riedl, Ay & Pabinger, Thromb Res 2017", "url": D + "10.1016/j.thromres.2017.05.013",
+     "quote": "Hemophilia A and B are inherited bleeding disorders due to deficiencies of the clotting factors VIII and IX, respectively. The severity of the disease correlates with remaining factor levels ... While thrombin generation is severely impaired in persons with hemophilia"},
+    {"claim": "Fibrinogen is normally present in blood PLASMA at about 1.5-4 g/L (about 3 g/L typical); said as about two to four grams per liter of plasma.",
+     "source": "Weisel & Litvinov, Subcell Biochem 2017 (PMC5536120); Chapin & Hajjar, Blood Rev 2015",
+     "url": D + "10.1007/978-3-319-49674-0_13",
+     "quote": "It is a 340-kDa glycoprotein, normally present in human blood plasma at a concentration of about 1.5–4 g/L ... in normal human plasma with a fibrinogen concentration of about 3 g/L [Chapin & Hajjar 2015 give 2–4 mg/mL]"},
+    {"claim": "Fibrinogen is thrombin's major target; higher thrombin makes more stable clots; FXIIIa (activated by thrombin) cross-links fibrin; cells become incorporated.",
      "source": "Chapin & Hajjar, Blood Rev 2015 (PMC4314363)", "url": D + "10.1016/j.blre.2014.09.003",
-     "quote": "Fibrinogen, a soluble 340-kDa protein, circulates in whole blood at concentrations of 2–4 mg/mL ... Thrombin's major molecular target is fibrinogen ... higher thrombin concentrations generate more stable clots ... fibrin becomes cross-linked through the action of factor XIIIa, which is also activated by thrombin"},
+     "quote": "Thrombin's major molecular target is fibrinogen ... higher thrombin concentrations generate more stable clots ... circulating red blood cells, white blood cells, and platelets become incorporated into its structure. In addition, fibrin becomes cross-linked through the action of factor XIIIa, which is also activated by thrombin"},
     {"claim": "Fibrin fibers branch into a three-dimensional network; some basic aspects of clotting and fibrinolysis remain unknown.",
      "source": "Weisel & Litvinov, Subcell Biochem 2017 (PMC5536120)", "url": D + "10.1007/978-3-319-49674-0_13",
      "quote": "which aggregate laterally to make fibers, which then branch to yield a three-dimensional network ... much about the molecular mechanisms of the biological functions of fibrin(ogen) remains unknown, including some basic aspects of clotting, fibrinolysis"},
@@ -402,7 +414,7 @@ FACTS = [
     {"claim": "Contracted clots (lab) compress red cells into polyhedra and form an impermeable barrier; platelets and fibrin generate the force.",
      "source": "Cines et al., Blood 2014 (PMC3945867)", "url": D + "10.1182/blood-2013-08-523860",
      "quote": "a close-packed, tessellated array of compressed polyhedral erythrocytes within ... contracted clots form an impermeable barrier important for hemostasis and wound healing"},
-    {"claim": "tPA is released by endothelial cells; fibrin-bound tPA is ~500-fold more efficient; fibrin facilitates its own destruction.",
+    {"claim": "tPA is released by endothelial cells; fibrin-bound tPA is ~500-fold more efficient (a lab kinetics comparison with tPA in solution: tagged LAB on screen); fibrin facilitates its own destruction.",
      "source": "Chapin & Hajjar, Blood Rev 2015", "url": D + "10.1016/j.blre.2014.09.003",
      "quote": "Whereas tPA is synthesized and released by endothelial cells ... Fibrin-bound tPA, for example, shows an approximately 500-fold increase in catalytic efficiency of plasminogen activation compared to tPA in the fluid phase ... they facilitate their own destruction"},
     {"claim": "Platelet growth factors stimulate skin cells; keratinocytes activate from 12 h and migrate; stopping mechanism undetermined; remodelling lasts years; scars reach only up to 80% strength.",
@@ -413,6 +425,7 @@ FACTS = [
 SOURCES = [
     "Hoffman M & Monroe DM, A cell-based model of hemostasis, Thromb Haemost 2001, https://pubmed.ncbi.nlm.nih.gov/11434702/",
     "Mann KG, Brummel K & Butenas S, What is all that thrombin for?, J Thromb Haemost 2003, https://doi.org/10.1046/j.1538-7836.2003.00298.x",
+    "Riedl J, Ay C & Pabinger I, Platelets and hemophilia: A review of the literature, Thromb Res 2017, https://doi.org/10.1016/j.thromres.2017.05.013",
     "Yun SH et al., Platelet Activation: The Mechanisms and Potential Biomarkers, Biomed Res Int 2016, https://doi.org/10.1155/2016/9060143",
     "Schneider SW et al., Shear-induced unfolding triggers adhesion of von Willebrand factor fibers, PNAS 2007, https://doi.org/10.1073/pnas.0608422104",
     "Renné T et al., In vivo roles of factor XII, Blood 2012, https://doi.org/10.1182/blood-2012-07-292094",
@@ -447,11 +460,11 @@ def chapter_lines():
     return "\n".join(out)
 
 
-DESC = """Cut your finger and the blood in that cut becomes a solid plug, while the blood flowing right past it stays liquid. Here is how your body does both at once, step by step, on real 3D anatomy plus labelled illustrations.
+DESC = """Cut your finger and the blood in that cut becomes a solid plug, while the blood flowing right past it stays liquid. Here is how your body does both at once, step by step, on real 3D anatomy plus labeled illustrations.
 
 Platelets are fragments shed by megakaryocytes in your bone marrow, with no nucleus; your body makes about 100 billion a day. A cut exposes collagen, von Willebrand factor makes the first catch in fast-flowing blood, and switched-on platelets recruit more and link up through fibrinogen. The real trigger for the rest sits outside the blood: tissue factor in the outer wall of your vessels, a "hemostatic envelope". It starts a trace of thrombin, which switches on platelets and helper factors V and VIII, and then a thrombin burst on the platelet surface. In lab measurements the clot forms when less than 5% of the thrombin has been made. Thrombin turns fibrinogen into a fibrin net that factor XIII cross-links. Brakes such as antithrombin, prostacyclin and protein C keep it local, the clot contracts, tPA on the fibrin takes it apart, and the skin rebuilds underneath.
 
-Some numbers come from lab studies (the thrombin timing, von Willebrand stretching, clot contraction) or mice (the core and shell of a plug), and the video says so where they appear.
+Some numbers come from lab studies (the thrombin timing, von Willebrand stretching, clot contraction, the tPA boost on fibrin) or mice (the core and shell of a plug), and the video says so where they appear.
 
 {chapters}
 
@@ -459,7 +472,7 @@ Which step surprised you the most? Tell us in the comments. 👇
 
 {tags}
 
-The 3D anatomy is from the Z-Anatomy atlas. Platelets, proteins, fibres and cells are drawn illustrations, marked on screen, and are not to scale.
+The 3D anatomy is from the Z-Anatomy atlas. Platelets, proteins, fibers and cells are drawn illustrations, marked on screen, and are not to scale.
 
 Sources:
 {sources}

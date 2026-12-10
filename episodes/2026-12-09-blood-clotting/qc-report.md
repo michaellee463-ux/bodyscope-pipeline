@@ -1,12 +1,12 @@
 # QC report - 2026-12-09 blood-clotting (BodyScope long-form)
 
 ## Machine checks
-- ffprobe video.mp4: h264 1920x1080 @ 30/1 fps, audio aac 48000 Hz x2, duration 311.83 s (5:11.83), 47.4 MB.
+- ffprobe video.mp4 (after the fact-check fixes, step C1): h264 1920x1080 @ 30/1 fps, audio aac 48000 Hz x2, duration 314.31 s (5:14.31), 47.5 MB.
 - ffprobe thumbnail.jpg: mjpeg 1280x720.
-- pipeline/verify.py: ok (structure, 17 sourced facts, calc, long-form hashtags + chapters, advice lint, no kidney/inner-ear models).
+- pipeline/verify.py: ok (structure, 20 sourced facts, calc, long-form hashtags + chapters, advice lint, no kidney/inner-ear models).
 - build/video_qc.json (finalize.py): ok: h264 ok, 30fps ok, aac ok, under_100mb ok, 1920x1080 ok, duration_180_360 ok
-- build/audio_qc.json (audio.py): ok: question_loudness ok, sentence_level_spread_db ok (0.93), clipping ok, peak ok, integrated_lufs ok (-16.0), clicks_at_pauses ok, duration_180_360 ok (311.83)
-- pipeline/narration_qc.py (new): ok. Last word ends 310.23 s; mix 311.83 s, video 311.83 s. Worst clip tail -39.8 dB under the clip's loudest 50 ms (limit -30 dB); smallest gap after the last voiced sound 48 ms (limit 20 ms); captions match the spoken words in all 62/62 sentences. Word times are estimates (Kokoro returns no timings): build/word_times.tsv.
+- build/audio_qc.json (audio.py): ok: question_loudness ok, sentence_level_spread_db ok (0.93), clipping ok, peak ok (-1.5 dBFS true peak), integrated_lufs ok (-16.01), clicks_at_pauses ok, duration_180_360 ok (314.31)
+- pipeline/narration_qc.py (new): ok. Last word ends 312.71 s; mix 314.31 s, video 314.31 s. Worst clip tail -39.8 dB under the clip's loudest 50 ms (limit -30 dB); smallest gap after the last voiced sound 48 ms (limit 20 ms); captions match the spoken words in all 62/62 sentences. Word times are estimates (Kokoro returns no timings): build/word_times.tsv.
 
 ## Looked at by eye
 - Sentence-midpoint frames (all 62) rendered from the compose code before the build, and one frame every 15 s
@@ -36,3 +36,19 @@
   arteries and veins with the heart). No kidney or inner-ear models.
 - Every drawing is in a bordered panel tagged ILLUSTRATION (with LAB FLOW EXPERIMENTS / MICE / LAB STUDIES where
   the finding is lab- or mouse-only). The thrombin chart is an illustrative S-curve titled "(LAB)", not plotted data.
+
+## Fix round 1 (step C1, after the independent fact-check FAILED; Opus 5.5 max)
+- Applied: R1 (sentence 33 "your blood plasma carries", panel "FIBRINOGEN: 2–4 G/L OF PLASMA"), R2 (sentence 28 "two
+  linked enzyme machines that, together, make thrombin"), S1 (sentence 25 "set off"), S6 (sentence 29 "is weak or
+  never comes", Riedl 2017 added to the sources), S3 (panel "~12 H: EDGE CELLS SWITCH ON"), S2 (tPA panel tagged
+  "ILLUSTRATION · LAB" + description), S8 (US spelling in the description). make_spec.py -> spec.json, verify ok.
+- Narration: voice.py re-run with the same voice_lex. Kokoro output is deterministic: compared in code, the 58
+  unchanged sentence clips are bit-identical to the previous build; only sentences 25, 28, 29 and 33 changed
+  (+0.15, +1.01, +0.76, +0.56 s). "plasma" reads plˈæzmə, "linked" lˈɪŋkt, "set off" sˈɛt ˈɔf, "weak" wˈiːk.
+- Rebuilt with SKIP_SHOTS=1 (3D plates unchanged; the hand plate's painted-out atlas fragment at x 2784-2879,
+  y 1359-1401 is still clean, checked). thumbnail.jpg is byte-identical to the previous one (same md5).
+- Chapters recomputed from build/timings.json: 0:00, 0:25, 1:33, 2:39, 3:18, 3:50, 4:19, 4:43 (each >= 24 s).
+- Looked at by eye in the final video.mp4: the changed sentences (2:01.5, 2:15.4, 2:17.5, 2:26.0, 2:40.5, 2:43.3,
+  4:15.0, 4:28.0) and one frame every 20 s from 0:00 to 5:00 plus 5:13.5: captions match the new words, the new
+  titles clear the BODYSCOPE watermark (fibrinogen title x 1000-1680, 12 h title x 1016-1664; watermark from
+  x 1697), nothing wrong or overlapping beyond the minor layout points the fact-check listed as optional (S4).

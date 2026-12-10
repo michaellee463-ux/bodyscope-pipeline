@@ -142,11 +142,23 @@ PMID 12871286. https://doi.org/10.1046/j.1538-7836.2003.00298.x (abstract)
 - "Therefore, it is our suspicion that the performance of the entire process of thrombin generation from
   initiation through propagation and termination phases of the reaction are relevant with respect to both
   hemorrhagic and thrombotic pathology."
-=> Script: tissue factor + factor seven make "the first trace of thrombin"; "That first trace switches on
-   platelets, and two helper factors, five and eight"; "on the surface of the switched-on platelets, those
-   helpers build two enzyme machines that make thrombin on a massive scale" (the two machines are FVIIIa-FIXa,
-   which makes factor Xa, and FVa-FXa, which makes thrombin: together they make the thrombin); hemophilia:
-   "one of those machines can't be built, so the big wave never comes"; "In lab measurements, the clot forms
+Riedl J, Ay C, Pabinger I. **Platelets and hemophilia: A review of the literature.** Thromb Res 2017;155:131-139.
+PMID 28550758. https://doi.org/10.1016/j.thromres.2017.05.013 (abstract, opened via the PubMed connector 2026-12-09)
+- "Hemophilia A and B are inherited bleeding disorders due to deficiencies of the clotting factors VIII and IX,
+  respectively. The severity of the disease correlates with remaining factor levels, although individual
+  differences in bleeding tendency are seen despite similar factor levels. While thrombin generation is
+  severely impaired in persons with hemophilia, primary hemostasis, i.e. platelet function, has been generally
+  considered to be normal."
+=> Script (after the fact-check, step C1): tissue factor + factor seven "set off the first trace of thrombin"
+   (TF-VIIa makes FXa and FIXa, and FXa makes the first thrombin: Mann's "During an initiation phase, small
+   amounts of factor (F)Xa, FIXa and thrombin are generated"); "That first trace switches on platelets, and two
+   helper factors, five and eight"; "on the surface of the switched-on platelets, those helpers build two linked
+   enzyme machines that, together, make thrombin on a massive scale" (the two machines are FVIIIa-FIXa, which
+   makes factor Xa, and FVa-FXa, which makes thrombin; Dahlbäck 2005: VIIIa and Va are "cofactors in the
+   activation of factor X and prothrombin, respectively"); hemophilia: "one of those machines can't be built,
+   so the big wave is weak or never comes" (Mann: no intrinsic FXase, no propagation; Riedl: severity follows
+   the remaining factor level and thrombin generation is severely impaired, so in milder disease the wave is
+   weak rather than absent); "In lab measurements, the clot forms
    when less than five percent of the thrombin has been made. More than ninety-five percent arrives
    afterwards" (calc 4). These are laboratory models (Mann's group used reconstituted / whole-blood
    systems), so the script says "in lab measurements" both times and the chart is titled "(LAB)" and is an
@@ -163,6 +175,10 @@ PMID 25294122, PMC4314363. https://doi.org/10.1016/j.blre.2014.09.003 (full text
   become incorporated into its structure. In addition, fibrin becomes cross-linked through the action of
   factor XIIIa, which is also activated by thrombin, and provides further structural stability [4]."
 - "Fibrinogen, a soluble 340-kDa protein, circulates in whole blood at concentrations of 2–4 mg/mL [6]."
+  NOTE (independent fact-check, R1): this wording is loose. 2–4 mg/mL (= 2–4 g/L) is the PLASMA
+  concentration (Weisel & Litvinov 2017, below: "normally present in human blood plasma at a concentration of
+  about 1.5–4 g/L"). A liter of whole blood is only ~55–60% plasma, so it holds ~1.1–2.4 g. The script now
+  says "your blood plasma carries" and the panel "2–4 G/L OF PLASMA".
 - "Thrombin's major molecular target is fibrinogen, which is converted to fibrin monomers as thrombin removes
   N-terminal fibrinopeptides A and B."
 - "Local thrombin concentration also impacts clot structure, as higher thrombin concentrations generate more
@@ -183,7 +199,8 @@ PMID 25294122, PMC4314363. https://doi.org/10.1016/j.blre.2014.09.003 (full text
   VIIIa, and, second, by activating TAFI which limits fibrin degradation as described above [88]."
 - "Upon healing of the injured blood vessel, the effete thrombus is lysed through the action of plasmin."
 => Script: "more thrombin makes a more stable clot"; "Thrombin's main target is fibrinogen, which your blood
-   carries at about two to four grams in every liter" (2–4 mg/mL = 2–4 g/L, calc 5, 6; said in grams per
+   plasma carries at about two to four grams in every liter" (2–4 mg/mL of plasma = 2–4 g/L of plasma, calc 5, 6;
+   "plasma" added after the fact-check; said in grams per
    liter because the voice lint blocks "milligrams" as dose wording); "Thrombin snips small pieces off it";
    "Red blood cells, white blood cells and more platelets get caught in it"; "factor thirteen, also switched
    on by thrombin, cross-links the fibers"; thrombomodulin: "it switches sides. It stops making fibrin, and
@@ -198,7 +215,13 @@ PMID 15943976. https://doi.org/10.1016/j.febslet.2005.03.001 (abstract)
   thrombin-thrombomodulin-EPCR (endothelial protein C receptor) complex."
 
 Weisel JW, Litvinov RI. **Fibrin Formation, Structure and Properties.** Subcell Biochem 2017;82:405-456.
-PMID 28101869, PMC5536120. https://doi.org/10.1007/978-3-319-49674-0_13 (abstract)
+PMID 28101869, PMC5536120. https://doi.org/10.1007/978-3-319-49674-0_13 (abstract; full text opened via the
+PubMed connector for the plasma quote, 2026-12-09)
+- "It is a 340-kDa glycoprotein, normally present in human blood plasma at a concentration of about 1.5–4 g/L,
+  that is essential for hemostasis, wound healing, inflammation, angiogenesis, and several other biological
+  functions."
+- "Therefore, in normal human plasma with a fibrinogen concentration of about 3 g/L, a fibrin clot will consist
+  of only 0.3 % protein and 99.7 % liquid by mass."
 - "On cleavage of fibrinopeptides by thrombin, fibrinogen is converted to fibrin monomers ... The resulting
   half-staggered, double-stranded oligomers lengthen into protofibrils, which aggregate laterally to make
   fibers, which then branch to yield a three-dimensional network."
@@ -241,7 +264,7 @@ https://doi.org/10.1182/blood-2013-08-523860 (abstract)
 | per_mm3_low | 150e9 × 1e-6 | 150,000 | 1 mm³ = 1 µL = 10⁻⁶ L |
 | per_mm3_high | 400e9 × 1e-6 | 400,000 | "four hundred thousand" |
 | share_at_clot | 100 − 95 | 5 | ">95% after" → "less than five percent" before |
-| fibrinogen_g_per_l | 2 × 1000 / 1000, 4 × 1000 / 1000 | 2, 4 | 2–4 mg/mL = 2–4 g/L |
+| fibrinogen_g_per_l | 2 × 1000 / 1000, 4 × 1000 / 1000 | 2, 4 | 2–4 mg/mL of plasma = 2–4 g per liter of plasma |
 | hundred_billion | 10 ** 11 | 100,000,000,000 | "about a hundred billion" a day |
 
 ## Where the science is uncertain or lab-only (said on screen or in the narration)
@@ -249,7 +272,8 @@ https://doi.org/10.1182/blood-2013-08-523860 (abstract)
 - VWF ball-to-strand stretching was seen in a microfluidic device; said "in lab flow experiments".
 - Core-and-shell structure was filmed in mice (Stalker 2013); said "in living mice".
 - Polyhedral red cells: lab clots (plus some patient thrombi); said "in lab studies".
-- The 500-fold tPA figure is a biochemical comparison with tPA in solution.
+- The 500-fold tPA figure is a biochemical comparison with tPA in solution; tagged "ILLUSTRATION · LAB" on its
+  panel and listed among the lab numbers in the description (added after the fact-check, S2).
 - Open questions: Weisel & Litvinov 2017 (basic aspects of clotting and fibrinolysis unknown); Wilkinson &
   Hardman 2020 (how migrating keratinocytes stop: "undetermined mechanism").
 - The S-curve, the cascade map and every cell/protein drawing are illustrations (tagged on screen), not data.
@@ -267,3 +291,22 @@ Respellings for Kokoro (spec.json voice_lex; captions keep the normal spelling):
 fibrinogen → "fy-brinnogen", Fibroblasts → "Fye-bro-blasts", plasminogen → "plaz-minnojen", thromboxane →
 "throm-boxane", thrombomodulin → "thrombo-modulin", "A D P" → "ADP", "T P A" → "TPA" (spaced letters made
 the "A" a schwa).
+
+## Fact-check fixes (independent check, step B FAIL; applied at step C1, 2026-12-09)
+- R1: fibrinogen 2–4 g/L is a PLASMA value. Sentence 33 now says "which your blood plasma carries at about two to
+  four grams in every liter"; the panel reads "FIBRINOGEN: 2–4 G/L OF PLASMA"; the fact entry now quotes Weisel &
+  Litvinov 2017 (plasma, about 1.5–4 g/L; about 3 g/L typical). Python: at hematocrit 0.40 / 0.45, 2–4 g/L of
+  plasma is 1.20–2.40 / 1.10–2.20 g per liter of whole blood, so the old "blood" wording overstated it ~1.7–1.8x.
+- R2: only the prothrombinase (Va + Xa) makes thrombin; the VIIIa + IXa machine makes factor Xa for it. Sentence 28
+  now says "two linked enzyme machines that, together, make thrombin on a massive scale" (Mann 2003; Dahlbäck 2005).
+- S1: sentence 25 "together they set off the first trace of thrombin" (TF-VIIa makes FXa/FIXa; FXa makes the first
+  thrombin; Mann 2003 initiation-phase quote).
+- S6: sentence 29 "so the big wave is weak or never comes" (Riedl 2017: severity follows the remaining factor
+  level; thrombin generation severely impaired). Riedl 2017 added to the description's sources.
+- S3: on-screen "~12 H: EDGE CELLS SWITCH ON" (Wilkinson & Hardman 2020: "As early as 12 h post-injury,
+  keratinocytes are activated").
+- S2 (description + tag only): the tPA "500 times" panel is tagged "ILLUSTRATION · LAB" and the description lists
+  "the tPA boost on fibrin" among the lab numbers. The narration of sentence 50 is unchanged.
+- S8: US spelling in the description ("labeled", "fibers").
+- Not done (optional, not trivial for this fix round): S4 layout polish, S5 brakes wording, S7 newer review, S9
+  ossicle exclusion regex (would need a 3D re-render), S10 extra panel labels.
