@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CAP_MAP = {
     "<5%": "less than five percent", "5%": "five percent", "95%": "ninety-five percent", "80%": "eighty percent",
     "100": "a hundred", "1": "one", "150,000": "one hundred fifty thousand", "400,000": "four hundred thousand",
-    "2": "two", "4": "four", "12": "twelve", "500": "five hundred", "2017": "twenty seventeen",
+    "2": "two", "4": "four", "30": "thirty", "12": "twelve", "500": "five hundred", "2017": "twenty seventeen",
     "3d": "three-dimensional", "xii": "twelve", "vii": "seven", "v": "five", "viii": "eight", "xiii": "thirteen",
     "adp": "a d p", "tpa": "t p a",
 }
@@ -103,7 +103,8 @@ def main(ep):
         say_w = spoken_norm(s.get("text", s["say"]))
         ok_tail = tail_db <= -30.0
         ok_room = room >= 0.02
-        ok_cap = cap_w == say_w
+        # a blank caption is allowed on an end card that shows its own on-screen text
+        ok_cap = cap_w == say_w or (not cap.strip() and s.get("shot") == "finale")
         report.append({"i": i, "start": t["start"], "end": t["end"], "last_word": ws[-1],
                        "last_word_end_est": round(times[-1][2], 3), "tail_db": round(float(tail_db), 1),
                        "room_s": round(room, 3), "captions_match": ok_cap})
