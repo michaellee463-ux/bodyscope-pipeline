@@ -946,8 +946,16 @@ def k_bars(can, t, u, fx):
         cv2.rectangle(can, (int(x0), int(y - bh / 2)), (int(x0 + L * a), int(y + bh / 2)), C(col), -1)
         cv2.rectangle(can, (int(x0), int(y - bh / 2)), (int(x0 + L * a), int(y + bh / 2)), C(WHITE, 0.8), 2, AA)
         if a > 0.6:
-            _txt(can, b["text"], x0 + L + 18, y, size=fx.get("value_size", 54), col=col, max_w=400,
-                 op=(a - 0.6) / 0.4, left=True)
+            # the value sits 18 px right of its bar; if it would run across the end of the 0-100 track, it goes
+            # 12 px right of the track end instead (fact-check polish 2026-12-19: the track edge cut through "82%")
+            from compose import text_sprite
+            vs = fx.get("value_size", 54)
+            tw = text_sprite(b["text"], vs, 400, fill=col, stroke=3 if vs >= 30 else 2).shape[1] - 2 * (
+                (3 if vs >= 30 else 2) + 8)
+            tx = x0 + L + 18
+            if tx <= x1 + 6 and tx + tw >= x1 - 6:
+                tx = x1 + 12
+            _txt(can, b["text"], tx, y, size=vs, col=col, max_w=400, op=(a - 0.6) / 0.4, left=True)
     if fx.get("note"):
         _txt(can, fx["note"], x0, h * 0.925, size=fx.get("note_size", 23), col=(205, 215, 235), max_w=w * 0.9, left=True)
 

@@ -2,9 +2,10 @@
 
 python pipeline/narration_qc.py <episode_dir>   (after voice.py + audio.py; video.mp4 optional)
 
-Kokoro (kokoro-onnx) returns audio only, no word timings, so word times are ESTIMATED: inside each
-sentence clip the voiced regions are found from the audio energy, and each word gets a share of the
-voiced time in proportion to its phoneme count. Checks:
+Kokoro (kokoro-onnx) returns audio only, no word timings, so word times are ESTIMATED (pipeline/align.py):
+inside each sentence clip the voiced regions are found from the audio energy, the voice's own comma pauses
+are fixed points, and between them each word gets a share of the voiced time in proportion to its phoneme
+count. compose.py starts every caption chunk from the same estimate. Checks:
   tail_silent     the last 45..13 ms of every clip (before the 12 ms fade) is >= 30 dB under the clip's
                   loudest 50 ms: speech had ended, nothing was chopped mid-word
   last_word_room  the last voiced region ends >= 20 ms before the clip ends
@@ -21,6 +22,8 @@ from pathlib import Path
 import numpy as np
 import librosa
 import soundfile as sf
+
+import align
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -74,6 +77,8 @@ def main(ep):
     k = Kokoro(str(ROOT / "models" / "kokoro-v1.0.onnx"), str(ROOT / "models" / "voices-v1.0.bin"))
 
     rows, fails, report = [], [], []
+    endcard = {j for fx in spec.get("fx", []) if fx.get("type") == "endcard"
+               for j in range(fx["span"][0], fx["span"][1] + 1)}     # sentences under an end card
     for s, t in zip(spec["sentences"], tim["sentences"]):
         i = t["i"]
         a, z = int(round(t["start"] * sr)), int(round(t["end"] * sr))
@@ -85,17 +90,11 @@ def main(ep):
         tail_db = 20 * np.log10(np.sqrt(np.mean(tail ** 2)) + 1e-12) - peak_db
         iv = librosa.effects.split(clip, top_db=38, frame_length=512, hop_length=128)
         room = (len(clip) - iv[-1][1]) / sr if len(iv) else 0.0
-        # estimated word times: phoneme-proportional inside the voiced regions
+        # estimated word times (pipeline/align.py): comma pauses found in the audio are fixed points, and between
+        # them each word gets a share of the voiced time in proportion to its phoneme count
         ws = s["say"].split()
-        weights = [max(1, len(k.tokenizer.phonemize(re.sub(r"[^A-Za-z'-]", " ", w), "en-us").replace(" ", ""))) for w in ws]
-        cum = np.cumsum([0] + weights) / sum(weights)
-        voiced = np.concatenate([np.arange(p, q) for p, q in iv]) if len(iv) else np.arange(len(clip))
-
-        def at(f):
-            j = min(len(voiced) - 1, max(0, int(f * (len(voiced) - 1))))
-            return (a + voiced[j]) / sr
-
-        times = [(w, at(cum[j]), at(cum[j + 1])) for j, w in enumerate(ws)]
+        rel = align.word_times(clip, sr, ws, align.phoneme_weights(k.tokenizer.phonemize, ws))
+        times = [(w, a / sr + p, a / sr + q) for w, (p, q) in zip(ws, rel)]
         for w, p, q in times:
             rows.append(f"{i}\t{w}\t{p:.3f}\t{q:.3f}")
         cap = s.get("caption") or s.get("text") or s["say"]
@@ -104,7 +103,7 @@ def main(ep):
         ok_tail = tail_db <= -30.0
         ok_room = room >= 0.02
         # a blank caption is allowed on an end card that shows its own on-screen text
-        ok_cap = cap_w == say_w or (not cap.strip() and s.get("shot") == "finale")
+        ok_cap = cap_w == say_w or (not cap.strip() and (s.get("shot") == "finale" or i in endcard))
         report.append({"i": i, "start": t["start"], "end": t["end"], "last_word": ws[-1],
                        "last_word_end_est": round(times[-1][2], 3), "tail_db": round(float(tail_db), 1),
                        "room_s": round(room, 3), "captions_match": ok_cap})
@@ -124,7 +123,8 @@ def main(ep):
     out = {"ok": not fails, "fails": fails, "last_word_end": last_end, "durations": durs,
            "worst_tail_db": max(r["tail_db"] for r in report), "min_room_s": min(r["room_s"] for r in report),
            "sentences": report,
-           "method": "word times estimated (phoneme-proportional over voiced regions); Kokoro gives no timings"}
+           "method": "word times estimated (comma pauses fixed, phoneme-proportional over voiced regions between "
+                     "them); Kokoro gives no timings"}
     (b / "narration_qc.json").write_text(json.dumps(out, indent=1))
     print(f"narration QC {'ok' if not fails else 'FAILED'}: {len(report)} sentences, worst tail {out['worst_tail_db']} dB, "
           f"min room {out['min_room_s']} s, last word ends {last_end:.2f}s, durations {durs}")

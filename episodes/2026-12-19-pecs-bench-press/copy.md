@@ -7,7 +7,8 @@ Angle: "bench press tears your pecs so they grow back bigger" is half right. The
 real and measured (mostly after the lowering half of a lift), but in the one study that followed damage, protein
 building and growth in the same men for ten weeks, damage was highest when protein building did NOT track growth.
 The answer to "which half?" is held to the last quarter, and the video ends on what is still debated.
-Platform: YouTube only (Metricool brand 8613814, posting is a later step). Nothing has been scheduled from here.
+Platform: YouTube only (Metricool brand 8613814). The scheduled post is logged in posted.md and
+runs/2026-12-19-POSTED.md. This file is the final copy, after the independent fact-check (step C).
 
 Using vidIQ: 0 credits (free plan, renews 2026-12-22), so no paid lookups ran; vidiq_balance was called and returned totalCredits 0. Fallback, as planned: Metricool brand 8613814 read-only analytics (2026-11-19 to 2026-12-19): pill Short 1,784 views / 26 s average view duration / 60 likes / 11 shares; flu Short 1,365 views / 30 s / 44 likes / 6 shares; knuckles Short 1,357 views / 24 s / 32 likes / 1 share; blood-clotting long-form 3 views; 0 comments on every video. Web trend check (search results, titles only): fitness media are running 'micro-tear myth' pieces (Arnold's Pump Club 'The Muscle Micro-tear Myth', AOL 'New Research Debunks Major Muscle Building Myths'), and the Nov 2025 review 'Load-induced human skeletal muscle hypertrophy: Mechanisms, myths, and misconceptions' names mechanical tension as the primary driver (that review does not discuss damage itself). What that changed: the flu Short's inverted-myth hook has the longest average view duration, so this one opens on the myth and holds the answer to the second half ('Only half of that holds up'); the title keeps the plain question + emoji + twist shape of the best-viewed Short; and because no video has a comment yet, the last 5 s show a one-word YES/NO comment prompt on screen, repeated in the pinned comment.
 
@@ -18,7 +19,7 @@ description. No earlier BodyScope video had an on-screen comment prompt, and non
 ## YouTube title (78 characters)
 What Does Bench Press Do to Your Pecs? 🏋️ Tearing Probably Isn't Why They Grow
 
-## YouTube description (4,533 characters, 4,568 UTF-8 bytes; YouTube stops at 5,000)
+## YouTube description (4,676 characters, 4,713 UTF-8 bytes; YouTube stops at 5,000)
 You have probably heard that bench press tears your pecs and they grow back bigger. Only half of that holds up.
 
 Your pectoralis major has two heads: a clavicular head from the collarbone and a sternocostal head from the breastbone and rib cartilages. Both attach to the upper arm bone (humerus). As the bar comes down, those fibers are pulled longer while still producing force: an eccentric (lengthening) contraction.
@@ -29,7 +30,7 @@ Then the response. Inflammation is now generally seen as part of repair (much of
 
 The twist: in a 10-week study of ten young men (thigh biopsies), damage and protein building were both highest in week 1, and neither tracked growth. By weeks 3 and 10 the damage had faded (minimal at week 10) and protein building did track growth. Fiber size had measurably increased only at week 10. The same group argues the early protein building is likely directed at repair. A 2025 review names mechanical tension as the primary driver of muscle growth. A 2019 review calls damage "probably not essential" and says it is "still unclear" whether it can add to growth. So the damage is real, most of all when an exercise is new, but it is probably not the trigger, and scientists still disagree on whether it contributes at all.
 
-Limits: these biopsy studies used arm and thigh muscles, not pecs. For bench press itself the evidence is indirect: in trained men, eight hard sets left the pecs sore for 72 hours with a temporary loss of strength. A true pec tear (a tendon rupture) is a different, relatively rare injury.
+Limits: these biopsy studies used arm and thigh muscles, not pecs. For bench press itself the evidence is indirect: in trained men, eight hard sets left the pecs sore for 72 hours with a temporary loss of strength. A true pec tear (most often the tendon tearing away at or near the upper arm bone) is a different, relatively rare injury.
 
 Were you told muscles grow by tearing? YES or NO 👇
 
@@ -54,6 +55,7 @@ Sources:
 • Van Every DW et al. J Sport Health Sci 2025, https://doi.org/10.1016/j.jshs.2025.101104
 • Ferreira DV et al. Physiol Behav 2017, https://doi.org/10.1016/j.physbeh.2017.06.001
 • Kakwani RG et al. Int Orthop 2007, https://doi.org/10.1007/s00264-006-0171-2
+• Bak K et al. Knee Surg Sports Traumatol Arthrosc 2000, https://doi.org/10.1007/s001670050197
 
 3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.
 
@@ -124,7 +126,7 @@ Word-level timings and per-sentence cut-off checks: `script.md` and `word_times.
 11. By week ten, | damage was *minimal,* | and protein building | *tracked growth.*
 12. So the damage | is *real,* | but *probably not* | what makes | your pecs grow.
 13. A 2025 review | calls *mechanical tension* | the main driver, | and whether damage | adds anything | is *still debated.*
-14. Follow *BodyScope* | for more.
+14. (none: this line is spoken only; the end card shows FOLLOW BODYSCOPE)
 
 ## Other on-screen text, in order (for the fact-check; times are when each item appears and when its scene ends)
 -   0.0- 5.3 s  title: DO PECS GROW / BY TEARING?
@@ -148,7 +150,7 @@ Word-level timings and per-sentence cut-off checks: `script.md` and `word_times.
 -  65.6-68.5 s  bigtext: DOES DAMAGE ADD ANYTHING? / STILL DEBATED
 -  66.5-71.6 s  bigtext: WERE YOU TOLD IT WAS TEARING? / COMMENT YES OR NO
 -  68.5-71.6 s  endcard: FOLLOW BODYSCOPE
-- every frame: BODYSCOPE watermark; end card credit "3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0"
+- every frame: BODYSCOPE watermark; end card credit "3D models: Z-Anatomy (CC BY-SA 4.0), / based on BodyParts3D"
 
 ## Phonemes (am_puck, en-us, read from build/phonemes.txt - build/ is gitignored; copy in phonemes.txt)
 ```
@@ -219,3 +221,19 @@ Only fix needed: line 0 is spoken from the respelling "tares" (tˈɛɹz). The co
      for its conditions.
   6. A caption chunk that wrapped to three lines next to the panel was split ("called" / "satellite cells").
   7. Kokoro read "tears" as "teers": respelled "tares" for the voice only.
+
+## After the independent fact-check (step C, 2026-12-19; the check PASSED, one copy fix required, polish optional)
+- Required, description: "A true pec tear (a tendon rupture)" -> "A true pec tear (most often the tendon tearing
+  away at or near the upper arm bone)". Source added to the list: Bak et al. 2000 ("Most reported ruptures are
+  complete and are located at the insertion to the humerus").
+- Polish, one re-render with the same 3D plates and the same narration (the audio in the new mp4 is
+  sample-identical to the checked build):
+  1. The CLAVICULAR HEAD pointer ends in the middle of the yellow band (it sat on the band's lower edge).
+  2. End-card credit: "3D models: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D" (the old line read as if
+     BodyParts3D were also under 4.0; it is CC BY-SA 2.1 Japan, as the description says).
+  3. The last line ("Follow BodyScope for more.") is spoken but no longer captioned, so FOLLOW BODYSCOPE is on
+     screen once (the end card), not twice.
+  4. "82%" sits 12 px right of the end of its 0-100 track (the track edge used to cut through the number).
+  5. Caption chunks now start with their first spoken word (measured with a speech recogniser on the narration,
+     `caption_times.json`), instead of by their share of the letters: "CALLS MECHANICAL TENSION" starts at
+     62.84 s (was 62.21 s, about 0.6 s ahead of the voice).

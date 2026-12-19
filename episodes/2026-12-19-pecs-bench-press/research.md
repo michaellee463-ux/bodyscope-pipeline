@@ -251,8 +251,24 @@ Kakwani RG, Matthews JJ, Kumar KM, Pimpalnerkar A, Mohtadi N. **Rupture of the p
 treatment in athletes.** Int Orthop 2007;31(2):159-63. PMID 16847645.
 https://doi.org/10.1007/s00264-006-0171-2 (abstract read)
 - "Pectoralis major tendon rupture is a relatively rare injury, resulting from violent, eccentric contraction of the muscle."
-=> Description: "A true pec tear (a tendon rupture) is a different, relatively rare injury." Kept to one line so
-   that "tearing" in the gym sense is not confused with the injury. No injury advice.
+- "We present 13 cases of distal rupture of the pectoralis major muscle in athletes."
+
+Bak K, Cameron EA, Henderson IJ. **Rupture of the pectoralis major: a meta-analysis of 112 cases.** Knee Surg
+Sports Traumatol Arthrosc 2000;8(2):113-9. PMID 10795675. https://doi.org/10.1007/s001670050197 (abstract read
+through the PubMed connector in step C, after the independent fact-check asked for the wording below)
+- "Most reported ruptures are complete and are located at the insertion to the humerus."
+- "Work-related injuries occur more often at the musculo-tendinous junction."
+
+ElMaraghy AW, Devereaux MW. **A systematic review and comprehensive classification of pectoralis major tears.**
+J Shoulder Elbow Surg 2012;21(3):412-22. PMID 21831661. https://doi.org/10.1016/j.jse.2011.04.035 (abstract
+read in step C; background only, not in the description's source list)
+- "injury location (at the muscle origin or muscle belly, at or between the musculotendinous junction and the tendinous insertion, or bony avulsion)"
+=> Description: "A true pec tear (most often the tendon tearing away at or near the upper arm bone) is a
+   different, relatively rare injury." The first wording, "(a tendon rupture)", was too absolute: tears also
+   happen at the muscle-tendon junction and, less often, in the muscle belly, so the independent fact-check
+   asked for "most often ... at or near the upper arm bone" (Bak 2000: most reported ruptures are at the
+   insertion to the humerus). Bak 2000 is in the description's source list. Kept to one line so that "tearing"
+   in the gym sense is not confused with the injury. No injury advice.
 
 ## 12. Up-to-date check (searched PubMed for 2022-2026 work on damage and growth)
 Fessard A, Zavoriti A, Boyer N, et al. **Neuromuscular electrical stimulation training induces myonuclear
@@ -313,3 +329,7 @@ in Python, and every paper quote above was searched for as an exact substring af
 quoted passages, 70 found. The spec.json `facts` quotes were checked the same way: 13 of 15 match a fetched
 paper text exactly; the other two are the StatPearls sentences in section 1. In all, 21 papers are quoted in
 this file (abstracts; full text for two) and three more were opened and not used.
+Step C (after the independent fact-check) added four quotes in section 11 (Kakwani 2007 second line, Bak 2000
+x2, ElMaraghy 2012) and one `facts` entry (Bak 2000); each was copied from the abstract the PubMed connector
+returned and compared with it as an exact substring (23 papers quoted now; 14 of 16 `facts` quotes are paper
+text, the other two are StatPearls).

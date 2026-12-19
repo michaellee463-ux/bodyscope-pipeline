@@ -241,6 +241,26 @@ def load(ep):
         fx["_t0"] = starts[a] + fx.get("t0", 0.0)
         fx["_t1"] = (g["gt1"] if fx.get("hold") else starts[min(z, len(tim) - 1) + 1]) + fx.get("t1", 0.0)
         g["fx"].append(fx)
+    # caption chunks start with their first spoken word: measured times from <episode>/caption_times.json
+    # (pipeline/caption_asr.py, used only while the sentence still has the length it was measured at), else the
+    # estimate from pipeline/align.py; a sentence without "cap_t" spreads its chunks by their length in letters
+    try:
+        import align
+        mf = ep / "caption_times.json"
+        measured = json.loads(mf.read_text())["sentences"] if mf.exists() else {}
+        used = 0
+        for s, ct in zip(tim, align.caption_starts(ep, spec, tim, chunks, 5 if FMT == "long" else 3)):
+            m = measured.get(str(s["i"]))
+            if m and ct and len(m["at"]) == len(ct) and abs(m["len"] - (s["end"] - s["start"])) < 0.02:
+                s["cap_t"] = [round(s["start"] + x, 3) for x in m["at"]]
+                used += 1
+            elif ct:
+                s["cap_t"] = ct
+            for j in range(1, len(s.get("cap_t", []))):   # every chunk stays up at least 0.3 s
+                s["cap_t"][j] = round(max(s["cap_t"][j], s["cap_t"][j - 1] + 0.3), 3)
+        print(f"captions: {sum('cap_t' in s for s in tim)}/{len(tim)} sentences timed to the voice ({used} measured)")
+    except Exception as e:                                # never block a build on caption timing
+        print("caption alignment skipped:", repr(e))
     return spec, tim, dur, starts, segs
 
 
@@ -605,7 +625,16 @@ def chunks(text, n=3):
 def caption(frame, spec, tim, t):
     for i, s in enumerate(tim):
         if s["start"] <= t < s["end"] + 0.12:
-            cs = chunks(spec["sentences"][i].get("caption") or spec["sentences"][i]["say"], 5 if FMT == "long" else 3)
+            cap = spec["sentences"][i].get("caption")
+            if cap is not None and not cap.strip():
+                return                                    # blank caption: spoken, shown by an end card instead
+            cs = chunks(cap or spec["sentences"][i]["say"], 5 if FMT == "long" else 3)
+            ct = s.get("cap_t")
+            if ct and len(ct) == len(cs):                 # aligned to the voice: each chunk starts with its first word
+                k = max([j for j in range(len(cs)) if ct[j] <= t] or [0])
+                spr = text_sprite(cs[k].upper(), CAP_SIZE, CAP_W, stroke=9 if FMT != "long" else 7)
+                blit(frame, spr, CAP_X, CAP_Y, min(1.0, 0.35 + max(0.0, t - ct[k]) / 0.07))
+                return
             lens = [len(re.sub(r"[*]", "", c)) + 2 for c in cs]
             tot = float(sum(lens))
             u = (t - s["start"]) / max(1e-6, s["end"] - s["start"])

@@ -42,6 +42,22 @@ CRITIC = r'''## Viral-critic review (strict; done on the script and the first pr
      for its conditions.
   6. A caption chunk that wrapped to three lines next to the panel was split ("called" / "satellite cells").
   7. Kokoro read "tears" as "teers": respelled "tares" for the voice only.
+
+## After the independent fact-check (step C, 2026-12-19; the check PASSED, one copy fix required, polish optional)
+- Required, description: "A true pec tear (a tendon rupture)" -> "A true pec tear (most often the tendon tearing
+  away at or near the upper arm bone)". Source added to the list: Bak et al. 2000 ("Most reported ruptures are
+  complete and are located at the insertion to the humerus").
+- Polish, one re-render with the same 3D plates and the same narration (the audio in the new mp4 is
+  sample-identical to the checked build):
+  1. The CLAVICULAR HEAD pointer ends in the middle of the yellow band (it sat on the band's lower edge).
+  2. End-card credit: "3D models: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D" (the old line read as if
+     BodyParts3D were also under 4.0; it is CC BY-SA 2.1 Japan, as the description says).
+  3. The last line ("Follow BodyScope for more.") is spoken but no longer captioned, so FOLLOW BODYSCOPE is on
+     screen once (the end card), not twice.
+  4. "82%" sits 12 px right of the end of its 0-100 track (the track edge used to cut through the number).
+  5. Caption chunks now start with their first spoken word (measured with a speech recogniser on the narration,
+     `caption_times.json`), instead of by their share of the letters: "CALLS MECHANICAL TENSION" starts at
+     62.84 s (was 62.21 s, about 0.6 s ahead of the voice).
 '''
 
 EP = Path(__file__).resolve().parent
@@ -76,6 +92,9 @@ LAST = NQ['last_word_end']
 def kind(s):
     return (s.get('kind') or 'normal')
 
+NO_CAP = '(none: this line is spoken only; the end card shows FOLLOW BODYSCOPE)'
+CT = json.loads((EP / 'caption_times.json').read_text())['sentences'] if (EP / 'caption_times.json').exists() else {}
+
 # ---------------------------------------------------------------- script.md
 out = []
 out.append('# Script with timings and phonemes - BodyScope Short, 2026-12-19 (pecs + bench press)\n')
@@ -83,9 +102,12 @@ out.append(f'Voice: Kokoro `am_puck`, speed 1.0, model files from the kokoro-onn
 out.append(f'{len(S)} sentences, {nwords} spoken words. Narration ends at {LAST:.3f} s; the video is {VIDEO_S:.3f} s '
            f'({VIDEO_S - LAST:.2f} s of music tail after the last word).')
 out.append('Sentence start/end times are exact (they are where `pipeline/voice.py` placed each clip: `build/timings.json`).')
-out.append('Word times are ESTIMATES from `pipeline/narration_qc.py` (Kokoro returns no word timings: voiced regions are found')
-out.append('from the audio energy and each word gets a share in proportion to its phoneme count). The full table is')
+out.append('Word times are ESTIMATES from `pipeline/align.py` (Kokoro returns no word timings: voiced regions are found from')
+out.append('the audio energy, the voice\'s own comma pauses are fixed points, and between them each word gets a share in')
+out.append('proportion to its phoneme count; inside a long clause they can be up to about 0.3 s late). The full table is')
 out.append('`word_times.tsv` next to this file (copied from the gitignored `build/`), and `phonemes.txt` is the raw phoneme dump.')
+out.append('Caption chunk starts are MEASURED (`caption_times.json`, made by `pipeline/caption_asr.py`: a speech recogniser')
+out.append('transcribes the audio before and after every chunk boundary and the boundary is moved until both sides are whole).')
 out.append('"say" is shown only where the text sent to the voice differs from the caption spelling.\n')
 out.append('| # | kind | shot | start s | end s | length s | words | pause after s |')
 out.append('|---|---|---|---|---|---|---|---|')
@@ -97,7 +119,14 @@ for i, (s, t) in enumerate(zip(S, ts)):
     out.append(f"Text: {s['text']}")
     if s.get('say') and s['say'] != s['text']:
         out.append(f"Say (sent to the voice): {s['say']}")
-    out.append(f"Captions: {s['caption']}")
+    out.append(f"Captions: {s['caption'].strip() or NO_CAP}")
+    if str(i) in CT and s['caption'].strip():
+        cks = [x.strip().replace('*', '') for x in s['caption'].split('|')]
+        at = [t['start'] + x for x in CT[str(i)]['at']]
+        for j in range(1, len(at)):
+            at[j] = max(at[j], at[j - 1] + 0.3)          # compose.py keeps every chunk up at least 0.3 s
+        assert len(cks) == len(at) and abs(CT[str(i)]['len'] - (t['end'] - t['start'])) < 0.02
+        out.append('Caption chunks appear at (s): ' + ' · '.join(f"{c} {a:.2f}" for c, a in zip(cks, at)))
     assert ph[i][0] == (s.get('say') or s['text']), (i, ph[i][0])
     out.append(f"Phonemes: `{ph[i][1]}`")
     out.append('Word times (start-end, s): ' + ' · '.join(f"{w} {a:.2f}-{b:.2f}" for w, a, b in wt[i]))
@@ -166,7 +195,8 @@ c.append('Angle: "bench press tears your pecs so they grow back bigger" is half 
 c.append('real and measured (mostly after the lowering half of a lift), but in the one study that followed damage, protein')
 c.append('building and growth in the same men for ten weeks, damage was highest when protein building did NOT track growth.')
 c.append('The answer to "which half?" is held to the last quarter, and the video ends on what is still debated.')
-c.append('Platform: YouTube only (Metricool brand 8613814, posting is a later step). Nothing has been scheduled from here.\n')
+c.append('Platform: YouTube only (Metricool brand 8613814). The scheduled post is logged in posted.md and')
+c.append('runs/2026-12-19-POSTED.md. This file is the final copy, after the independent fact-check (step C).\n')
 c.append(spec['using_vidiq'] + '\n')
 c.append('Test for this video (one, labelled; logged in learnings.md): a one-word comment prompt ON SCREEN for the last ~5 s')
 c.append('("WERE YOU TOLD IT WAS TEARING? / COMMENT YES OR NO"), repeated as the pinned comment and as the last line of the')
@@ -193,12 +223,13 @@ for i, s in enumerate(S):
 c.append('\nWord-level timings and per-sentence cut-off checks: `script.md` and `word_times.tsv` in this folder.\n')
 c.append('## On-screen captions')
 for i, s in enumerate(S):
-    c.append(f"{i:2d}. {s['caption']}")
+    c.append(f"{i:2d}. {s['caption'].strip() or NO_CAP}")
 c.append('')
 c.append('## Other on-screen text, in order (for the fact-check; times are when each item appears and when its scene ends)')
 for a, b, ty, txt in screen:
     c.append(f'- {a:5.1f}-{b:4.1f} s  {ty}: {txt}')
-c.append('- every frame: BODYSCOPE watermark; end card credit "3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0"')
+CREDIT = next(fx['credit'] for fx in spec['fx'] if fx['type'] == 'endcard' and fx.get('credit'))
+c.append(f'- every frame: BODYSCOPE watermark; end card credit "{clean(CREDIT)}"')
 c.append('')
 c.append('## Phonemes (am_puck, en-us, read from build/phonemes.txt - build/ is gitignored; copy in phonemes.txt)')
 c.append('```')

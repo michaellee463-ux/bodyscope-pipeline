@@ -77,7 +77,8 @@ say("tension", "A twenty twenty-five review calls mechanical tension the main dr
     "anything is still debated.", "end",
     "A 2025 review | calls *mechanical tension* | the main driver, | and whether damage | adds anything | "
     "is *still debated.*", None, cam(1.36, 1.22, [0.5, 0.49]))
-say("follow", "Follow BodyScope for more.", "end", "Follow *BodyScope* | for more.", None, cam(1.2, 1.26, [0.5, 0.5]))
+# caption " " = spoken but not captioned: the end card already shows FOLLOW BODYSCOPE (it was on screen twice)
+say("follow", "Follow BodyScope for more.", "end", " ", None, cam(1.2, 1.26, [0.5, 0.5]))
 
 # am_puck reads "tears" as the crying kind (teers): the voice gets "tares", captions keep the normal spelling
 VOICE_LEX = {"tears": "tares"}
@@ -122,8 +123,10 @@ fx("pulse", "heads", "attach", strength=0.55, dim=0.3, period=1.6)
 fx("stream", "heads", path="f1", n=10, period=2.2, size=13, color=WARM, t0=0.8)
 fx("stream", "heads", path="f2", n=10, period=2.2, size=13, color=WARM, t0=3.0)
 fx("stream", "heads", path="f3", n=10, period=2.2, size=13, color=WARM, t0=3.0)
-fx("label", "heads", anchor="clav", text="*CLAVICULAR HEAD*\nFROM THE COLLARBONE", dx=84, dy=-221, size=38, max_w=700,
-   t0=0.8)
+# adx/ady move the pointer end 60 px up its own leader (21, -56), off the lower edge of the band and into its
+# middle (fact-check polish); dx/dy are reduced by the same amount so the text box stays where it was
+fx("label", "heads", anchor="clav", text="*CLAVICULAR HEAD*\nFROM THE COLLARBONE", adx=21, ady=-56, dx=63, dy=-165,
+   size=38, max_w=700, t0=0.8)
 fx("label", "heads", anchor="stern", text="*STERNOCOSTAL HEAD*\nBREASTBONE + RIB CARTILAGE", dx=-40, dy=-533,
    size=38, max_w=760, t0=3.0)
 for _p in ("f1", "f2", "f3"):
@@ -190,7 +193,7 @@ fx("bigtext", "tension", text="MAIN DRIVER (2025 REVIEW)\n*MECHANICAL TENSION*",
    t0=1.3)
 fx("bigtext", "tension", text="DOES DAMAGE ADD ANYTHING?\n*STILL DEBATED*", x=540, y=540, size=44, max_w=940, t0=4.3)
 fx("endcard", "follow", text="FOLLOW *BODYSCOPE*", y=700,
-   credit="3D models: Z-Anatomy / BodyParts3D · CC BY-SA 4.0")
+   credit="3D models: Z-Anatomy (CC BY-SA 4.0),\nbased on BodyParts3D")   # two even lines (one line is 1,007 px wide)
 # after the end card (so it is not dimmed): the one-word comment prompt, up from the last line to the end
 fx("bigtext", "tension", "follow", text="WERE YOU TOLD IT WAS TEARING?\nCOMMENT *YES* OR *NO*", x=540, y=1150, size=40,
    max_w=940, t0=5.2)
@@ -284,6 +287,11 @@ FACTS = [
      "url": "https://doi.org/10.1519/JSC.0b013e31824f207e",
      "quote": "Other researchers, however, have questioned this hypothesis, noting that hypertrophy can occur in the "
               "relative absence of muscle damage."},
+    {"claim": "A true pectoralis major tear is most often at the tendon's attachment to the upper arm bone "
+              "(description only; wording asked for by the independent fact-check).",
+     "source": "Bak K, Cameron EA, Henderson IJ. Knee Surg Sports Traumatol Arthrosc 2000",
+     "url": "https://doi.org/10.1007/s001670050197",
+     "quote": "Most reported ruptures are complete and are located at the insertion to the humerus."},
 ]
 
 SOURCES = [
@@ -304,6 +312,7 @@ SOURCES = [
     "Van Every DW et al. J Sport Health Sci 2025, https://doi.org/10.1016/j.jshs.2025.101104",
     "Ferreira DV et al. Physiol Behav 2017, https://doi.org/10.1016/j.physbeh.2017.06.001",
     "Kakwani RG et al. Int Orthop 2007, https://doi.org/10.1007/s00264-006-0171-2",
+    "Bak K et al. Knee Surg Sports Traumatol Arthrosc 2000, https://doi.org/10.1007/s001670050197",
 ]
 
 HASHTAGS = ["#shorts", "#humanbody", "#anatomy", "#3danimation", "#science", "#howitworks", "#benchpress",
@@ -319,7 +328,7 @@ Then the response. Inflammation is now generally seen as part of repair (much of
 
 The twist: in a 10-week study of ten young men (thigh biopsies), damage and protein building were both highest in week 1, and neither tracked growth. By weeks 3 and 10 the damage had faded (minimal at week 10) and protein building did track growth. Fiber size had measurably increased only at week 10. The same group argues the early protein building is likely directed at repair. A 2025 review names mechanical tension as the primary driver of muscle growth. A 2019 review calls damage "probably not essential" and says it is "still unclear" whether it can add to growth. So the damage is real, most of all when an exercise is new, but it is probably not the trigger, and scientists still disagree on whether it contributes at all.
 
-Limits: these biopsy studies used arm and thigh muscles, not pecs. For bench press itself the evidence is indirect: in trained men, eight hard sets left the pecs sore for 72 hours with a temporary loss of strength. A true pec tear (a tendon rupture) is a different, relatively rare injury.
+Limits: these biopsy studies used arm and thigh muscles, not pecs. For bench press itself the evidence is indirect: in trained men, eight hard sets left the pecs sore for 72 hours with a temporary loss of strength. A true pec tear (most often the tendon tearing away at or near the upper arm bone) is a different, relatively rare injury.
 
 Were you told muscles grow by tearing? YES or NO 👇
 
@@ -418,6 +427,7 @@ def layout():
             hh, ww = spr.shape[:2]
             for u in (0.0, 1.0):
                 ax, ay = P(sen["shot"], c, u, meta["anchors"][f["anchor"]])
+                ax, ay = ax + f.get("adx", 0), ay + f.get("ady", 0)
                 lx, ly = ax + f.get("dx", 0), ay + f.get("dy", -160)
                 cl_x = min(W - ww / 2 - 24, max(ww / 2 + 24, lx))
                 cl_y = min(1385 - 190, max(230, ly))
