@@ -1,0 +1,225 @@
+{
+ "chest": {
+  "organs": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.(l|r)$|^\\(Abdominal part of pectoralis major muscle\\)\\.(l|r)$"
+  ],
+  "glow": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.(l|r)$|^\\(Abdominal part of pectoralis major muscle\\)\\.(l|r)$"
+  ],
+  "frame": {
+   "on": [
+    "Clavicular head of pectoralis major muscle.l",
+    "Clavicular head of pectoralis major muscle.r",
+    "(Abdominal part of pectoralis major muscle).l",
+    "(Abdominal part of pectoralis major muscle).r"
+   ],
+   "margin": 1.3,
+   "shift_up": 0.05
+  },
+  "anchors": {
+   "clavL": "center:Clavicular head of pectoralis major muscle.l",
+   "clavR": "center:Clavicular head of pectoralis major muscle.r",
+   "sternL": "at:Sternocostal head of pectoralis major muscle.l:0.45,0.2,0.5",
+   "sternR": "at:Sternocostal head of pectoralis major muscle.r:0.55,0.2,0.5",
+   "insL": "center:Pectoralis major muscle.el",
+   "insR": "center:Pectoralis major muscle.er",
+   "sternum": "center:Body of sternum"
+  },
+  "paths": {
+   "fL1": [
+    "center:Pectoralis major muscle.ol",
+    "center:Pectoralis major muscle.el"
+   ],
+   "fL2": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.06,0.2,0.70",
+    "center:Pectoralis major muscle.el"
+   ],
+   "fL3": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.10,0.2,0.22",
+    "center:Pectoralis major muscle.el"
+   ],
+   "fR1": [
+    "center:Pectoralis major muscle.or",
+    "center:Pectoralis major muscle.er"
+   ],
+   "fR2": [
+    "at:Sternocostal head of pectoralis major muscle.r:0.94,0.2,0.70",
+    "center:Pectoralis major muscle.er"
+   ],
+   "fR3": [
+    "at:Sternocostal head of pectoralis major muscle.r:0.90,0.2,0.22",
+    "center:Pectoralis major muscle.er"
+   ]
+  },
+  "colors": {
+   "Clavicular head": [
+    1.0,
+    0.66,
+    0.2
+   ],
+   "Sternocostal head|Abdominal part": [
+    0.93,
+    0.25,
+    0.25
+   ]
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.08
+   ],
+   "c0": [
+    0.5,
+    0.47
+   ],
+   "c1": [
+    0.5,
+    0.46
+   ]
+  }
+ },
+ "pec": {
+  "organs": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.(l|r)$|^\\(Abdominal part of pectoralis major muscle\\)\\.(l|r)$|^Humerus\\.l$|^Clavicle\\.l$|^Body of sternum$|^Manubrium of sternum$"
+  ],
+  "glow": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.l$|^\\(Abdominal part of pectoralis major muscle\\)\\.l$"
+  ],
+  "frame": {
+   "on": [
+    "Clavicular head of pectoralis major muscle.l",
+    "Sternocostal head of pectoralis major muscle.l",
+    "(Abdominal part of pectoralis major muscle).l",
+    "Pectoralis major muscle.el"
+   ],
+   "yaw": 30,
+   "pitch": 4,
+   "margin": 1.6,
+   "shift_up": 0.05
+  },
+  "anchors": {
+   "clav": "center:Clavicular head of pectoralis major muscle.l",
+   "stern": "at:Sternocostal head of pectoralis major muscle.l:0.42,0.2,0.5",
+   "ins": "center:Pectoralis major muscle.el",
+   "collar": "center:Clavicle.l",
+   "sternum": "center:Body of sternum",
+   "hum": "at:Humerus.l:0.5,0.5,0.45"
+  },
+  "paths": {
+   "f1": [
+    "center:Pectoralis major muscle.ol",
+    "center:Pectoralis major muscle.el"
+   ],
+   "f2": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.06,0.2,0.70",
+    "center:Pectoralis major muscle.el"
+   ],
+   "f3": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.10,0.2,0.22",
+    "center:Pectoralis major muscle.el"
+   ]
+  },
+  "colors": {
+   "Clavicular head": [
+    1.0,
+    0.66,
+    0.2
+   ],
+   "Sternocostal head|Abdominal part": [
+    0.93,
+    0.25,
+    0.25
+   ],
+   "Humerus|Clavicle|sternum": [
+    0.78,
+    0.82,
+    0.86
+   ]
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.08
+   ],
+   "c0": [
+    0.5,
+    0.47
+   ],
+   "c1": [
+    0.5,
+    0.46
+   ]
+  }
+ },
+ "pecTop": {
+  "organs": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.(l|r)$|^\\(Abdominal part of pectoralis major muscle\\)\\.(l|r)$|^Humerus\\.l$|^Clavicle\\.l$|^Body of sternum$|^Manubrium of sternum$"
+  ],
+  "glow": [
+   "re:^(Clavicular|Sternocostal) head of pectoralis major muscle\\.l$|^\\(Abdominal part of pectoralis major muscle\\)\\.l$"
+  ],
+  "frame": {
+   "on": [
+    "Clavicular head of pectoralis major muscle.l",
+    "Sternocostal head of pectoralis major muscle.l",
+    "(Abdominal part of pectoralis major muscle).l",
+    "Pectoralis major muscle.el"
+   ],
+   "yaw": 30,
+   "pitch": 4,
+   "margin": 1.75,
+   "shift_up": 0.22
+  },
+  "anchors": {
+   "clav": "center:Clavicular head of pectoralis major muscle.l",
+   "stern": "at:Sternocostal head of pectoralis major muscle.l:0.42,0.2,0.5",
+   "ins": "center:Pectoralis major muscle.el",
+   "collar": "center:Clavicle.l",
+   "sternum": "center:Body of sternum",
+   "hum": "at:Humerus.l:0.5,0.5,0.45"
+  },
+  "paths": {
+   "f1": [
+    "center:Pectoralis major muscle.ol",
+    "center:Pectoralis major muscle.el"
+   ],
+   "f2": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.06,0.2,0.70",
+    "center:Pectoralis major muscle.el"
+   ],
+   "f3": [
+    "at:Sternocostal head of pectoralis major muscle.l:0.10,0.2,0.22",
+    "center:Pectoralis major muscle.el"
+   ]
+  },
+  "colors": {
+   "Clavicular head": [
+    1.0,
+    0.66,
+    0.2
+   ],
+   "Sternocostal head|Abdominal part": [
+    0.93,
+    0.25,
+    0.25
+   ],
+   "Humerus|Clavicle|sternum": [
+    0.78,
+    0.82,
+    0.86
+   ]
+  }
+ },
+ "bench": {
+  "same_as": "pecTop"
+ },
+ "micro": {
+  "same_as": "pecTop"
+ },
+ "weeks": {
+  "same_as": "pecTop"
+ },
+ "end": {
+  "same_as": "chest"
+ }
+}

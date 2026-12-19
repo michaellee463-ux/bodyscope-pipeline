@@ -806,9 +806,332 @@ def k_heal(can, t, u, fx):
     disc(can, w * m, ty, 11, PLT_ON)
 
 
+# ------------------------------------------------------------------ muscle (2026-12-19: pecs + bench press)
+ACTIN = (250, 236, 200)        # thin filaments
+MYOSIN = (236, 96, 120)        # thick filaments
+ZDISC = (120, 225, 255)
+FIBRE = (128, 44, 56)          # muscle fibre body
+FIBRE_HI = (170, 70, 82)
+SARCO = (255, 170, 185)        # the fibre's outer membrane (sarcolemma)
+LAMINA = (150, 160, 190)       # basal lamina, the sleeve outside the membrane
+SATELLITE = (120, 255, 170)
+IMMUNE = (255, 236, 170)
+PEC_C = (255, 168, 51)         # clavicular head (same colours as the 3D plates)
+PEC_S = (237, 64, 64)          # sternocostal head
+SKIN = (196, 208, 222)
+STEEL = (176, 186, 204)
+
+
+def _txt(can, text, x, y, size=24, col=(235, 240, 250), max_w=600, box=None, op=1.0, left=False):
+    """Text centred on (x, y); left=True puts the text's left edge at x instead. Returns (w, h)."""
+    from compose import text_sprite
+    stroke = 2 if size < 30 else 3
+    spr = text_sprite(text, size, max_w, fill=col, stroke=stroke, box=box)
+    pad = stroke + (22 if box else 8)
+    _blit(can, spr, x + spr.shape[1] / 2 - pad if left else x, y, op)
+    return spr.shape[1], spr.shape[0]
+
+
+def _ik(S, Hn, L1, L2, out):
+    """Elbow of a two-bone arm from shoulder S to hand Hn; out = +1 / -1 picks the elbow on that side."""
+    dx, dy = Hn[0] - S[0], Hn[1] - S[1]
+    d = max(1e-6, min(L1 + L2 - 1e-3, math.hypot(dx, dy)))
+    a = (L1 * L1 - L2 * L2 + d * d) / (2 * d)
+    hh = math.sqrt(max(0.0, L1 * L1 - a * a))
+    ux, uy = dx / d, dy / d
+    px, py = S[0] + a * ux, S[1] + a * uy
+    e1, e2 = (px - uy * hh, py + ux * hh), (px + uy * hh, py - ux * hh)
+    return e1 if (e1[0] - S[0]) * out > (e2[0] - S[0]) * out else e2
+
+
+def bench_phase(t, down=1.8, hold=0.35, up=1.0, top=0.45):
+    """One repetition: returns (q, phase) with q = 0 arms out .. 1 bar at the chest."""
+    x = t % (down + hold + up + top)
+    if x < down:
+        return sm(x / down), "down"
+    if x < down + hold:
+        return 1.0, "down"
+    if x < down + hold + up:
+        return 1.0 - sm((x - down - hold) / up), "up"
+    return 0.0, "up"
+
+
+def k_bench(can, t, u, fx):
+    """Bench press seen from the head end. As the bar comes down the upper arms swing out and the pec bands
+    (breastbone -> upper arm) get longer while they still carry the load. A drawing, not to scale."""
+    h, w = can.shape[:2]
+    sx, sy = w / 1000.0, h / 460.0
+    P = lambda x, y: (int(x * sx), int(y * sy))
+    # rep_* (not "hold": compose.py reads fx["hold"] as "keep this fx to the end of the shot group")
+    q, phase = bench_phase(t, fx.get("rep_down", 1.8), fx.get("rep_hold", 0.35), fx.get("rep_up", 1.0),
+                           fx.get("rep_top", 0.45))
+    cx = 500
+    cv2.line(can, P(110, 442), P(890, 442), C(DIM, 0.55), 3, AA)                      # floor
+    cv2.rectangle(can, P(474, 380), P(526, 442), C((62, 70, 92)), -1)                 # bench post
+    cv2.rectangle(can, P(322, 356), P(678, 384), C((92, 102, 128)), -1)               # bench pad
+    ybar = 64 + (224 - 64) * q
+    L1, L2 = 125, 120
+    cv2.ellipse(can, P(cx, 300), (int(150 * sx), int(62 * sy)), 0, 0, 360, C((52, 64, 92)), -1, AA)   # chest
+    cv2.ellipse(can, P(cx, 300), (int(150 * sx), int(62 * sy)), 0, 0, 360, C(SKIN, 0.7), 3, AA)
+    arms = []
+    for side in (-1, 1):
+        S = (cx + side * 150, 300)
+        Hn = (S[0] + side * 30, ybar)
+        E = _ik(S, Hn, L1, L2, side)
+        I = (S[0] + 0.36 * (E[0] - S[0]), S[1] + 0.36 * (E[1] - S[1]))                # pec meets the upper arm
+        Iu = (I[0], I[1] - 9)
+        Il = (I[0], I[1] + 9)
+        glow_k = 0.72 + 0.28 * q                                                       # brighter when stretched
+        stern = np.array([P(cx + side * 5, 252), P(cx + side * 5, 318), P(*Il), P(*Iu)], np.int32)
+        cv2.fillPoly(can, [stern], C(PEC_S, glow_k), AA)
+        clav = np.array([P(cx + side * 12, 240), P(cx + side * 5, 256), P(*Iu), P(I[0], I[1] - 20),
+                         P(cx + side * 100, 243)], np.int32)
+        cv2.fillPoly(can, [clav], C(PEC_C, glow_k), AA)
+        for j in range(5):                                                             # fibre lines
+            y0 = 262 + j * 12
+            cv2.line(can, P(cx + side * 6, y0), P(I[0], I[1] + (j - 2) * 3), C((255, 190, 190), 0.55 + 0.4 * q), 2, AA)
+        arms.append((S, E, Hn, I))
+    cv2.circle(can, P(cx, 344), int(36 * sx), C((70, 82, 112)), -1, AA)               # head (nearest to us)
+    cv2.circle(can, P(cx, 344), int(36 * sx), C(SKIN, 0.7), 3, AA)
+    for S, E, Hn, I in arms:
+        cv2.line(can, P(*S), P(*E), C(SKIN, 0.92), int(26 * sx), AA)
+        cv2.line(can, P(*E), P(*Hn), C(SKIN, 0.92), int(22 * sx), AA)
+        cv2.circle(can, P(*E), int(14 * sx), C(SKIN), -1, AA)
+        cv2.circle(can, P(*S), int(15 * sx), C(SKIN), -1, AA)
+        side = 1 if S[0] > cx else -1                                                  # the pec ends ON the arm
+        cv2.line(can, P(S[0] - side * 30, 276), P(*I), C(PEC_S, 0.72 + 0.28 * q), int(13 * sx), AA)
+        cv2.circle(can, P(*I), int(8 * sx), C(PEC_C), -1, AA)
+    cv2.line(can, P(cx - 336, ybar), P(cx + 336, ybar), C(STEEL), int(11 * sy), AA)   # bar + plates
+    for side in (-1, 1):
+        for x0, hh, ww in ((292, 62, 20), (318, 46, 14)):
+            a, b = P(cx + side * x0 - ww / 2, ybar - hh), P(cx + side * x0 + ww / 2, ybar + hh)
+            cv2.rectangle(can, a, b, C((40, 46, 62)), -1)
+            cv2.rectangle(can, a, b, C(STEEL), 2, AA)
+    for S, E, Hn, I in arms:
+        cv2.circle(can, P(*Hn), int(15 * sx), C(SKIN), -1, AA)
+    down = phase == "down"
+    for side in (-1, 1):                                                               # arrows along the pecs
+        xa, xb = cx + side * 34, cx + side * 104
+        if not down:
+            xa, xb = xb, xa
+        cv2.arrowedLine(can, P(xa, 287), P(xb, 287), (20, 14, 10), 10, AA, tipLength=0.36)
+        cv2.arrowedLine(can, P(xa, 287), P(xb, 287), C(WHITE if down else CYAN), 5, AA, tipLength=0.36)
+    box_on, box_off = (70, 40, 14, 235), (40, 26, 16, 200)
+    _txt(can, "BAR DOWN\nPECS *LENGTHEN*", 158 * sx, 392 * sy, size=27, max_w=320, box=box_on if down else box_off,
+         op=1.0 if down else 0.4)
+    _txt(can, "BAR UP\nPECS *SHORTEN*", 842 * sx, 392 * sy, size=27, max_w=320, box=box_on if not down else box_off,
+         op=1.0 if not down else 0.4)
+
+
+def k_bars(can, t, u, fx):
+    """Horizontal bars. Every number is fixed text taken from the spec (nothing counts up)."""
+    h, w = can.shape[:2]
+    bars = fx["bars"]
+    vmax = float(fx.get("max", max(b["value"] for b in bars)))
+    top, bot = h * fx.get("top", 0.06), h * fx.get("bottom", 0.84)
+    row = (bot - top) / len(bars)
+    x0, x1 = w * 0.05, w * fx.get("right", 0.72)
+    bh = min(row * 0.36, 60)
+    for i, b in enumerate(bars):
+        # the row name and an empty 0-100 track are there from the start; the bar fills at its own time
+        # ("at" seconds per bar, else delay + i * stagger), and its fixed value text arrives with it
+        a = sm((t - b.get("at", fx.get("delay", 0.2) + i * fx.get("stagger", 0.55))) / 0.4)
+        y = top + row * (i + 0.62)
+        col = tuple(b.get("color", PLT_ON))
+        _txt(can, b["label"], x0, y - bh / 2 - 26, size=fx.get("label_size", 27), max_w=w * 0.9, op=sm(t / 0.3), left=True)
+        cv2.rectangle(can, (int(x0), int(y - bh / 2)), (int(x1), int(y + bh / 2)), C((70, 78, 100)), 2, AA)
+        if a <= 0.02:
+            continue
+        L = (x1 - x0) * b["value"] / vmax
+        cv2.rectangle(can, (int(x0), int(y - bh / 2)), (int(x0 + L * a), int(y + bh / 2)), C(col), -1)
+        cv2.rectangle(can, (int(x0), int(y - bh / 2)), (int(x0 + L * a), int(y + bh / 2)), C(WHITE, 0.8), 2, AA)
+        if a > 0.6:
+            _txt(can, b["text"], x0 + L + 18, y, size=fx.get("value_size", 54), col=col, max_w=400,
+                 op=(a - 0.6) / 0.4, left=True)
+    if fx.get("note"):
+        _txt(can, fx["note"], x0, h * 0.925, size=fx.get("note_size", 23), col=(205, 215, 235), max_w=w * 0.9, left=True)
+
+
+def _zdisc(can, x, y0, y1, smear, seed, k=1.0):
+    """A Z-disc: one crisp zigzag line, or, when smear > 0, widened and wavy ('streaming')."""
+    rnd = random.Random(seed)
+    n = 9
+    if smear < 0.05:
+        pts = [(x + (5 if i % 2 else -5), y0 + (y1 - y0) * i / n) for i in range(n + 1)]
+        cv2.polylines(can, [np.array(pts, np.int32)], False, C(ZDISC, k), 6, AA)
+        return
+    for j in range(7):                                    # several loose strands instead of one line
+        off = (j - 3) * 9.0 * smear
+        ph = rnd.uniform(0, 6.283)
+        amp = 5 + 20 * smear * rnd.uniform(0.5, 1.0)
+        pts = []
+        for i in range(25):
+            f = i / 24
+            pts.append((x + off + amp * math.sin(ph + f * (5 + j)), y0 + (y1 - y0) * f))
+        cv2.polylines(can, [np.array(pts, np.int32)], False, C(ZDISC, k * (0.95 - 0.07 * abs(j - 3))),
+                      5 if j == 3 else 3, AA)
+
+
+def _sarcomere(can, xa, xb, yc, hh, L0, sa=0.0, sb=0.0, seed=0, k=1.0, rows=4):
+    """One sarcomere between the Z-discs at xa and xb. Thin filaments reach in from both discs, thick
+    filaments sit in the middle. sa / sb = how smeared the left / right disc is (its filaments sit askew)."""
+    rnd = random.Random(seed * 13 + 5)
+    xm = (xa + xb) / 2
+    La, Lm = L0 * 0.40, L0 * 0.60
+    dy = 2 * hh / (rows + 0.6)
+    cv2.line(can, (int(xm), int(yc - hh * 0.86)), (int(xm), int(yc + hh * 0.86)), C(MYOSIN, 0.45 * k), 3, AA)   # M line
+    for r in range(rows + 1):                             # thin filaments (actin)
+        y = yc - hh + dy * (r + 0.3)
+        ja, jb = rnd.uniform(-1, 1), rnd.uniform(-1, 1)
+        cv2.line(can, (int(xa), int(y + 9 * sa * ja)), (int(xa + La), int(y + 16 * sa * jb)), C(ACTIN, k), 3, AA)
+        cv2.line(can, (int(xb), int(y + 9 * sb * jb)), (int(xb - La), int(y + 16 * sb * ja)), C(ACTIN, k), 3, AA)
+    for r in range(rows):                                 # thick filaments (myosin)
+        y = yc - hh + dy * (r + 0.8)
+        cv2.line(can, (int(xm - Lm / 2), int(y)), (int(xm + Lm / 2), int(y)), C(MYOSIN, k), 9, AA)
+
+
+def k_sarcomere(can, t, u, fx):
+    """Two myofibrils, three sarcomeres each (electron-microscope view, drawn). mode:
+    'intact'  the units at rest; 'damage' they are pulled longer under load, then the Z-discs listed in
+    'hit' smear ('Z-disc streaming'); 'repair' the smeared discs sharpen again while new protein arrives."""
+    h, w = can.shape[:2]
+    mode = fx.get("mode", "intact")
+    r0, r1 = fx.get("region", [0.04, 0.96])
+    X0, X1 = w * r0, w * r1
+    hit = {int(a): float(b) for a, b in fx.get("hit", {"1": 0.7, "2": 1.0}).items()}
+    at = fx.get("at", 1.3)
+    if mode == "damage":
+        stretch = sm(t / max(0.1, at)) * (1 - 0.45 * sm((t - at - 0.6) / 1.2))
+        smear = sm((t - at) / 0.9)
+    elif mode == "repair":
+        stretch = 0.0
+        smear = 1.0 - sm(seg(u, fx.get("from", 0.12), fx.get("to", 0.8)))
+    else:
+        stretch, smear = 0.10 * (0.5 + 0.5 * math.sin(t * 2.0)), 0.0
+    n = 3
+    L0 = (X1 - X0 - 90) / (n * 1.2)                   # room for the full stretch and the arrows
+    Ls = L0 * (1.0 + 0.2 * stretch)
+    xs0 = (X0 + X1) / 2 - n * Ls / 2
+    rows = [(h * 0.36, 0), (h * 0.69, 1)]             # both rows end above the tag in the bottom-right corner
+    hh = h * 0.12
+    for yc, m in rows:
+        zs = [xs0 + i * Ls for i in range(n + 1)]
+        sm_of = [smear * hit.get(i, 0.0) if m == 0 else 0.0 for i in range(n + 1)]
+        for i in range(n):
+            _sarcomere(can, zs[i], zs[i + 1], yc, hh, L0, sm_of[i], sm_of[i + 1], seed=i + 10 * m)
+        for i, z in enumerate(zs):
+            _zdisc(can, z, yc - hh * 1.05, yc + hh * 1.05, sm_of[i], seed=i + 7 * m)
+        if mode == "damage" and stretch > 0.05 and smear < 0.5:      # pulled from both ends
+            for sgn, xe in ((-1, zs[0]), (1, zs[-1])):
+                cv2.arrowedLine(can, (int(xe + sgn * 6), int(yc)), (int(xe + sgn * (10 + 30 * stretch)), int(yc)),
+                                C(PLT_ON), 5, AA, tipLength=0.5)
+    if fx.get("marks", True):                             # name the Z-disc; name the smear once it shows
+        yc = rows[0][0]
+        zs = [xs0 + i * Ls for i in range(n + 1)]
+        ytxt = yc - hh * 1.05 - 46
+        cv2.line(can, (int(zs[0]), int(ytxt + 20)), (int(zs[0]), int(yc - hh * 1.05 - 4)), C(ZDISC), 3, AA)
+        _txt(can, "Z-DISC", max(70, zs[0] + 10), ytxt, size=30, col=ZDISC, max_w=300)
+        if smear > 0.5 and mode == "damage":
+            xm_ = sum(zs[i] for i in hit) / max(1, len(hit))
+            _txt(can, "Z-DISCS *SMEARED*", xm_, ytxt, size=30, max_w=420, op=(smear - 0.5) / 0.5)
+    if mode == "repair":                                  # new protein arriving at the smeared discs (top row)
+        yc = rows[0][0]
+        zs = [xs0 + i * Ls for i in range(n + 1)]
+        for i, v in hit.items():
+            for j in range(9):
+                ph = (t * 0.55 + j / 9.0) % 1.0
+                ang = 6.283 * ((j * 37) % 100) / 100.0
+                rr = (1 - ph) * h * 0.26
+                if smear > 0.06:                        # full colour; the dot grows as it arrives (no dark fade)
+                    disc(can, zs[i] + rr * math.cos(ang), yc + rr * math.sin(ang) * 0.8, 3 + 4 * ph, SATELLITE)
+
+
+def k_fiber(can, t, u, fx):
+    """One muscle fibre from the side: striped body, outer membrane, the thin sleeve around it (basal lamina),
+    nuclei, and satellite cells resting between membrane and sleeve. mode 'break': a gap opens in the membrane.
+    mode 'repair': immune cells arrive, the satellite cells multiply, the gap closes. Drawn, not to scale."""
+    h, w = can.shape[:2]
+    mode = fx.get("mode", "break")
+    xa, xb, ya, yb = w * 0.03, w * 0.97, h * fx.get("y0", 0.40), h * fx.get("y1", 0.74)
+    gx = w * fx.get("gap_x", 0.60)
+    if mode == "break":
+        gap = sm((t - fx.get("at", 0.7)) / 0.5)
+        imm = sat = 0.0
+    else:
+        gap = 1.0 - sm(seg(u, 0.62, 0.95))
+        imm = seg(u, 0.04, 0.42)
+        sat = seg(u, 0.30, 0.80)
+    cv2.rectangle(can, (int(xa), int(ya)), (int(xb), int(yb)), C(FIBRE), -1)
+    for i, x in enumerate(np.arange(xa + 8, xb - 4, 15)):                   # striations
+        cv2.line(can, (int(x), int(ya + 4)), (int(x), int(yb - 4)), C(FIBRE_HI, 0.95 if i % 2 else 0.6), 4, AA)
+    for fx_, top in ((0.16, True), (0.44, False), (0.80, True), (0.93, False)):   # the fibre's own nuclei
+        cv2.ellipse(can, (int(xa + (xb - xa) * fx_), int(ya + 20 if top else yb - 20)), (30, 11), 0, 0, 360,
+                    C((96, 70, 150)), -1, AA)
+    for y in (ya, yb):                                                       # membrane
+        cv2.line(can, (int(xa), int(y)), (int(xb), int(y)), C(SARCO), 6, AA)
+    for y in (ya - 22, yb + 22):                                             # basal lamina (dashed)
+        for x in np.arange(xa, xb, 26):
+            cv2.line(can, (int(x), int(y)), (int(min(xb, x + 15)), int(y)), C(LAMINA), 3, AA)
+    if gap > 0.03:                                                           # the break in the membrane
+        gw = 46 * gap
+        cv2.rectangle(can, (int(gx - gw), int(ya - 6)), (int(gx + gw), int(ya + 7)), C((60, 18, 26)), -1)
+        for sgn in (-1, 1):                                                  # the torn edges curl inward
+            cv2.line(can, (int(gx + sgn * gw), int(ya)), (int(gx + sgn * (gw - 14 * gap)), int(ya + 22 * gap)),
+                     C(SARCO), 6, AA)
+        rp = (t % 1.3) / 1.3
+        if gap > 0.6 and rp < 0.7:                                           # a full-colour ring (no dark fade)
+            cv2.circle(can, (int(gx), int(ya)), int(40 + 60 * rp), C((255, 110, 110)), 3, AA)
+        for j in range(5):                                                   # fluid from outside leaking in
+            ph = (t * 0.45 + j / 5.0) % 1.0
+            rr = 7 * gap * (1 - ph)
+            if rr >= 2:
+                disc(can, gx - 24 + 12 * j, ya - 34 + ph * 86, rr, CYAN)
+    n_imm = int(round(imm * 4))                                              # immune cells, one by one
+    for j in range(n_imm):
+        x = gx - 84 + j * 56
+        y = h * 0.20 + 12 * math.sin(t * 1.6 + j * 1.3)
+        disc(can, x, y, 21, IMMUNE)
+        disc(can, x - 6, y - 2, 8, (150, 110, 60))
+        disc(can, x + 6, y + 3, 8, (150, 110, 60))
+    cells = [0.20, 0.30]                                                     # two resting cells, then 3, then 4
+    if sat > 0.34:
+        cells = [0.18, 0.26, 0.34]
+    if sat > 0.72:
+        cells = [0.16, 0.23, 0.30, 0.37]
+    for j, f in enumerate(cells):                                            # satellite cells on the fibre
+        cv2.ellipse(can, (int(xa + (xb - xa) * f), int(yb + 11)), (27, 10), 0, 0, 360, C(SATELLITE), -1, AA)
+        cv2.ellipse(can, (int(xa + (xb - xa) * f), int(yb + 11)), (11, 5), 0, 0, 360, C((40, 120, 80)), -1, AA)
+
+
+def k_weeks(can, t, u, fx):
+    """The Damas 2016 result as a table of words (no invented bar heights): rows x training week."""
+    h, w = can.shape[:2]
+    cols = fx.get("cols", ["WEEK 1", "WEEK 3", "WEEK 10"])
+    rows = fx["rows"]                      # [{"label": ..., "cells": [[text, [r,g,b]], ...]}]
+    focus = fx.get("focus")                # column indices kept bright (None = all)
+    xs = [w * f for f in fx.get("xs", [0.455, 0.66, 0.865])]
+    lx = w * 0.035
+    hy = h * 0.11
+    ys = [h * f for f in fx.get("ys", [0.37, 0.66])]
+    for c, name in enumerate(cols):
+        a = 1.0 if fx.get("instant") else sm((t - 0.15 - c * fx.get("stagger", 0.35)) / 0.3)
+        if a <= 0.02:
+            continue
+        k = 1.0 if focus is None or c in focus else 0.38
+        _txt(can, name, xs[c], hy, size=34, col=(255, 255, 255), max_w=300, op=a * k)
+        for r, row in enumerate(rows):
+            text, col = row["cells"][c]
+            box = (int(col[0] * 0.42), int(col[1] * 0.42), int(col[2] * 0.42), 235)
+            _txt(can, text, xs[c], ys[r], size=row.get("size", 31), max_w=260, box=box, op=a * k)
+    for r, row in enumerate(rows):
+        _txt(can, row["label"], lx, ys[r], size=row.get("label_size", 27), col=(215, 225, 245), max_w=w * 0.31, left=True)
+    cv2.line(can, (int(w * 0.03), int(hy + 34)), (int(w * 0.97), int(hy + 34)), C(DIM, 0.7), 2, AA)
+
+
 KINDS = {"flow": k_flow, "squeeze": k_squeeze, "mk": k_mk, "cube": k_cube, "plug": k_plug, "cascade": k_cascade,
          "envelope": k_envelope, "stages": k_stages, "curve": k_curve, "fibrin": k_fibrin, "coreshell": k_coreshell,
-         "brakes": k_brakes, "contract": k_contract, "lysis": k_lysis, "heal": k_heal}
+         "brakes": k_brakes, "contract": k_contract, "lysis": k_lysis, "heal": k_heal,
+         "bench": k_bench, "bars": k_bars, "sarcomere": k_sarcomere, "fiber": k_fiber, "weeks": k_weeks}
 
 
 def draw(kind, can, t, u, fx):

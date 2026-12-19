@@ -30,7 +30,7 @@ CAP_MAP = {
     "100": "a hundred", "1": "one", "150,000": "one hundred fifty thousand", "400,000": "four hundred thousand",
     "2": "two", "4": "four", "30": "thirty", "12": "twelve", "500": "five hundred", "2017": "twenty seventeen",
     "3d": "three-dimensional", "xii": "twelve", "vii": "seven", "v": "five", "viii": "eight", "xiii": "thirteen",
-    "adp": "a d p", "tpa": "t p a",
+    "adp": "a d p", "tpa": "t p a", "10": "ten", "2025": "twenty twenty-five",
 }
 
 

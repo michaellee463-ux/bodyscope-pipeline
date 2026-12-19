@@ -668,15 +668,18 @@ _panel_masks = {}
 
 
 def draw_panel(frame, fx, t, e, uu, P, meta):
-    """Long-form illustration panel: a rounded box with a drawn diagram (pipeline/diagrams.py), a title strip,
-    an ILLUSTRATION tag and optional labels (x, y in panel pixels). dim darkens the 3D plate behind it."""
+    """Illustration panel (long-form, and Shorts since 2026-12-19): a rounded box with a drawn diagram
+    (pipeline/diagrams.py), a title strip, an ILLUSTRATION tag and optional labels (x, y in panel pixels).
+    dim darkens the 3D plate behind it."""
     import diagrams
     x, y, w, h = fx.get("x", 1340), fx.get("y", 470), fx.get("w", 980), fx.get("h", 680)
     if fx.get("dim", 0.45) > 0:
         frame = (frame * (1 - fx.get("dim", 0.45) * e)).astype(np.uint8)
     if fx.get("anchor") and e > 0.35:
         ax, ay = P(meta["anchors"][fx["anchor"]])
-        cv2.line(frame, (int(ax), int(ay)), (int(x - w / 2), int(y)), bgr(CYAN), 3, cv2.LINE_AA)
+        # the pointer ends on the panel's left edge (long-form) or, with anchor_to "top", on its top edge (Shorts)
+        end = (int(x), int(y - h / 2)) if fx.get("anchor_to") == "top" else (int(x - w / 2), int(y))
+        cv2.line(frame, (int(ax), int(ay)), end, bgr(CYAN), 3, cv2.LINE_AA)
         cv2.circle(frame, (int(ax), int(ay)), 10, bgr(CYAN), -1, cv2.LINE_AA)
     can = np.empty((h, w, 3), np.uint8)
     can[:] = (40, 22, 12)
