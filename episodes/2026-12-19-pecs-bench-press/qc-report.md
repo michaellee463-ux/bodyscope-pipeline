@@ -25,7 +25,7 @@ the end). The table below is for this final file. First checked 14:55 UTC (09:55
 | video QC (pipeline) | {"h264": true, "30fps": true, "aac": true, "under_100mb": true, "1080x1920": true, "duration_61_75": true} | PASS |
 | layout (`make_spec.py --layout`, measured before rendering) | LAYOUT OK: no label, panel title, tag or caption wraps, overlaps or leaves the frame | PASS |
 | copy limits | title 78 characters; description 4,676 characters = 4,713 UTF-8 bytes (YouTube stops at 5,000); 11 tags, 249 characters joined with commas; 10 hashtags, first #shorts, last #bodyscope | PASS |
-| video matches the committed spec | the final file was rendered from the committed spec.json (step C re-render); after the render only `facts` (+1, Bak 2000) and the description's source list changed, neither is rendered; the preview contact sheet re-rendered from the committed spec is byte-identical to the one from the final build | PASS |
+| video matches the committed spec | the final file was rendered from the committed spec.json (step C re-render); after the render only `facts` (+1, Bak 2000) and the description's source list changed, neither is rendered; the preview contact sheet re-rendered from the committed spec is byte-identical to the one from the final build. Checked again in full at 11:00 ET, after everything was committed: `pipeline/compose.py` run on a scratch copy of this folder (committed spec.json and caption_times.json, the same plates and mix) wrote a video.mp4 that is byte-identical to this one (sha256 `baae4a7f...`), so the file that was posted is exactly what the committed spec renders, although spec.json is the newer file | PASS |
 | final file against the fact-checked build | all 287 frames sampled at 4 per second compared in code: outside the caption block the only differences are the clavicular pointer (6-12 s), the "82%" label (20.0-25.5 s) and the end-card credit (68.5-71.3 s); cover `thumbnail.jpg` byte-identical; narration, music and mix byte-identical | PASS |
 
 **Overall: PASS** (verify.py, audio_qc.json, video_qc.json and narration_qc.json all passed in the build run).
@@ -107,4 +107,8 @@ one copy fix (required) and five on-screen polish items (optional). All were app
   the track, second bar still empty), 62.5 s and 62.8 s (caption "A 2025 REVIEW"), 62.9 s (caption "CALLS
   MECHANICAL TENSION" under "MAIN DRIVER (2025 REVIEW) / MECHANICAL TENSION"), 69.0 s and 70.5 s (end card
   FOLLOW BODYSCOPE once, no caption, the comment prompt, the two-line credit), 71.5 s (fade out).
+- Video against the final spec (the fact-check had seen spec.json and make_spec.py newer than the video): after the
+  re-render only the description's source list and the fact sheet changed (Bak 2000), which are not rendered. Proof:
+  a full re-render from the committed spec on a scratch copy (1 min 32 s, 11:00 ET) is byte-identical to the posted
+  `video.mp4` (sha256 `baae4a7f8943480936f691026fef5474721cbcbf34bac845df09c7ef8f7ec78a`).
 
