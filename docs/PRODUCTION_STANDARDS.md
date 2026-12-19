@@ -33,6 +33,9 @@ own accounts (config/publish.json lists the IDs that are forbidden here).
   End: the twist resolved in one line, then "Follow BodyScope for more."
 - A new camera move or shot at least every sentence or two (use per-sentence "cam" punch-ins).
 - Captions: every spoken word on screen, 2-4 words at a time (split with " | " in "caption"), key words in *stars*.
+  A chunk appears when its first word is spoken: compose.py times chunks to the voice (`pipeline/align.py`
+  estimate; `pipeline/caption_asr.py` measures them into `<episode>/caption_times.json` when a sherpa-onnx Whisper
+  model is at hand). Only the last line may have a blank caption (" "), when the end card shows the same words.
 - Labels name organs and carry the numbers. Keep them out of the top 230 px and below the caption line.
 
 ## 4. Voice (pipeline/voice.py enforces these)

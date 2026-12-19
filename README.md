@@ -17,6 +17,11 @@ cloud box; no desktop needed.
 | 6 | `finalize.py` | checks the MP4 |
 | 7 | `thumbnail.py` | `thumbnail.jpg` |
 
+Also in `pipeline/`: `narration_qc.py` (run.sh step 6b: no sentence cut off, captions match the voice), `align.py`
+(word and caption-chunk times estimated from the narration audio; used by `compose.py` and `narration_qc.py`) and
+`caption_asr.py` (optional, not in run.sh: measures the caption-chunk starts with a speech recogniser and writes
+`episodes/<slug>/caption_times.json`, which `compose.py` prefers to the estimate).
+
 Everything about an episode lives in `episodes/<slug>/spec.json`. The rules are in
 `docs/PRODUCTION_STANDARDS.md`; the daily task's instructions are in `docs/DAILY_TASK_PROMPT.md`.
 `posted.md` is the list of topics already used (never repeat one). `learnings.md` is the playbook.
