@@ -1057,14 +1057,20 @@ def k_sarcomere(can, t, u, fx):
 def k_fiber(can, t, u, fx):
     """One muscle fibre from the side: striped body, outer membrane, the thin sleeve around it (basal lamina),
     nuclei, and satellite cells resting between membrane and sleeve. mode 'break': a gap opens in the membrane.
-    mode 'repair': immune cells arrive, the satellite cells multiply, the gap closes. Drawn, not to scale."""
+    mode 'repair': immune cells arrive, the satellite cells multiply, the gap closes. mode 'fuse' (2026-12-23):
+    no break; one satellite cell joins the fibre and ends up as a new nucleus inside it (fuse_at seconds).
+    Drawn, not to scale."""
     h, w = can.shape[:2]
     mode = fx.get("mode", "break")
     xa, xb, ya, yb = w * 0.03, w * 0.97, h * fx.get("y0", 0.40), h * fx.get("y1", 0.74)
     gx = w * fx.get("gap_x", 0.60)
+    fuse = None
     if mode == "break":
         gap = sm((t - fx.get("at", 0.7)) / 0.5)
         imm = sat = 0.0
+    elif mode == "fuse":
+        gap = imm = sat = 0.0
+        fuse = sm((t - fx.get("fuse_at", 2.0)) / 1.2)
     else:
         gap = 1.0 - sm(seg(u, 0.62, 0.95))
         imm = seg(u, 0.04, 0.42)
@@ -1107,12 +1113,26 @@ def k_fiber(can, t, u, fx):
     if sat > 0.72:
         cells = [0.16, 0.23, 0.30, 0.37]
     for j, f in enumerate(cells):                                            # satellite cells on the fibre
+        if fuse is not None and j == 1:
+            # this cell crosses the membrane; its green core turns into a nucleus of the fibre (purple, like the
+            # others) and keeps a green outline so the new nucleus can be told apart
+            cx_, yy = xa + (xb - xa) * f, yb + 11 - 31 * fuse
+            cv2.ellipse(can, (int(cx_), int(yy)), (int(27 + 5 * fuse), int(10 + 3 * fuse)), 0, 0, 360, C(SATELLITE), -1, AA)
+            core = tuple(int(a + (b - a) * fuse) for a, b in zip((40, 120, 80), (96, 70, 150)))
+            cv2.ellipse(can, (int(cx_), int(yy)), (int(11 + 17 * fuse), int(5 + 5 * fuse)), 0, 0, 360, C(core), -1, AA)
+            if fuse > 0.95:
+                rp = (t % 1.3) / 1.3
+                if rp < 0.7:
+                    cv2.ellipse(can, (int(cx_), int(yy)), (int(40 + 40 * rp), int(18 + 22 * rp)), 0, 0, 360,
+                                C(SATELLITE), 3, AA)
+            continue
         cv2.ellipse(can, (int(xa + (xb - xa) * f), int(yb + 11)), (27, 10), 0, 0, 360, C(SATELLITE), -1, AA)
         cv2.ellipse(can, (int(xa + (xb - xa) * f), int(yb + 11)), (11, 5), 0, 0, 360, C((40, 120, 80)), -1, AA)
 
 
 def k_weeks(can, t, u, fx):
-    """The Damas 2016 result as a table of words (no invented bar heights): rows x training week."""
+    """A result as a table of words (no invented bar heights): rows x columns (first used for Damas 2016, rows x
+    training week). Columns appear one by one: the first after `delay` seconds, the next every `stagger`."""
     h, w = can.shape[:2]
     cols = fx.get("cols", ["WEEK 1", "WEEK 3", "WEEK 10"])
     rows = fx["rows"]                      # [{"label": ..., "cells": [[text, [r,g,b]], ...]}]
@@ -1122,7 +1142,7 @@ def k_weeks(can, t, u, fx):
     hy = h * 0.11
     ys = [h * f for f in fx.get("ys", [0.37, 0.66])]
     for c, name in enumerate(cols):
-        a = 1.0 if fx.get("instant") else sm((t - 0.15 - c * fx.get("stagger", 0.35)) / 0.3)
+        a = 1.0 if fx.get("instant") else sm((t - fx.get("delay", 0.15) - c * fx.get("stagger", 0.35)) / 0.3)
         if a <= 0.02:
             continue
         k = 1.0 if focus is None or c in focus else 0.38
@@ -1136,10 +1156,417 @@ def k_weeks(can, t, u, fx):
     cv2.line(can, (int(w * 0.03), int(hy + 34)), (int(w * 0.97), int(hy + 34)), C(DIM, 0.7), 2, AA)
 
 
+# ------------------------------------------------------------------ 2026-12-23: muscle protein turnover kinds
+BUILD = (120, 255, 170)        # building (synthesis)
+BREAK = (255, 110, 110)        # breakdown
+AMINO = [(255, 205, 70), (120, 225, 255), (255, 140, 200), (150, 255, 150), (255, 170, 90)]
+QUAD = (255, 150, 70)          # the thigh muscle in focus (same family as the 3D plate)
+HUB = (255, 205, 70)
+
+
+def _rrect(can, x0, y0, x1, y1, rgb, k=1.0, r=8, fill=True, thick=2):
+    x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return
+    r = int(max(1, min(r, (x1 - x0) / 2, (y1 - y0) / 2)))
+    col = C(rgb, k)
+    if fill:
+        cv2.rectangle(can, (x0 + r, y0), (x1 - r, y1), col, -1)
+        cv2.rectangle(can, (x0, y0 + r), (x1, y1 - r), col, -1)
+        for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)):
+            cv2.circle(can, (cx, cy), r, col, -1, AA)
+    else:
+        cv2.rectangle(can, (x0, y0), (x1, y1), col, thick, AA)
+
+
+def _arrow(can, a, b, rgb, thick=6, tip=0.3, k=1.0):
+    cv2.arrowedLine(can, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), (20, 14, 10), thick + 5, AA, tipLength=tip)
+    cv2.arrowedLine(can, (int(a[0]), int(a[1])), (int(b[0]), int(b[1])), C(rgb, k), thick, AA, tipLength=tip)
+
+
+def k_balance(can, t, u, fx):
+    """Muscle protein turnover. Top: a strip of contractile protein whose units keep being removed and put
+    back (speed is a drawing choice, not a rate). Middle: the pool of free amino acids. Bottom: a balance
+    with BREAKDOWN on the left and BUILDING on the right. tilt -1 (net loss) .. +1 (net gain); tilt_from =
+    where the beam starts; build / brk scale the two weights and the pace of the strip."""
+    h, w = can.shape[:2]
+    build, brk = float(fx.get("build", 1.0)), float(fx.get("brk", 1.0))
+    tilt = float(fx.get("tilt", 0.0))
+    tl = float(fx.get("tilt_from", tilt))
+    tl = tl + (tilt - tl) * sm((t - fx.get("tilt_at", 0.5)) / 1.3)
+    n, rows = 12, 2
+    bw, bh, gap = w * 0.060, h * 0.062, w * 0.012
+    x0 = (w - n * bw - (n - 1) * gap) / 2
+    y0 = h * 0.085
+    ypool = h * 0.435
+    _rrect(can, w * 0.06, ypool - h * 0.055, w * 0.94, ypool + h * 0.055, (30, 44, 74), r=26)
+    for j in range(22):                                    # free amino acids drifting in the pool
+        ph = (t * 0.07 + j / 22.0) % 1.0
+        disc(can, w * 0.08 + ph * w * 0.84, ypool + h * 0.03 * math.sin(j * 2.1 + t * 0.8), 7, AMINO[j % 5])
+    pace = 0.5 * (build + brk) / 2
+    per = 8.0
+    for r in range(rows):
+        for i in range(n):
+            k = r * n + i
+            ph = ((t * pace + ((k * 7) % 24) / 24.0 * per) % per) / per
+            x = x0 + i * (bw + gap)
+            y = y0 + r * (bh + gap * 1.5)
+            cx, cy = x + bw / 2, y + bh / 2
+            _rrect(can, x, y, x + bw, y + bh, (86, 54, 70), fill=False, thick=2)
+            if ph < 0.10:
+                a, new = 1 - ph / 0.10, False              # being taken apart
+            elif ph < 0.22:
+                a, new = 0.0, False
+            elif ph < 0.32:
+                a, new = (ph - 0.22) / 0.10, True          # being rebuilt
+            else:
+                a, new = 1.0, ph < 0.42
+            if a > 0.05:
+                _rrect(can, cx - bw / 2 * a, cy - bh / 2 * a, cx + bw / 2 * a, cy + bh / 2 * a,
+                       BUILD if new else MYOSIN, r=7)
+            if ph < 0.22:                                  # its amino acids drop into the pool
+                f = ph / 0.22
+                for d in range(3):
+                    disc(can, cx + (d - 1) * 14, cy + (ypool - cy) * f, 6, BREAK)
+            elif ph < 0.32:                                # amino acids come up from the pool
+                f = (ph - 0.22) / 0.10
+                for d in range(3):
+                    disc(can, cx + (d - 1) * 14, ypool + (cy - ypool) * f, 6, BUILD)
+    _txt(can, "CONTRACTILE PROTEIN", w * 0.06, y0 - h * 0.035, size=22, col=(215, 225, 245), max_w=500, left=True)
+    _txt(can, "FREE AMINO ACIDS", w * 0.5, ypool, size=22, col=(235, 240, 250), max_w=400, box=(20, 30, 54, 215))
+    # the balance
+    px, py = w * 0.5, h * 0.855
+    L = w * 0.24
+    ang = math.radians(9.0 * max(-1.0, min(1.0, tl)))      # tilt > 0: the BUILDING side goes down
+    ax, ay = px - L * math.cos(ang), py - h * 0.09 - L * math.sin(ang)
+    bx, by = px + L * math.cos(ang), py - h * 0.09 + L * math.sin(ang)
+    tri = np.array([[int(px), int(py - h * 0.09)], [int(px - 34), int(py + 4)], [int(px + 34), int(py + 4)]], np.int32)
+    cv2.fillPoly(can, [tri], C(STEEL, 0.8), AA)
+    cv2.line(can, (int(ax), int(ay)), (int(bx), int(by)), C(STEEL), 9, AA)
+    for (qx, qy), rgb, name, sz in (((ax, ay), BREAK, "BREAKDOWN", brk), ((bx, by), BUILD, "BUILDING", build)):
+        s_ = 22 + 11 * min(2.2, sz)
+        _rrect(can, qx - s_, qy - 2 * s_ - 4, qx + s_, qy - 4, rgb, r=10)
+        _txt(can, name, qx, qy - 2 * s_ - 28, size=24, col=rgb, max_w=320)
+    if fx.get("state"):
+        # state_x / state_w: where the line sits and how wide it may run (fractions of the panel width);
+        # a long line is moved left so that it ends before the ILLUSTRATION tag in the bottom-right corner
+        _txt(can, fx["state"], w * fx.get("state_x", 0.5), h * 0.945, size=fx.get("state_size", 28),
+             max_w=w * fx.get("state_w", 0.62), box=(8, 16, 38, 225), op=sm((t - fx.get("state_at", 0.9)) / 0.3))
+
+
+def squat_phase(t, down=1.5, hold=0.25, up=1.1, top=0.5):
+    x = t % (down + hold + up + top)
+    if x < down:
+        return sm(x / down)
+    if x < down + hold:
+        return 1.0
+    if x < down + hold + up:
+        return 1.0 - sm((x - down - hold) / up)
+    return 0.0
+
+
+def k_squat(can, t, u, fx):
+    """A lifter squatting, seen from the side, with the front-of-thigh muscle highlighted. gauge 'drop' adds a
+    'protein building' level that sinks below its resting mark while the set runs (no scale, no number);
+    arrows=True draws the pull along the thigh. A drawing, not to scale."""
+    h, w = can.shape[:2]
+    q = squat_phase(t, fx.get("rep_down", 1.5), fx.get("rep_hold", 0.25), fx.get("rep_up", 1.1), fx.get("rep_top", 0.5))
+    ox = w * fx.get("ox", 0.36)
+    floor = h * 0.86
+    S, T, B = h * 0.21, h * 0.235, h * 0.27               # shin, thigh, torso lengths
+    a_s = math.radians(4 + 26 * q)                         # shin leans forward
+    a_t = math.radians(6 + 84 * q)                         # thigh swings back toward horizontal
+    a_b = math.radians(6 + 36 * q)                         # torso leans forward
+    A = (ox, floor - h * 0.03)
+    K = (A[0] + S * math.sin(a_s), A[1] - S * math.cos(a_s))
+    Hp = (K[0] - T * math.sin(a_t), K[1] - T * math.cos(a_t))
+    Sh = (Hp[0] + B * math.sin(a_b), Hp[1] - B * math.cos(a_b))
+    Hd = (Sh[0] + h * 0.035, Sh[1] - h * 0.085)
+    cv2.line(can, (int(w * 0.06), int(floor)), (int(w * (0.70 if fx.get("gauge") else 0.94)), int(floor)), C(DIM, 0.6), 3, AA)
+    P = lambda p: (int(p[0]), int(p[1]))
+    cv2.line(can, P((A[0] - h * 0.03, floor - h * 0.012)), P((A[0] + h * 0.10, floor - h * 0.012)), C(SKIN, 0.9), int(h * 0.03), AA)
+    cv2.line(can, P(A), P(K), C(SKIN, 0.9), int(h * 0.050), AA)                      # shin
+    cv2.line(can, P(Hp), P(Sh), C(SKIN, 0.9), int(h * 0.085), AA)                    # torso
+    cv2.line(can, P(K), P(Hp), C(SKIN, 0.9), int(h * 0.085), AA)                     # thigh
+    nx, ny = (Hp[1] - K[1]), -(Hp[0] - K[0])                                          # normal to the thigh (front side)
+    nl = math.hypot(nx, ny) or 1.0
+    off = h * 0.020
+    f0 = (K[0] + nx / nl * off, K[1] + ny / nl * off)
+    f1 = (Hp[0] + nx / nl * off, Hp[1] + ny / nl * off)
+    cv2.line(can, P(f0), P(f1), C(QUAD, 0.78 + 0.22 * q), int(h * 0.048), AA)       # the muscle in focus
+    for p_ in (K, Hp, Sh):
+        cv2.circle(can, P(p_), int(h * 0.030), C(SKIN), -1, AA)
+    cv2.circle(can, P(Hd), int(h * 0.058), C(SKIN, 0.95), -1, AA)                     # head
+    Bar = (Sh[0] - h * 0.02, Sh[1] - h * 0.035)
+    cv2.line(can, P(Sh), P((Bar[0] + h * 0.07, Bar[1] + h * 0.04)), C(SKIN, 0.85), int(h * 0.035), AA)   # arm up to the bar
+    cv2.circle(can, P(Bar), int(h * 0.105), C((40, 46, 62)), -1, AA)                  # plate, seen end-on
+    cv2.circle(can, P(Bar), int(h * 0.105), C(STEEL), 3, AA)
+    cv2.circle(can, P(Bar), int(h * 0.024), C(STEEL), -1, AA)
+    if fx.get("arrows"):                                                               # pull along the thigh
+        m = ((f0[0] + f1[0]) / 2 + nx / nl * h * 0.07, (f0[1] + f1[1]) / 2 + ny / nl * h * 0.07)
+        dx, dy = (f1[0] - f0[0]) / (T or 1), (f1[1] - f0[1]) / (T or 1)
+        for sgn in (-1, 1):
+            _arrow(can, m, (m[0] + sgn * dx * h * 0.11, m[1] + sgn * dy * h * 0.11), WHITE, 5, 0.4)
+    if fx.get("name", True):
+        _txt(can, "FRONT OF THE THIGH", ox + w * 0.02, h * 0.945, size=24, col=QUAD, max_w=400)
+    g = fx.get("gauge")
+    if g:
+        gx, gy0, gy1 = w * 0.84, h * 0.16, h * 0.80
+        rest = gy0 + (gy1 - gy0) * 0.42
+        lvl = 0.58                                           # resting level as a share of the track
+        if g == "drop":
+            lvl = 0.58 - 0.26 * sm((t - fx.get("drop_at", 0.8)) / 1.6)
+        _rrect(can, gx - 34, gy0, gx + 34, gy1, (70, 78, 100), fill=False, thick=3)
+        ytop = gy1 - (gy1 - gy0) * lvl
+        _rrect(can, gx - 30, ytop, gx + 30, gy1 - 4, BUILD, r=6)
+        cv2.line(can, (int(gx - 62), int(rest)), (int(gx + 62), int(rest)), C(WHITE), 3, AA)
+        _txt(can, "AT REST", gx - 122, rest, size=22, col=(235, 240, 250), max_w=200)
+        _txt(can, "PROTEIN\nBUILDING", gx, gy0 - h * 0.075, size=24, col=BUILD, max_w=260)
+
+
+def _hexagon(can, cx, cy, r, rgb, k=1.0, fill=True, thick=4):
+    pts = np.array([[int(cx + r * math.cos(math.radians(60 * i + 30))), int(cy + r * math.sin(math.radians(60 * i + 30)))]
+                    for i in range(6)], np.int32)
+    if fill:
+        cv2.fillPoly(can, [pts], C(rgb, k), AA)
+    else:
+        cv2.polylines(can, [pts], True, C(rgb, k), thick, AA)
+
+
+def k_mtor(can, t, u, fx):
+    """The growth switch inside a muscle fibre (drawn). Inputs on the left (TENSION, and LEUCINE when listed)
+    feed the hub mTORC1, which drives protein building on the right. sensor_q=True draws the unidentified
+    tension sensor as a '?'. on = [from, to] brightness of the hub. block=True: a drug caps the hub and the
+    output stays off. Not to scale; the layout is a diagram, not a picture of the cell."""
+    h, w = can.shape[:2]
+    inputs = fx.get("inputs", ["tension"])
+    o0, o1 = fx.get("on", [1.0, 1.0])
+    on = o0 + (o1 - o0) * sm((t - fx.get("on_at", 0.5)) / 0.9)
+    blocked = sm((t - fx.get("block_at", 0.9)) / 0.6) if fx.get("block") else 0.0
+    on_eff = on * (1 - 0.85 * blocked)
+    hx, hy, R = w * 0.50, h * 0.47, h * 0.150
+    ys = {"tension": h * 0.27, "leucine": h * 0.68} if len(inputs) > 1 else {inputs[0]: h * 0.47}
+    for name in inputs:
+        y = ys[name]
+        x = w * 0.145
+        col = CYAN if name == "tension" else AMINO[0]
+        _rrect(can, x - w * 0.105, y - h * 0.055, x + w * 0.105, y + h * 0.055, (20, 34, 62), r=14)
+        _rrect(can, x - w * 0.105, y - h * 0.055, x + w * 0.105, y + h * 0.055, col, fill=False, thick=3)
+        _txt(can, name.upper(), x, y, size=28, col=col, max_w=260)
+        x1 = hx - R - 16
+        y1 = hy + (y - hy) * 0.35
+        if name == "tension" and fx.get("sensor_q"):
+            xm, ym = (x + w * 0.105 + x1) / 2, (y + y1) / 2
+            _arrow(can, (x + w * 0.105 + 8, y), (xm - 46, ym), col, 5, 0.25)
+            _rrect(can, xm - 40, ym - 40, xm + 40, ym + 40, (60, 40, 20), r=10)
+            _rrect(can, xm - 40, ym - 40, xm + 40, ym + 40, WHITE, fill=False, thick=3)
+            _txt(can, "?", xm, ym, size=46, col=(255, 255, 255), max_w=80)
+            _arrow(can, (xm + 46, ym), (x1, y1), col, 5, 0.25)
+        else:
+            _arrow(can, (x + w * 0.105 + 8, y), (x1, y1), col, 5, 0.18)
+        for j in range(3):                                   # pulses travelling toward the hub
+            ph = (t * 0.6 + j / 3.0) % 1.0
+            disc(can, x + w * 0.105 + 8 + (x1 - x - w * 0.105 - 8) * ph, y + (y1 - y) * ph, 7, col)
+    if on_eff > 0.15:
+        soft_dot(can, hx, hy, R * 2.3, HUB, 0.55 * on_eff)
+    _hexagon(can, hx, hy, R, (60, 44, 24))
+    _hexagon(can, hx, hy, R, HUB, 0.45 + 0.55 * on_eff, fill=False, thick=7)
+    _txt(can, "mTORC1", hx, hy - 8, size=34, col=(255, 255, 255), max_w=260)
+    _txt(can, "ON" if on_eff > 0.5 else "OFF", hx, hy + 32, size=26, col=BUILD if on_eff > 0.5 else DIM, max_w=120)
+    ox0, ox1 = hx + R + 16, w * 0.745
+    live = on_eff > 0.5
+    _arrow(can, (ox0, hy), (ox1, hy), BUILD if live else DIM, 6, 0.2)
+    bx = w * 0.865
+    _rrect(can, bx - w * 0.115, hy - h * 0.075, bx + w * 0.115, hy + h * 0.075, (20, 46, 40) if live else (34, 36, 46), r=14)
+    _rrect(can, bx - w * 0.115, hy - h * 0.075, bx + w * 0.115, hy + h * 0.075, BUILD if live else DIM, fill=False, thick=3)
+    _txt(can, "PROTEIN\nBUILDING", bx, hy, size=26, col=BUILD if live else (170, 176, 190), max_w=260)
+    if live:
+        for j in range(3):
+            ph = (t * 0.7 + j / 3.0) % 1.0
+            disc(can, ox0 + (ox1 - ox0 - 30) * ph, hy, 7, BUILD)
+    if blocked > 0.02:                                       # the drug sits on the hub
+        dx_, dy_ = hx + R * 0.55, hy - R * (2.6 - 1.75 * blocked)
+        cv2.ellipse(can, (int(dx_), int(dy_)), (int(R * 0.62), int(R * 0.30)), -25, 0, 360, C(BREAK), -1, AA)
+        cv2.ellipse(can, (int(dx_), int(dy_)), (int(R * 0.62), int(R * 0.30)), -25, 0, 360, C(WHITE), 3, AA)
+        _txt(can, "DRUG", dx_, dy_, size=22, col=(255, 255, 255), max_w=140)
+        if blocked > 0.8:
+            xm = (ox0 + ox1) / 2
+            cv2.line(can, (int(xm - 20), int(hy - 20)), (int(xm + 20), int(hy + 20)), C(BREAK), 7, AA)
+            cv2.line(can, (int(xm - 20), int(hy + 20)), (int(xm + 20), int(hy - 20)), C(BREAK), 7, AA)
+
+
+def k_ribosome(can, t, u, fx):
+    """A ribosome (drawn) moving along its template strand and joining amino acids, one by one, into a growing
+    protein chain. Not to scale."""
+    h, w = can.shape[:2]
+    ys = h * 0.60
+    pts = [(w * 0.04 + (w * 0.92) * i / 60.0, ys + 10 * math.sin(i * 0.55)) for i in range(61)]
+    cv2.polylines(can, [np.array(pts, np.int32)], False, C((150, 160, 190)), 6, AA)
+    for i in range(0, 61, 2):                                # ticks on the template
+        x, y = pts[i]
+        cv2.line(can, (int(x), int(y)), (int(x), int(y - 16)), C((150, 160, 190)), 3, AA)
+    step = fx.get("step", 0.62)                              # seconds per amino acid added
+    nb = int(t / step)
+    frac = (t / step) % 1.0
+    xr = w * 0.30 + min(w * 0.36, (nb + sm(frac)) * w * 0.022)
+    cv2.ellipse(can, (int(xr), int(ys - h * 0.105)), (int(w * 0.105), int(h * 0.125)), 0, 0, 360, C((70, 96, 170)), -1, AA)
+    cv2.ellipse(can, (int(xr), int(ys - h * 0.105)), (int(w * 0.105), int(h * 0.125)), 0, 0, 360, C((150, 180, 255)), 4, AA)
+    cv2.ellipse(can, (int(xr), int(ys + h * 0.045)), (int(w * 0.085), int(h * 0.060)), 0, 0, 360, C((58, 80, 140)), -1, AA)
+    cv2.ellipse(can, (int(xr), int(ys + h * 0.045)), (int(w * 0.085), int(h * 0.060)), 0, 0, 360, C((150, 180, 255)), 4, AA)
+    # the chain leaves the top of the ribosome and trails up and to the left
+    n_show = min(nb + 1, 26)
+    ex, ey = xr - w * 0.01, ys - h * 0.235
+    prev = None
+    for j in range(n_show):
+        d = j + frac
+        x = ex - d * w * 0.027 + 12 * math.sin(d * 0.9)
+        y = ey - h * 0.02 - d * h * 0.012 - 26 * math.sin(d * 0.55) ** 2
+        idx = nb - j
+        if prev:
+            cv2.line(can, (int(prev[0]), int(prev[1])), (int(x), int(y)), C(WHITE, 0.75), 4, AA)
+        prev = (x, y)
+        disc(can, x, y, 13, AMINO[idx % 5])
+    # the next amino acid arrives from the right
+    sx, sy = xr + w * 0.36, h * 0.16
+    tx, ty = xr + w * 0.02, ys - h * 0.20
+    f = sm(frac)
+    disc(can, sx + (tx - sx) * f, sy + (ty - sy) * f - 40 * math.sin(math.pi * f), 13, AMINO[(nb + 1) % 5])
+    for j in range(6):                                       # free amino acids waiting
+        disc(can, w * 0.70 + (j % 3) * w * 0.07 + 8 * math.sin(t * 1.1 + j), h * 0.13 + (j // 3) * h * 0.09 + 6 * math.cos(t * 0.9 + j * 2),
+             12, AMINO[(j + 2) % 5])
+    _txt(can, "RIBOSOME", xr, ys + h * 0.165, size=28, col=(190, 210, 255), max_w=300)
+    _txt(can, "AMINO ACIDS", w * 0.77, h * 0.335, size=26, col=AMINO[0], max_w=300)
+    _txt(can, "NEW PROTEIN CHAIN", w * 0.21, h * 0.115, size=26, col=(255, 255, 255), max_w=400)
+
+
+def k_digest(can, t, u, fx):
+    """Digestion in one picture (drawn): a protein, a chain of amino acids, is cut into single amino acids
+    in the gut; they cross the gut wall into the blood. p = [from, to] progress 0..2 (0-1 cutting, 1-2 crossing)."""
+    h, w = can.shape[:2]
+    p0, p1 = fx.get("p", [0.0, 2.0])
+    p = p0 + (p1 - p0) * sm(u)
+    cut = seg(p, 0.15, 1.0)
+    cross = seg(p, 1.0, 2.0)
+    xw0, xw1 = w * 0.60, w * 0.70                            # gut wall
+    cv2.rectangle(can, (int(xw1), 0), (w, h), C((84, 20, 30)), -1)          # blood side
+    for j in range(7):
+        ph = (t * 0.10 + j / 7.0) % 1.0
+        rbc(can, xw1 + w * 0.07 + (j % 3) * w * 0.085, h * (1.05 - 1.1 * ph), 24, 0.85, ang=20 * j)
+    n_cells = 7
+    ch = h / n_cells
+    for i in range(n_cells):                                 # wall cells
+        _rrect(can, xw0, i * ch + 3, xw1, (i + 1) * ch - 3, (150, 96, 120), r=12)
+        cv2.circle(can, (int((xw0 + xw1) / 2), int((i + 0.5) * ch)), 12, C((96, 60, 110)), -1, AA)
+    n = 14
+    for i in range(n):
+        f = i / (n - 1.0)
+        # start: a folded chain on the left; end: scattered single beads
+        cx0 = w * 0.22 + w * 0.11 * math.cos(f * 9.4) * (0.4 + 0.6 * f)
+        cy0 = h * 0.47 + h * 0.20 * math.sin(f * 9.4) * (0.4 + 0.6 * f)
+        cx1 = w * 0.12 + ((i * 5) % n) / (n - 1.0) * w * 0.40
+        cy1 = h * 0.20 + ((i * 3) % 7) / 6.0 * h * 0.55
+        rel = seg(cut, f * 0.6, f * 0.6 + 0.4)              # beads come loose one after another
+        x = cx0 + (cx1 - cx0) * sm(rel) + 6 * math.sin(t * 1.3 + i)
+        y = cy0 + (cy1 - cy0) * sm(rel) + 6 * math.cos(t * 1.1 + i * 1.7)
+        go = seg(cross, f * 0.55, f * 0.55 + 0.45)
+        if i % 9 < 5:                                        # in this drawing some cross, some are still on the way
+            x = x + (xw1 + w * 0.05 + ((i * 7) % 5) / 4.0 * w * 0.18 - x) * sm(go)
+            y = y + (h * 0.18 + ((i * 11) % 9) / 8.0 * h * 0.62 - y) * sm(go)
+        if i > 0 and rel < 0.05 and prev_rel < 0.05:
+            cv2.line(can, (int(px_), int(py_)), (int(x), int(y)), C(WHITE, 0.8), 5, AA)
+        px_, py_, prev_rel = x, y, rel
+        disc(can, x, y, 15, AMINO[i % 5])
+    _txt(can, "PROTEIN", w * 0.22, h * 0.10, size=28, col=(255, 255, 255), max_w=300, op=1.0 if cut < 0.9 else 0.0)
+    if cut > 0.45:
+        _txt(can, "AMINO ACIDS", w * 0.31, h * 0.90, size=28, col=AMINO[0], max_w=320, op=seg(cut, 0.45, 0.7))
+    _txt(can, "GUT WALL", (xw0 + xw1) / 2, h * 0.055, size=22, col=(235, 240, 250), max_w=200, box=(40, 26, 44, 225))
+    _txt(can, "BLOOD", xw1 + w * 0.15, h * 0.055, size=24, col=(255, 200, 200), max_w=200, box=(60, 16, 22, 225))
+
+
+def k_glasses(can, t, u, fx):
+    """Three drinks side by side (the three groups of one trial). items = [[label, fill 0..1], ...]."""
+    h, w = can.shape[:2]
+    items = fx.get("items", [["0 G", 0.0], ["25 G", 0.25], ["100 G", 1.0]])
+    n = len(items)
+    for i, (label, fill) in enumerate(items):
+        a = sm((t - 0.2 - i * fx.get("stagger", 0.5)) / 0.4)
+        if a <= 0.02:
+            continue
+        cx = w * (0.5 + (i - (n - 1) / 2.0) * 0.27)
+        gw, gh = w * 0.15, h * 0.46
+        yb = h * 0.74
+        fh = gh * 0.92 * fill * a
+        if fh > 3:
+            _rrect(can, cx - gw / 2 + 7, yb - fh, cx + gw / 2 - 7, yb - 6, (240, 236, 222), r=8)
+        cv2.line(can, (int(cx - gw / 2), int(yb - gh)), (int(cx - gw / 2), int(yb)), C(CYAN), 5, AA)
+        cv2.line(can, (int(cx + gw / 2), int(yb - gh)), (int(cx + gw / 2), int(yb)), C(CYAN), 5, AA)
+        cv2.line(can, (int(cx - gw / 2), int(yb)), (int(cx + gw / 2), int(yb)), C(CYAN), 5, AA)
+        _txt(can, label, cx, yb + h * 0.075, size=fx.get("label_size", 44), col=(255, 255, 255), max_w=260, op=a)
+    if fx.get("note"):
+        _txt(can, fx["note"], w * 0.5, h * 0.115, size=fx.get("note_size", 27), col=(215, 225, 245), max_w=w * 0.9)
+
+
+def k_plateau(can, t, u, fx):
+    """Schematic of a rise-then-flat result (a segmented regression): the line climbs to a knee and stays
+    level after it. Only the knee is a number from the source; the axes carry no other values."""
+    h, w = can.shape[:2]
+    x0, x1, y0, y1 = w * 0.13, w * 0.93, h * 0.76, h * 0.16
+    cv2.line(can, (int(x0), int(y0)), (int(x1), int(y0)), C(WHITE, 0.8), 3, AA)
+    cv2.line(can, (int(x0), int(y0)), (int(x0), int(y1)), C(WHITE, 0.8), 3, AA)
+    kx, ky = x0 + (x1 - x0) * fx.get("knee", 0.55), y0 + (y1 - y0) * 0.72
+    sx, sy = x0 + (x1 - x0) * 0.06, y0 + (y1 - y0) * 0.16
+    d = sm(seg(t, 0.3, fx.get("draw_s", 2.6)))
+    pts = [(sx, sy)]
+    if d <= 0.55:
+        f = d / 0.55
+        pts.append((sx + (kx - sx) * f, sy + (ky - sy) * f))
+    else:
+        f = (d - 0.55) / 0.45
+        pts += [(kx, ky), (kx + (x1 - 12 - kx) * f, ky)]
+    cv2.polylines(can, [np.array(pts, np.int32)], False, C(BUILD), 8, AA)
+    if d > 0.55:
+        for yy in np.arange(ky, y0, 16):
+            cv2.line(can, (int(kx), int(yy)), (int(kx), int(min(y0, yy + 8))), C(HUB), 3, AA)
+        disc(can, kx, ky, 12, HUB)
+        _txt(can, fx.get("knee_text", "~1.6"), kx, y0 + h * 0.055, size=40, col=HUB, max_w=300, op=seg(d, 0.55, 0.7))
+        _txt(can, fx.get("flat_text", "NO FURTHER GAIN"), (kx + x1) / 2, ky - h * 0.07, size=28, col=(255, 255, 255), max_w=360,
+             op=seg(d, 0.7, 0.9))
+    # xlabel_x: centre of the x label (fraction of the panel width); keep its right end left of the tag
+    _txt(can, fx.get("xlabel", "TOTAL PROTEIN PER DAY\n(G PER KG OF BODY WEIGHT)"), w * fx.get("xlabel_x", 0.42), h * 0.915,
+         size=23, col=(215, 225, 245), max_w=w * 0.6)
+    _txt(can, fx.get("ylabel", "LEAN MASS GAINED\nWITH TRAINING"), x0 + w * 0.165, y1 + h * 0.055, size=23, col=(215, 225, 245), max_w=360)
+
+
+def k_range(can, t, u, fx):
+    """A measured range on one axis: lo .. hi (in %), nothing in between is drawn as data."""
+    h, w = can.shape[:2]
+    lo, hi = fx.get("lo", -2), fx.get("hi", 59)
+    a0, a1 = fx.get("axis", [-10, 65])
+    X = lambda v: w * 0.08 + (w * 0.84) * (v - a0) / float(a1 - a0)
+    y = h * 0.50
+    cv2.line(can, (int(X(a0)), int(y)), (int(X(a1)), int(y)), C(DIM), 4, AA)
+    cv2.line(can, (int(X(0)), int(y - 46)), (int(X(0)), int(y + 46)), C(WHITE, 0.85), 3, AA)
+    _txt(can, "0%", X(0), y + 76, size=26, col=(215, 225, 245), max_w=120)
+    g = sm(seg(t, 0.4, 2.0))
+    xa, xb = X(0) + (X(lo) - X(0)) * g, X(0) + (X(hi) - X(0)) * g
+    _rrect(can, xa, y - 30, xb, y + 30, BUILD, r=12)
+    _rrect(can, xa, y - 30, X(0), y + 30, BREAK, r=6)
+    if g > 0.85:
+        op = seg(g, 0.85, 1.0)
+        _txt(can, fx.get("lo_text", "-2%"), X(lo) - 6, y - 78, size=50, col=BREAK, max_w=240, op=op)
+        _txt(can, fx.get("hi_text", "+59%"), X(hi) - 30, y - 78, size=50, col=BUILD, max_w=260, op=op)
+    if fx.get("top"):
+        _txt(can, fx["top"], w * 0.5, h * 0.15, size=fx.get("top_size", 30), col=(255, 255, 255), max_w=w * 0.9)
+    if fx.get("note"):
+        _txt(can, fx["note"], w * 0.5, h * 0.80, size=fx.get("note_size", 26), col=(215, 225, 245), max_w=w * 0.9)
+
+
 KINDS = {"flow": k_flow, "squeeze": k_squeeze, "mk": k_mk, "cube": k_cube, "plug": k_plug, "cascade": k_cascade,
          "envelope": k_envelope, "stages": k_stages, "curve": k_curve, "fibrin": k_fibrin, "coreshell": k_coreshell,
          "brakes": k_brakes, "contract": k_contract, "lysis": k_lysis, "heal": k_heal,
-         "bench": k_bench, "bars": k_bars, "sarcomere": k_sarcomere, "fiber": k_fiber, "weeks": k_weeks}
+         "bench": k_bench, "bars": k_bars, "sarcomere": k_sarcomere, "fiber": k_fiber, "weeks": k_weeks,
+         "balance": k_balance, "squat": k_squat, "mtor": k_mtor, "ribosome": k_ribosome, "digest": k_digest,
+         "glasses": k_glasses, "plateau": k_plateau, "range": k_range}
 
 
 def draw(kind, can, t, u, fx):

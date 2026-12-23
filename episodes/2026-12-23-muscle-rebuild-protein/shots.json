@@ -1,0 +1,257 @@
+{
+ "body": {
+  "organ_collections": [
+   "Muscles"
+  ],
+  "glow_collections": [
+   "Muscles"
+  ],
+  "colors": {
+   "tendon|aponeurosis|Linea alba|Iliotibial tract|ligament|tarsus|tendinous ring|Trochlea": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   ".": [
+    0.84,
+    0.23,
+    0.21
+   ]
+  },
+  "frame": {
+   "on": [
+    "Frontal bone",
+    "Patella.l",
+    "Patella.r",
+    "Acromial part of deltoid muscle.l",
+    "Acromial part of deltoid muscle.r"
+   ],
+   "margin": 1.06,
+   "shift_up": 0.0,
+   "shift_right": 0.2
+  },
+  "anchors": {
+   "head": "center:Frontal bone",
+   "thighR": "center:Rectus femoris muscle.r",
+   "thighL": "center:Rectus femoris muscle.l",
+   "armR": "center:Long head of biceps brachii.r",
+   "armL": "center:Long head of biceps brachii.l",
+   "chestR": "center:Sternocostal head of pectoralis major muscle.r",
+   "chestL": "center:Sternocostal head of pectoralis major muscle.l",
+   "abs": "center:Rectus abdominis muscle.l",
+   "shoulderL": "center:Acromial part of deltoid muscle.l"
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.06
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "thigh": {
+  "organ_collections": [
+   "Muscles"
+  ],
+  "glow": [
+   "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+  ],
+  "colors": {
+   "tendon|aponeurosis|Linea alba|Iliotibial tract|ligament|tarsus|tendinous ring|Trochlea": [
+    0.84,
+    0.82,
+    0.76
+   ],
+   "Rectus femoris|Vastus": [
+    1.0,
+    0.47,
+    0.2
+   ],
+   ".": [
+    0.56,
+    0.15,
+    0.15
+   ]
+  },
+  "frame": {
+   "on": [
+    "Rectus femoris muscle.l",
+    "Rectus femoris muscle.r",
+    "Vastus lateralis muscle.l",
+    "Vastus lateralis muscle.r",
+    "Vastus medialis muscle.l",
+    "Vastus medialis muscle.r"
+   ],
+   "yaw": 20,
+   "pitch": 3,
+   "margin": 1.2,
+   "shift_up": 0.0,
+   "shift_right": 0.2
+  },
+  "anchors": {
+   "vl": "center:Vastus lateralis muscle.l",
+   "rf": "center:Rectus femoris muscle.l",
+   "vm": "center:Vastus medialis muscle.l",
+   "knee": "center:Patella.l",
+   "rfR": "center:Rectus femoris muscle.r",
+   "vlR": "center:Vastus lateralis muscle.r"
+  },
+  "paths": {
+   "rf": [
+    "along:Rectus femoris muscle.l"
+   ],
+   "vl": [
+    "along:Vastus lateralis muscle.l"
+   ],
+   "vm": [
+    "along:Vastus medialis muscle.l"
+   ],
+   "rfR": [
+    "along:Rectus femoris muscle.r"
+   ],
+   "vlR": [
+    "along:Vastus lateralis muscle.r"
+   ]
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.06
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  }
+ },
+ "journey": {
+  "organs": [
+   "Oesophagus",
+   "Stomach",
+   "Duodenum",
+   "Jejunum",
+   "Liver",
+   "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+  ],
+  "organ_collections": [
+   "Heart"
+  ],
+  "vessels": [
+   "Hepatic portal vein",
+   "Superior mesenteric vein",
+   "Hepatic veins",
+   "Inferior vena cava (thoracic part)",
+   "Inferior vena cava (abdominal part)",
+   "Ascending aorta",
+   "Aortic arch",
+   "Thoracic aorta",
+   "Abdominal aorta",
+   "Common iliac artery.l",
+   "Common iliac artery.r",
+   "External iliac artery.l",
+   "External iliac artery.r",
+   "Femoral artery.l",
+   "Femoral artery.r"
+  ],
+  "glow": [
+   "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+  ],
+  "colors": {
+   "Rectus femoris|Vastus": [
+    0.84,
+    0.23,
+    0.21
+   ]
+  },
+  "ghost_alpha": 0.06,
+  "frame": {
+   "on": [
+    "Oesophagus",
+    "Liver",
+    "Stomach",
+    "Patella.l",
+    "Patella.r"
+   ],
+   "margin": 1.06,
+   "shift_up": 0.0,
+   "shift_right": 0.2
+  },
+  "anchors": {
+   "mouth": "top:Oesophagus",
+   "stomach": "center:Stomach",
+   "gut": "center:Jejunum",
+   "liver": "center:Liver",
+   "heart": "center:Left ventricle",
+   "thighL": "center:Rectus femoris muscle.l",
+   "thighR": "center:Rectus femoris muscle.r",
+   "vlL": "center:Vastus lateralis muscle.l"
+  },
+  "paths": {
+   "eat": [
+    "along:Oesophagus",
+    "center:Stomach",
+    "along:Duodenum",
+    "along:Jejunum:0:0.45"
+   ],
+   "toliver": [
+    "center:Jejunum",
+    "along:Superior mesenteric vein",
+    "along:Hepatic portal vein",
+    "center:Liver"
+   ],
+   "toheart": [
+    "center:Liver",
+    "along:Inferior vena cava (thoracic part)",
+    "center:Right atrium",
+    "center:Left ventricle"
+   ],
+   "tolegL": [
+    "center:Left ventricle",
+    "along:Ascending aorta",
+    "along:Aortic arch",
+    "along:Thoracic aorta",
+    "along:Abdominal aorta",
+    "along:Common iliac artery.l",
+    "along:External iliac artery.l",
+    "along:Femoral artery.l:0:0.5",
+    "center:Vastus lateralis muscle.l"
+   ],
+   "tolegR": [
+    "center:Left ventricle",
+    "along:Ascending aorta",
+    "along:Aortic arch",
+    "along:Thoracic aorta",
+    "along:Abdominal aorta",
+    "along:Common iliac artery.r",
+    "along:External iliac artery.r",
+    "along:Femoral artery.r:0:0.5",
+    "center:Vastus lateralis muscle.r"
+   ]
+  },
+  "cam": {
+   "z": [
+    1.0,
+    1.05
+   ],
+   "c0": [
+    0.5,
+    0.5
+   ],
+   "c1": [
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

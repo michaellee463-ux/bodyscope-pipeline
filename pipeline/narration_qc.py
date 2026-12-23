@@ -11,6 +11,7 @@ count. compose.py starts every caption chunk from the same estimate. Checks:
   last_word_room  the last voiced region ends >= 20 ms before the clip ends
   fits_video      the last word ends before the video / mix ends (with 0.3 s to spare)
   captions_match  caption words (numerals and Roman numerals mapped to words) == the spoken words
+                  (CAP_MAP below, plus the episode's own tokens in spec.json "cap_map")
 Writes build/narration_qc.json and build/word_times.tsv; exits 1 on any failure.
 """
 import json
@@ -35,6 +36,13 @@ CAP_MAP = {
     "3d": "three-dimensional", "xii": "twelve", "vii": "seven", "v": "five", "viii": "eight", "xiii": "thirteen",
     "adp": "a d p", "tpa": "t p a", "10": "ten", "2025": "twenty twenty-five",
 }
+
+
+def use_episode_map(spec):
+    """Add an episode's own caption tokens: spec.json "cap_map": {"112%": "one hundred twelve percent", ...}.
+    Called by main() here and by align.caption_starts(), which compose.py and caption_asr.py go through, so
+    every comparison of captions with the spoken words uses the same map. No "cap_map" = nothing changes."""
+    CAP_MAP.update({k.lower(): v for k, v in (spec.get("cap_map") or {}).items()})
 
 
 def words(text):
@@ -69,6 +77,7 @@ def main(ep):
     ep = Path(ep)
     b = ep / "build"
     spec = json.loads((ep / "spec.json").read_text())
+    use_episode_map(spec)
     tim = json.loads((b / "timings.json").read_text())
     y, sr = sf.read(str(b / "narration_raw.wav"), dtype="float32")
     if y.ndim > 1:

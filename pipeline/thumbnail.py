@@ -22,6 +22,7 @@ BIG_GUM = make_gum(240)   # drawn at full size: scaling the small sprite up insi
 def main_long(ep, spec):
     """Long-form thumbnail: 1280x720 JPEG. Drawn at 1920x1080 (the video frame), then resized.
     spec["thumbnail"]: shot, zoom, center, mark (anchor for a red glow), text (*word* = accent), text_y,
+    text_x, text_w, band (False = no dark band), shade [x0, x1] (dark strip behind a stacked text block),
     inset {kind, p, x, y, r} = a round magnifier with a drawn diagram (pipeline/diagrams.py), tag."""
     import compose
     import diagrams
@@ -60,10 +61,18 @@ def main_long(ep, spec):
         cv2.circle(frame, (int(ins["x"]), int(ins["y"])), R, (255, 225, 120), 8, cv2.LINE_AA)
     if th.get("text"):
         y = th.get("text_y", 900)
-        band = frame[max(0, y - 190):min(H, y + 190)]
-        ramp = 1 - 0.55 * np.sin(np.linspace(0, np.pi, band.shape[0], dtype=np.float32))[:, None, None]
-        band[:] = (band * ramp).astype(np.uint8)
-        compose.blit(frame, compose.text_sprite(th["text"], th.get("size", 150), 1800, stroke=16), W / 2, y)
+        if th.get("band", True):                 # a dark band behind a line of text across the frame
+            band = frame[max(0, y - 190):min(H, y + 190)]
+            ramp = 1 - 0.55 * np.sin(np.linspace(0, np.pi, band.shape[0], dtype=np.float32))[:, None, None]
+            band[:] = (band * ramp).astype(np.uint8)
+        if th.get("shade"):                      # [x0, x1]: a dark vertical strip behind a stacked text block
+            a, b = th["shade"]
+            strip = frame[:, a:b]
+            ramp = 1 - th.get("shade_k", 0.5) * np.sin(np.linspace(0, np.pi, b - a, dtype=np.float32))[None, :, None]
+            strip[:] = (strip * ramp).astype(np.uint8)
+        # text_x / text_w: centre and largest width of the text block (default: one line across the frame)
+        compose.blit(frame, compose.text_sprite(th["text"], th.get("size", 150), th.get("text_w", 1800), stroke=16),
+                     th.get("text_x", W / 2), y)
     if th.get("tag"):
         spr = compose.text_sprite(th["tag"], 30, 800, fill=(205, 215, 235), stroke=3, box=(30, 18, 10, 230))
         compose.blit(frame, spr, ins["x"], ins["y"] + ins.get("r", 320) + 30)

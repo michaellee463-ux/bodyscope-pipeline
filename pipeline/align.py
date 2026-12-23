@@ -74,6 +74,7 @@ def caption_starts(ep, spec, tim, chunks, n_words=3):
     from kokoro_onnx import Kokoro
     import narration_qc as nq
     from pathlib import Path
+    nq.use_episode_map(spec)
     root = Path(__file__).resolve().parent.parent
     k = Kokoro(str(root / "models" / "kokoro-v1.0.onnx"), str(root / "models" / "voices-v1.0.bin"))
     y, sr = sf.read(str(Path(ep) / "build" / "narration_raw.wav"), dtype="float32")

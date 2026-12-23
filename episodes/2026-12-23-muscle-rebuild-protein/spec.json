@@ -1,0 +1,2975 @@
+{
+ "slug": "2026-12-23-muscle-rebuild-protein",
+ "series": "One-off",
+ "format": "long",
+ "topic": "What happens to muscles when you work and then they rebuild using protein",
+ "using_vidiq": "Using vidIQ: 120 credits at the start of the run, 10 used (one keyword lookup, one long-form outlier search), 110 left; the balance renews 2027-01-22. Keyword \"how muscles grow\": about 60,400 searches a month, volume score 71, competition 47, overall 64, searches up 102% in vidIQ's trend; \"what makes muscles grow\": about 44,100 a month, up 41%. Breakout to learn from: \"What Happens INSIDE Your Muscles After a Workout (Hour by Hour)\" from a 508-subscriber channel, 111.2K views, 112x that channel's usual, 5:47 long; also \"What Makes Muscles Grow (Stop Doing This)\" 411.3K views, 207x. Metricool brand 8613814 (read-only, 2026-11-20 to 12-23): pecs Short 1,264 views, 20 s average view, 20 likes; pill Short 1,789 views, 26 s, 61 likes, 11 shares; flu Short 1,370 views, 30 s; knuckles Short 1,359 views, 24 s; the Dec 9 long-form (blood clotting) 5 views, 15 s; 0 comments on every video. Angle taken from this: the search phrase as the title question, the hour-by-hour timeline as the structure, a first hard number within the first 8 s, and the two beliefs viewers already hold (tiny tears, the 25 g limit) named in the hook and paid off later.",
+ "sentences": [
+  {
+   "say": "Right now, your muscles are taking themselves apart and rebuilding.",
+   "shot": "body",
+   "caption": "Right now, | your muscles are | *taking themselves apart* | and *rebuilding.*",
+   "kind": "hook",
+   "text": "Right now, your muscles are taking themselves apart and rebuilding."
+  },
+  {
+   "say": "In one study of eight young men, about one and a half percent of the contractile protein in a resting thigh muscle was newly built every single day.",
+   "shot": "body",
+   "caption": "In one study | of 8 young men, | about *1.5%* | of the contractile protein | in a resting thigh muscle | was *newly built* | every single day.",
+   "kind": "reveal",
+   "text": "In one study of eight young men, about one and a half percent of the contractile protein in a resting thigh muscle was newly built every single day."
+  },
+  {
+   "say": "A workout does not build muscle on the spot: it tips that balance for the next day or two.",
+   "shot": "body",
+   "caption": "A workout | does *not* build muscle | on the spot: | it *tips that balance* | for the next day or two.",
+   "text": "A workout does not build muscle on the spot: it tips that balance for the next day or two."
+  },
+  {
+   "say": "Let's follow one workout hour by hour, and see why tiny tares and the famous protein limit are both shakier than they sound.",
+   "shot": "body",
+   "caption": "Let's follow one workout | *hour by hour,* | and see why *tiny tears* | and the famous *protein limit* | are both shakier | than they sound.",
+   "cam": {
+    "z": [
+     1.05,
+     1.1
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   },
+   "text": "Let's follow one workout hour by hour, and see why tiny tears and the famous protein limit are both shakier than they sound."
+  },
+  {
+   "say": "Take the big muscle on the front of your thigh, which several of these studies sampled.",
+   "shot": "thigh",
+   "caption": "Take the big muscle | on the *front of your thigh,* | which several | of these studies sampled.",
+   "cam": {
+    "z": [
+     1.22,
+     1.3
+    ],
+    "c0": [
+     0.36,
+     0.55
+    ],
+    "c1": [
+     0.37,
+     0.56
+    ]
+   },
+   "text": "Take the big muscle on the front of your thigh, which several of these studies sampled."
+  },
+  {
+   "say": "Its fibers are packed with repeating units called sarcomeres, where filaments of actin and myosin produce the pull.",
+   "shot": "thigh",
+   "caption": "Its fibers are packed | with repeating units | called *sarcomeres,* | where filaments of | *actin* and *myosin* | produce the pull.",
+   "cam": {
+    "z": [
+     1.0,
+     1.05
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   },
+   "text": "Its fibers are packed with repeating units called sarcomeres, where filaments of actin and myosin produce the pull."
+  },
+  {
+   "say": "During the exercise itself, protein building in muscle does not speed up: it appears to slow down.",
+   "shot": "thigh",
+   "caption": "During the exercise itself, | protein building in muscle | does *not* speed up: | it appears to *slow down.*",
+   "text": "During the exercise itself, protein building in muscle does not speed up: it appears to slow down."
+  },
+  {
+   "say": "What the muscle registers is tension, widely seen as the main trigger for growth, though its sensor is still not pinned down.",
+   "shot": "thigh",
+   "caption": "What the muscle registers | is *tension,* | widely seen as | the main trigger for growth, | though its sensor | is still *not pinned down.*",
+   "text": "What the muscle registers is tension, widely seen as the main trigger for growth, though its sensor is still not pinned down."
+  },
+  {
+   "say": "After the last rep, a signaling hub inside the fibers, called em-tor complex one, switches on.",
+   "shot": "thigh",
+   "caption": "After the last rep, | a signaling hub | inside the fibers, | called *mTOR complex 1,* | *switches on.*",
+   "text": "After the last rep, a signaling hub inside the fibers, called mTOR complex one, switches on."
+  },
+  {
+   "say": "When volunteers took a drug that blocks it before exercising, the early rise in protein building did not happen.",
+   "shot": "thigh",
+   "caption": "When volunteers took a drug | that *blocks* it | before exercising, | the early rise | in protein building | did *not* happen.",
+   "text": "When volunteers took a drug that blocks it before exercising, the early rise in protein building did not happen."
+  },
+  {
+   "say": "That building is done by rybosomes: molecular machines that join amino acids into new protein.",
+   "shot": "thigh",
+   "caption": "That building is done | by *ribosomes:* | molecular machines | that join amino acids | into *new protein.*",
+   "text": "That building is done by ribosomes: molecular machines that join amino acids into new protein."
+  },
+  {
+   "say": "In eight untrained volunteers, muscle protein building was up one hundred twelve percent three hours after a workout, sixty-five percent after a day, and still thirty-four percent after two days.",
+   "shot": "body",
+   "caption": "In 8 untrained volunteers, | muscle protein building | was up *112%* | 3 hours after a workout, | *65%* after a day, | and still *34%* | after two days.",
+   "text": "In eight untrained volunteers, muscle protein building was up one hundred twelve percent three hours after a workout, sixty-five percent after a day, and still thirty-four percent after two days."
+  },
+  {
+   "say": "But breakdown rose too, and because they had not eaten, the muscle was still losing more protein than it made.",
+   "shot": "body",
+   "caption": "But *breakdown* rose too, | and because they | had not eaten, | the muscle was still | *losing more protein* | than it made.",
+   "text": "But breakdown rose too, and because they had not eaten, the muscle was still losing more protein than it made."
+  },
+  {
+   "say": "This is where food comes in.",
+   "shot": "journey",
+   "caption": "This is where | *food* comes in.",
+   "text": "This is where food comes in."
+  },
+  {
+   "say": "Protein is broken down in your stomach and small intestine, and its amino acids are absorbed.",
+   "shot": "journey",
+   "caption": "Protein is broken down | in your *stomach* | and *small intestine,* | and its amino acids | are *absorbed.*",
+   "text": "Protein is broken down in your stomach and small intestine, and its amino acids are absorbed."
+  },
+  {
+   "say": "In a tracer study of twelve young men at rest, the gut and liver kept about forty-five percent of the amino acids from a twenty-gram protein drink.",
+   "shot": "journey",
+   "caption": "In a tracer study | of 12 young men at rest, | the *gut and liver* | kept about *45%* | of the amino acids | from a 20-gram protein drink.",
+   "text": "In a tracer study of twelve young men at rest, the gut and liver kept about forty-five percent of the amino acids from a twenty-gram protein drink."
+  },
+  {
+   "say": "The rest reached the bloodstream, and after five hours, an estimated eleven percent of the drink had been built into muscle protein.",
+   "shot": "journey",
+   "caption": "The rest reached | the *bloodstream,* | and after 5 hours, | an estimated *11%* | of the drink | had been built | into *muscle protein.*",
+   "text": "The rest reached the bloodstream, and after five hours, an estimated eleven percent of the drink had been built into muscle protein."
+  },
+  {
+   "say": "In the muscle, amino acids do two jobs: they are the raw material, and one of them, leucine, is also a signal that helps switch em-tor on.",
+   "shot": "thigh",
+   "caption": "In the muscle, | amino acids do *two jobs:* | they are the *raw material,* | and one of them, *leucine,* | is also a *signal* | that helps switch mTOR on.",
+   "text": "In the muscle, amino acids do two jobs: they are the raw material, and one of them, leucine, is also a signal that helps switch mTOR on."
+  },
+  {
+   "say": "Exercise makes that response bigger: in six men given amino acids by drip, protein building rose about one hundred forty percent at rest, and about two hundred ninety percent after exercise.",
+   "shot": "thigh",
+   "caption": "Exercise makes | that response *bigger:* | in 6 men given | amino acids by drip, | protein building rose | about *140%* at rest, | and about *290%* | after exercise.",
+   "text": "Exercise makes that response bigger: in six men given amino acids by drip, protein building rose about one hundred forty percent at rest, and about two hundred ninety percent after exercise."
+  },
+  {
+   "say": "Only with amino acids available does the balance tip from losing to gaining.",
+   "shot": "thigh",
+   "caption": "Only with amino acids available | does the balance tip | from *losing* to *gaining.*",
+   "text": "Only with amino acids available does the balance tip from losing to gaining."
+  },
+  {
+   "say": "And the effect lasts: in fifteen young men, a muscle trained to failure still responded more strongly to protein a full day later.",
+   "shot": "body",
+   "caption": "And the effect *lasts:* | in 15 young men, | a muscle trained to failure | still responded | *more strongly* to protein | a full day later.",
+   "text": "And the effect lasts: in fifteen young men, a muscle trained to failure still responded more strongly to protein a full day later."
+  },
+  {
+   "say": "You have probably heard that muscles grow by repairing tiny tares.",
+   "shot": "body",
+   "caption": "You have probably heard | that muscles grow | by repairing *tiny tears.*",
+   "cam": {
+    "z": [
+     1.08,
+     1.14
+    ],
+    "c0": [
+     0.5,
+     0.46
+    ],
+    "c1": [
+     0.5,
+     0.46
+    ]
+   },
+   "text": "You have probably heard that muscles grow by repairing tiny tears."
+  },
+  {
+   "say": "Unfamiliar exercise can damage muscle, most of all when it is lengthened under load.",
+   "shot": "thigh",
+   "caption": "Unfamiliar exercise | can *damage* muscle, | most of all | when it is *lengthened* | under load.",
+   "text": "Unfamiliar exercise can damage muscle, most of all when it is lengthened under load."
+  },
+  {
+   "say": "But in ten young men followed for ten weeks, that damage was highest at the start and minimal by week ten, and protein building tracked growth only once it had eased.",
+   "shot": "thigh",
+   "caption": "But in 10 young men | followed for 10 weeks, | that damage was *highest* | at the start | and *minimal* by week 10, | and protein building | tracked growth | only once it had eased.",
+   "text": "But in ten young men followed for ten weeks, that damage was highest at the start and minimal by week ten, and protein building tracked growth only once it had eased."
+  },
+  {
+   "say": "Repair also involves satellite cells, which can fuse with muscle fibers and add new nucleye.",
+   "shot": "thigh",
+   "caption": "Repair also involves | *satellite cells,* | which can fuse | with muscle fibers | and add *new nuclei.*",
+   "text": "Repair also involves satellite cells, which can fuse with muscle fibers and add new nuclei."
+  },
+  {
+   "say": "So repair is real, but damage is probably not what drives growth, and whether it adds anything is still debated.",
+   "shot": "body",
+   "caption": "So repair is *real,* | but damage is *probably not* | what drives growth, | and whether it adds anything | is *still debated.*",
+   "text": "So repair is real, but damage is probably not what drives growth, and whether it adds anything is still debated."
+  },
+  {
+   "say": "How much protein can a muscle use from one meal?",
+   "shot": "journey",
+   "caption": "How much protein | can a muscle use | from *one meal?*",
+   "kind": "question",
+   "pause_after": 0.75,
+   "text": "How much protein can a muscle use from one meal?"
+  },
+  {
+   "say": "In two thousand nine, six young men drank up to forty grams of egg protein after leg exercise, and over four hours, muscle protein building topped out at twenty.",
+   "shot": "journey",
+   "caption": "In 2009, | 6 young men drank | up to 40 grams | of egg protein | after leg exercise, | and over 4 hours, | muscle protein building | *topped out at 20.*",
+   "text": "In two thousand nine, six young men drank up to forty grams of egg protein after leg exercise, and over four hours, muscle protein building topped out at twenty."
+  },
+  {
+   "say": "That became a famous ceiling: twenty to twenty-five grams, with anything more assumed to be burned.",
+   "shot": "journey",
+   "caption": "That became | a famous *ceiling:* | *20 to 25 grams,* | with anything more | assumed to be *burned.*",
+   "text": "That became a famous ceiling: twenty to twenty-five grams, with anything more assumed to be burned."
+  },
+  {
+   "say": "In twenty twenty-three, thirty-six young men got no protein, twenty-five grams, or a hundred grams of milk protein after a full-body workout, and were tracked for twelve hours.",
+   "shot": "journey",
+   "caption": "In 2023, | 36 young men got | no protein, 25 grams, | or 100 grams | of milk protein | after a full-body workout, | and were tracked | for 12 hours.",
+   "text": "In twenty twenty-three, thirty-six young men got no protein, twenty-five grams, or a hundred grams of milk protein after a full-body workout, and were tracked for twelve hours."
+  },
+  {
+   "say": "The hundred-gram drink took longer to digest, and muscle protein building stayed higher than with twenty-five grams for the whole twelve hours.",
+   "shot": "journey",
+   "caption": "The 100-gram drink | took *longer to digest,* | and muscle protein building | stayed *higher* | than with 25 grams | for the whole 12 hours.",
+   "text": "The hundred-gram drink took longer to digest, and muscle protein building stayed higher than with twenty-five grams for the whole twelve hours."
+  },
+  {
+   "say": "But it was one session in healthy young men, and its authors say they do not know whether it carries over to other groups.",
+   "shot": "journey",
+   "caption": "But it was *one session* | in healthy young men, | and its authors say | they *do not know* | whether it carries over | to other groups.",
+   "text": "But it was one session in healthy young men, and its authors say they do not know whether it carries over to other groups."
+  },
+  {
+   "say": "One more surprise: most of the amino acids built into new muscle protein came not from the drink, but from the body's own recycled protein.",
+   "shot": "journey",
+   "caption": "One more surprise: | most of the amino acids | built into new muscle protein | came *not from the drink,* | but from the body's own | *recycled protein.*",
+   "text": "One more surprise: most of the amino acids built into new muscle protein came not from the drink, but from the body's own recycled protein."
+  },
+  {
+   "say": "Over months, pooled trials, including a twenty twenty-five analysis, found the timing of protein around training made no important difference to lean mass.",
+   "shot": "body",
+   "caption": "Over months, | pooled trials, | including a 2025 analysis, | found the *timing* of protein | around training | made *no important difference* | to lean mass.",
+   "text": "Over months, pooled trials, including a twenty twenty-five analysis, found the timing of protein around training made no important difference to lean mass."
+  },
+  {
+   "say": "Across forty-nine trials with one thousand eight hundred sixty-three people, extra protein added about three hundred grams of lean mass on top of training.",
+   "shot": "body",
+   "caption": "Across 49 trials | with 1,863 people, | extra protein added | about *300 grams* | of lean mass | on top of training.",
+   "text": "Across forty-nine trials with one thousand eight hundred sixty-three people, extra protein added about three hundred grams of lean mass on top of training."
+  },
+  {
+   "say": "That gain leveled off at a total of about one point six grams of protein per kilogram of body weight a day.",
+   "shot": "body",
+   "caption": "That gain *leveled off* | at a total of about | *1.6 grams* of protein | per kilogram of body weight | a day.",
+   "text": "That gain leveled off at a total of about one point six grams of protein per kilogram of body weight a day."
+  },
+  {
+   "say": "A twenty twenty-six review puts it this way: resistance exercise is the primary driver, with protein playing a minor supporting role.",
+   "shot": "body",
+   "caption": "A 2026 review | puts it this way: | resistance exercise | is the *primary driver,* | with protein playing | a *minor supporting role.*",
+   "text": "A twenty twenty-six review puts it this way: resistance exercise is the primary driver, with protein playing a minor supporting role."
+  },
+  {
+   "say": "And people differ: after the same twelve weeks of arm training, the biceps of five hundred eighty-five people changed in size by anything from minus two to plus fifty-nine percent.",
+   "shot": "body",
+   "caption": "And people *differ:* | after the same 12 weeks | of arm training, | the biceps of 585 people | changed in size | by anything from | *minus 2* | to *plus 59 percent.*",
+   "text": "And people differ: after the same twelve weeks of arm training, the biceps of five hundred eighty-five people changed in size by anything from minus two to plus fifty-nine percent."
+  },
+  {
+   "say": "What is still unknown?",
+   "shot": "thigh",
+   "caption": "What is still *unknown?*",
+   "kind": "question",
+   "text": "What is still unknown?"
+  },
+  {
+   "say": "Early spikes in protein building have not predicted how much muscle people eventually gain.",
+   "shot": "thigh",
+   "caption": "*Early spikes* | in protein building | have *not predicted* | how much muscle | people eventually gain.",
+   "text": "Early spikes in protein building have not predicted how much muscle people eventually gain."
+  },
+  {
+   "say": "And a twenty eighteen review of this field put it bluntly: we are far from understanding exactly how muscle growth develops.",
+   "shot": "thigh",
+   "caption": "And a 2018 review | of this field | put it bluntly: | we are *far from understanding* | exactly how | muscle growth develops.",
+   "text": "And a twenty eighteen review of this field put it bluntly: we are far from understanding exactly how muscle growth develops."
+  },
+  {
+   "say": "So the workout is the signal, the building runs for a day or two, and protein from your plate adds raw material and helps tip the balance.",
+   "shot": "body",
+   "caption": "So the workout | is *the signal,* | the building runs | for *a day or two,* | and protein from your plate | adds *raw material* | and helps tip the balance.",
+   "text": "So the workout is the signal, the building runs for a day or two, and protein from your plate adds raw material and helps tip the balance."
+  },
+  {
+   "say": "Which had you heard before: tiny tares, or the protein limit?",
+   "shot": "body",
+   "caption": " ",
+   "kind": "question",
+   "text": "Which had you heard before: tiny tears, or the protein limit?"
+  },
+  {
+   "say": "Tell us in the comments, and subscribe to BodyScope for more.",
+   "shot": "body",
+   "caption": " ",
+   "text": "Tell us in the comments, and subscribe to BodyScope for more."
+  }
+ ],
+ "shots": {
+  "body": {
+   "organ_collections": [
+    "Muscles"
+   ],
+   "glow_collections": [
+    "Muscles"
+   ],
+   "colors": {
+    "tendon|aponeurosis|Linea alba|Iliotibial tract|ligament|tarsus|tendinous ring|Trochlea": [
+     0.84,
+     0.82,
+     0.76
+    ],
+    ".": [
+     0.84,
+     0.23,
+     0.21
+    ]
+   },
+   "frame": {
+    "on": [
+     "Frontal bone",
+     "Patella.l",
+     "Patella.r",
+     "Acromial part of deltoid muscle.l",
+     "Acromial part of deltoid muscle.r"
+    ],
+    "margin": 1.06,
+    "shift_up": 0.0,
+    "shift_right": 0.2
+   },
+   "anchors": {
+    "head": "center:Frontal bone",
+    "thighR": "center:Rectus femoris muscle.r",
+    "thighL": "center:Rectus femoris muscle.l",
+    "armR": "center:Long head of biceps brachii.r",
+    "armL": "center:Long head of biceps brachii.l",
+    "chestR": "center:Sternocostal head of pectoralis major muscle.r",
+    "chestL": "center:Sternocostal head of pectoralis major muscle.l",
+    "abs": "center:Rectus abdominis muscle.l",
+    "shoulderL": "center:Acromial part of deltoid muscle.l"
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "thigh": {
+   "organ_collections": [
+    "Muscles"
+   ],
+   "glow": [
+    "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+   ],
+   "colors": {
+    "tendon|aponeurosis|Linea alba|Iliotibial tract|ligament|tarsus|tendinous ring|Trochlea": [
+     0.84,
+     0.82,
+     0.76
+    ],
+    "Rectus femoris|Vastus": [
+     1.0,
+     0.47,
+     0.2
+    ],
+    ".": [
+     0.56,
+     0.15,
+     0.15
+    ]
+   },
+   "frame": {
+    "on": [
+     "Rectus femoris muscle.l",
+     "Rectus femoris muscle.r",
+     "Vastus lateralis muscle.l",
+     "Vastus lateralis muscle.r",
+     "Vastus medialis muscle.l",
+     "Vastus medialis muscle.r"
+    ],
+    "yaw": 20,
+    "pitch": 3,
+    "margin": 1.2,
+    "shift_up": 0.0,
+    "shift_right": 0.2
+   },
+   "anchors": {
+    "vl": "center:Vastus lateralis muscle.l",
+    "rf": "center:Rectus femoris muscle.l",
+    "vm": "center:Vastus medialis muscle.l",
+    "knee": "center:Patella.l",
+    "rfR": "center:Rectus femoris muscle.r",
+    "vlR": "center:Vastus lateralis muscle.r"
+   },
+   "paths": {
+    "rf": [
+     "along:Rectus femoris muscle.l"
+    ],
+    "vl": [
+     "along:Vastus lateralis muscle.l"
+    ],
+    "vm": [
+     "along:Vastus medialis muscle.l"
+    ],
+    "rfR": [
+     "along:Rectus femoris muscle.r"
+    ],
+    "vlR": [
+     "along:Vastus lateralis muscle.r"
+    ]
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.06
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "journey": {
+   "organs": [
+    "Oesophagus",
+    "Stomach",
+    "Duodenum",
+    "Jejunum",
+    "Liver",
+    "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+   ],
+   "organ_collections": [
+    "Heart"
+   ],
+   "vessels": [
+    "Hepatic portal vein",
+    "Superior mesenteric vein",
+    "Hepatic veins",
+    "Inferior vena cava (thoracic part)",
+    "Inferior vena cava (abdominal part)",
+    "Ascending aorta",
+    "Aortic arch",
+    "Thoracic aorta",
+    "Abdominal aorta",
+    "Common iliac artery.l",
+    "Common iliac artery.r",
+    "External iliac artery.l",
+    "External iliac artery.r",
+    "Femoral artery.l",
+    "Femoral artery.r"
+   ],
+   "glow": [
+    "re:^(Rectus femoris|Vastus (lateralis|medialis|intermedius)) muscle\\.(l|r)$"
+   ],
+   "colors": {
+    "Rectus femoris|Vastus": [
+     0.84,
+     0.23,
+     0.21
+    ]
+   },
+   "ghost_alpha": 0.06,
+   "frame": {
+    "on": [
+     "Oesophagus",
+     "Liver",
+     "Stomach",
+     "Patella.l",
+     "Patella.r"
+    ],
+    "margin": 1.06,
+    "shift_up": 0.0,
+    "shift_right": 0.2
+   },
+   "anchors": {
+    "mouth": "top:Oesophagus",
+    "stomach": "center:Stomach",
+    "gut": "center:Jejunum",
+    "liver": "center:Liver",
+    "heart": "center:Left ventricle",
+    "thighL": "center:Rectus femoris muscle.l",
+    "thighR": "center:Rectus femoris muscle.r",
+    "vlL": "center:Vastus lateralis muscle.l"
+   },
+   "paths": {
+    "eat": [
+     "along:Oesophagus",
+     "center:Stomach",
+     "along:Duodenum",
+     "along:Jejunum:0:0.45"
+    ],
+    "toliver": [
+     "center:Jejunum",
+     "along:Superior mesenteric vein",
+     "along:Hepatic portal vein",
+     "center:Liver"
+    ],
+    "toheart": [
+     "center:Liver",
+     "along:Inferior vena cava (thoracic part)",
+     "center:Right atrium",
+     "center:Left ventricle"
+    ],
+    "tolegL": [
+     "center:Left ventricle",
+     "along:Ascending aorta",
+     "along:Aortic arch",
+     "along:Thoracic aorta",
+     "along:Abdominal aorta",
+     "along:Common iliac artery.l",
+     "along:External iliac artery.l",
+     "along:Femoral artery.l:0:0.5",
+     "center:Vastus lateralis muscle.l"
+    ],
+    "tolegR": [
+     "center:Left ventricle",
+     "along:Ascending aorta",
+     "along:Aortic arch",
+     "along:Thoracic aorta",
+     "along:Abdominal aorta",
+     "along:Common iliac artery.r",
+     "along:External iliac artery.r",
+     "along:Femoral artery.r:0:0.5",
+     "center:Vastus lateralis muscle.r"
+    ]
+   },
+   "cam": {
+    "z": [
+     1.0,
+     1.05
+    ],
+    "c0": [
+     0.5,
+     0.5
+    ],
+    "c1": [
+     0.5,
+     0.5
+    ]
+   }
+  }
+ },
+ "fx": [
+  {
+   "type": "pulse",
+   "span": [
+    0,
+    0
+   ],
+   "strength": 0.7,
+   "dim": 0.42
+  },
+  {
+   "type": "title",
+   "span": [
+    0,
+    0
+   ],
+   "text": "INSIDE YOUR MUSCLES\n*AFTER A WORKOUT*",
+   "size": 76,
+   "x": 1345,
+   "y": 330,
+   "max_w": 1150,
+   "fade_in": 0
+  },
+  {
+   "type": "panel",
+   "span": [
+    1,
+    1
+   ],
+   "kind": "balance",
+   "title": "A RESTING THIGH MUSCLE",
+   "fade_out": 0,
+   "build": 1.0,
+   "brk": 1.0,
+   "tilt": 0.0,
+   "state": "*~1.5%* NEWLY BUILT EVERY DAY",
+   "state_at": 1.57,
+   "state_size": 30,
+   "state_x": 0.4,
+   "state_w": 0.7
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    1,
+    1
+   ],
+   "text": "WILKINSON 2014 · 8 YOUNG MEN · NON-EXERCISED LEG",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    2,
+    2
+   ],
+   "kind": "balance",
+   "title": "AFTER A WORKOUT",
+   "fade_in": 0,
+   "build": 1.5,
+   "brk": 1.2,
+   "tilt_from": 0.0,
+   "tilt": 0.5,
+   "tilt_at": 2.57,
+   "state": "TOWARD *BUILDING* FOR 24-48 H",
+   "state_at": 1.85,
+   "state_size": 30,
+   "state_x": 0.4,
+   "state_w": 0.7
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    2,
+    2
+   ],
+   "text": "TIME COURSE: PHILLIPS 1997 · SCHEMATIC DRAWING",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    3,
+    3
+   ],
+   "strength": 0.6,
+   "dim": 0.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    3,
+    3
+   ],
+   "text": "ONE WORKOUT,\n*HOUR BY HOUR*",
+   "x": 1340,
+   "y": 330,
+   "size": 84,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    3,
+    3
+   ],
+   "text": "*TINY TEARS?*",
+   "x": 1340,
+   "y": 570,
+   "size": 60,
+   "max_w": 900,
+   "t0": 2.92
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    3,
+    3
+   ],
+   "text": "A *PROTEIN LIMIT?*",
+   "x": 1340,
+   "y": 710,
+   "size": 60,
+   "max_w": 900,
+   "t0": 4.0
+  },
+  {
+   "type": "pulse",
+   "span": [
+    4,
+    4
+   ],
+   "strength": 0.7,
+   "dim": 0.4
+  },
+  {
+   "type": "label",
+   "span": [
+    4,
+    4
+   ],
+   "anchor": "rf",
+   "text": "*QUADRICEPS*\n(FRONT OF THE THIGH)",
+   "dx": 520,
+   "dy": -250,
+   "size": 44,
+   "max_w": 700
+  },
+  {
+   "type": "label",
+   "span": [
+    4,
+    4
+   ],
+   "anchor": "vl",
+   "text": "VASTUS LATERALIS:\nSAMPLED IN *SEVERAL*\nOF THESE STUDIES",
+   "dx": 560,
+   "dy": 150,
+   "size": 38,
+   "max_w": 700,
+   "t0": 0.5
+  },
+  {
+   "type": "panel",
+   "span": [
+    5,
+    5
+   ],
+   "kind": "sarcomere",
+   "title": "SARCOMERES: ACTIN + MYOSIN",
+   "fade_out": 0,
+   "anchor": "vl",
+   "mode": "intact"
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    5,
+    5
+   ],
+   "text": "SWEENEY & HAMMERS 2018 (REVIEW) · DRAWN, NOT TO SCALE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    6,
+    6
+   ],
+   "kind": "squat",
+   "title": "DURING THE WORKOUT",
+   "fade_in": 0,
+   "fade_out": 0,
+   "ox": 0.3,
+   "gauge": "drop",
+   "drop_at": 3.06
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    6,
+    6
+   ],
+   "text": "KUMAR 2009 (REVIEW) · LEVEL IS SCHEMATIC ONLY",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    7,
+    7
+   ],
+   "kind": "squat",
+   "title": "TENSION ON THE MUSCLE",
+   "fade_in": 0,
+   "ox": 0.3,
+   "arrows": true,
+   "labels": [
+    {
+     "text": "*TENSION:* WIDELY SEEN AS\nTHE MAIN TRIGGER FOR GROWTH",
+     "x": 712,
+     "y": 230,
+     "size": 24,
+     "max_w": 500,
+     "after": 1.42
+    },
+    {
+     "text": "ITS SENSOR:\n*NOT PINNED DOWN*",
+     "x": 712,
+     "y": 430,
+     "size": 30,
+     "max_w": 500,
+     "after": 3.44
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    7,
+    7
+   ],
+   "text": "VAN EVERY 2025 · WACKERHAGE 2019 (REVIEWS)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    8,
+    8
+   ],
+   "kind": "mtor",
+   "title": "A SIGNALING HUB: mTORC1",
+   "fade_out": 0,
+   "anchor": "vl",
+   "inputs": [
+    "tension"
+   ],
+   "sensor_q": true,
+   "on": [
+    0.0,
+    1.0
+   ],
+   "on_at": 4.82,
+   "labels": [
+    {
+     "text": "INSIDE THE MUSCLE FIBER",
+     "x": 490,
+     "y": 110,
+     "size": 28,
+     "max_w": 700
+    },
+    {
+     "text": "mTORC1 = *mTOR COMPLEX 1*",
+     "x": 490,
+     "y": 545,
+     "size": 30,
+     "max_w": 700,
+     "after": 2.64
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    8,
+    8
+   ],
+   "text": "DRUMMOND 2009 · MEASURED IN HUMAN MUSCLE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    9,
+    9
+   ],
+   "kind": "mtor",
+   "title": "WITH A DRUG THAT BLOCKS IT",
+   "fade_in": 0,
+   "fade_out": 0,
+   "inputs": [
+    "tension"
+   ],
+   "sensor_q": true,
+   "on": [
+    1.0,
+    1.0
+   ],
+   "block": true,
+   "block_at": 1.26,
+   "labels": [
+    {
+     "text": "INSIDE THE MUSCLE FIBER",
+     "x": 490,
+     "y": 110,
+     "size": 28,
+     "max_w": 700
+    },
+    {
+     "text": "EARLY RISE IN PROTEIN BUILDING\n(~40% AT 1-2 H): *BLOCKED*",
+     "x": 490,
+     "y": 528,
+     "size": 28,
+     "max_w": 760,
+     "after": 3.49
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    9,
+    9
+   ],
+   "text": "DRUMMOND 2009 · HUMAN VOLUNTEERS · DRUG: RAPAMYCIN",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    10,
+    10
+   ],
+   "kind": "ribosome",
+   "title": "RIBOSOMES BUILD NEW PROTEIN",
+   "fade_in": 0
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    10,
+    10
+   ],
+   "text": "FIGUEIREDO & McCARTHY 2019 (REVIEW) · NOT TO SCALE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    11,
+    11
+   ],
+   "kind": "bars",
+   "title": "PROTEIN BUILDING VS REST",
+   "fade_out": 0,
+   "max": 125,
+   "top": 0.07,
+   "bottom": 0.87,
+   "label_size": 28,
+   "t1": 0.3,
+   "bars": [
+    {
+     "label": "3 HOURS AFTER THE WORKOUT",
+     "value": 112,
+     "text": "+112%",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 3.19
+    },
+    {
+     "label": "24 HOURS AFTER",
+     "value": 65,
+     "text": "+65%",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 6.42
+    },
+    {
+     "label": "48 HOURS AFTER",
+     "value": 34,
+     "text": "+34%",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 8.08
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    11,
+    11
+   ],
+   "text": "PHILLIPS 1997 · 8 UNTRAINED VOLUNTEERS · NOT FED",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950,
+   "t1": 0.3,
+   "fade_out": 0
+  },
+  {
+   "type": "panel",
+   "span": [
+    12,
+    12
+   ],
+   "kind": "balance",
+   "title": "SAME STUDY: THE NET RESULT",
+   "fade_in": 0,
+   "build": 1.6,
+   "brk": 1.3,
+   "tilt_from": -0.8,
+   "tilt": -0.4,
+   "t0": 0.3,
+   "tilt_at": 0.0,
+   "state": "NOT FED: STILL A *NET LOSS*",
+   "state_at": 2.6,
+   "state_size": 30,
+   "state_x": 0.4,
+   "state_w": 0.7
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    12,
+    12
+   ],
+   "text": "PHILLIPS 1997 · SMALLER LOSS THAN AT REST",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950,
+   "t0": 0.3,
+   "fade_in": 0
+  },
+  {
+   "type": "pulse",
+   "span": [
+    16,
+    16
+   ],
+   "strength": 0.55,
+   "dim": 0.2,
+   "t0": 2.67
+  },
+  {
+   "type": "mover",
+   "span": [
+    13,
+    14
+   ],
+   "path": "eat",
+   "sprite": "dot",
+   "halo": 70,
+   "size": 0.9,
+   "color": [
+    255,
+    200,
+    70
+   ]
+  },
+  {
+   "type": "panel",
+   "span": [
+    14,
+    14
+   ],
+   "kind": "digest",
+   "title": "PROTEIN → AMINO ACIDS",
+   "p": [
+    0.0,
+    1.75
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    14,
+    14
+   ],
+   "anchor": "stomach",
+   "text": "STOMACH",
+   "dx": -330,
+   "dy": -170,
+   "size": 40,
+   "t0": 1.77
+  },
+  {
+   "type": "label",
+   "span": [
+    14,
+    14
+   ],
+   "anchor": "gut",
+   "text": "SMALL INTESTINE",
+   "dx": -295,
+   "dy": 110,
+   "size": 40,
+   "t0": 2.38
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    14,
+    14
+   ],
+   "text": "PINCKAERS 2021 (REVIEW) · DRAWN, NOT TO SCALE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "stream",
+   "span": [
+    15,
+    16
+   ],
+   "path": "toliver",
+   "n": 12,
+   "period": 2.6,
+   "size": 13,
+   "color": [
+    255,
+    200,
+    70
+   ]
+  },
+  {
+   "type": "spot",
+   "span": [
+    15,
+    15
+   ],
+   "anchors": [
+    "gut",
+    "liver"
+   ],
+   "color": [
+    255,
+    200,
+    70
+   ],
+   "size": 42,
+   "stagger": 0.3,
+   "t0": 2.68
+  },
+  {
+   "type": "label",
+   "span": [
+    15,
+    16
+   ],
+   "anchor": "liver",
+   "text": "LIVER",
+   "dx": -330,
+   "dy": -70,
+   "size": 40
+  },
+  {
+   "type": "label",
+   "span": [
+    15,
+    16
+   ],
+   "anchor": "gut",
+   "text": "GUT",
+   "dx": -330,
+   "dy": 90,
+   "size": 40
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    15,
+    16
+   ],
+   "text": "A *20 G* PROTEIN DRINK",
+   "x": 1340,
+   "y": 230,
+   "size": 54,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    15,
+    16
+   ],
+   "text": "*~45%* KEPT BY GUT + LIVER",
+   "x": 1340,
+   "y": 390,
+   "size": 56,
+   "max_w": 900,
+   "t0": 3.45
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    15,
+    16
+   ],
+   "text": "GROEN 2015 · 12 YOUNG MEN AT REST · OVER 5 HOURS",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "stream",
+   "span": [
+    16,
+    16
+   ],
+   "path": "toheart",
+   "n": 10,
+   "period": 2.2,
+   "size": 13,
+   "color": [
+    255,
+    200,
+    70
+   ],
+   "grow": 0.3
+  },
+  {
+   "type": "stream",
+   "span": [
+    16,
+    16
+   ],
+   "path": "tolegL",
+   "n": 16,
+   "period": 3.0,
+   "size": 13,
+   "color": [
+    255,
+    200,
+    70
+   ],
+   "grow": 0.5
+  },
+  {
+   "type": "stream",
+   "span": [
+    16,
+    16
+   ],
+   "path": "tolegR",
+   "n": 16,
+   "period": 3.0,
+   "size": 13,
+   "color": [
+    255,
+    200,
+    70
+   ],
+   "grow": 0.5
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    16,
+    16
+   ],
+   "text": "*~55%* REACHED THE BLOOD",
+   "x": 1340,
+   "y": 550,
+   "size": 56,
+   "max_w": 900,
+   "t0": 0.04
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    16,
+    16
+   ],
+   "text": "*~11%* OF THE DRINK: BUILT INTO\nMUSCLE PROTEIN (ESTIMATE)",
+   "x": 1340,
+   "y": 716,
+   "size": 40,
+   "max_w": 900,
+   "t0": 2.67
+  },
+  {
+   "type": "panel",
+   "span": [
+    17,
+    17
+   ],
+   "kind": "mtor",
+   "title": "AMINO ACIDS: TWO JOBS",
+   "fade_out": 0,
+   "anchor": "vl",
+   "inputs": [
+    "tension",
+    "leucine"
+   ],
+   "t1": 2.35,
+   "on": [
+    0.35,
+    1.0
+   ],
+   "on_at": 5.18,
+   "labels": [
+    {
+     "text": "1 · *RAW MATERIAL* FOR NEW PROTEIN",
+     "x": 490,
+     "y": 95,
+     "size": 28,
+     "max_w": 800,
+     "after": 2.51
+    },
+    {
+     "text": "2 · *LEUCINE* IS ALSO A SIGNAL",
+     "x": 470,
+     "y": 590,
+     "size": 28,
+     "max_w": 800,
+     "after": 4.68
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    17,
+    17
+   ],
+   "text": "PINCKAERS 2021 · SENSOR: CELL STUDY, WOLFSON 2016",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950,
+   "t1": 2.35,
+   "fade_out": 0
+  },
+  {
+   "type": "panel",
+   "span": [
+    18,
+    18
+   ],
+   "kind": "bars",
+   "title": "RISE IN PROTEIN BUILDING",
+   "fade_in": 0,
+   "fade_out": 0,
+   "max": 330,
+   "top": 0.1,
+   "bottom": 0.84,
+   "label_size": 28,
+   "t0": 2.35,
+   "bars": [
+    {
+     "label": "AMINO ACIDS AT REST",
+     "value": 141,
+     "text": "+141%",
+     "color": [
+      255,
+      200,
+      70
+     ],
+     "at": 4.050000000000001
+    },
+    {
+     "label": "AMINO ACIDS AFTER EXERCISE",
+     "value": 291,
+     "text": "+291%",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 6.620000000000001
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    18,
+    18
+   ],
+   "text": "BIOLO 1997 · 6 UNTRAINED MEN · AMINO ACIDS BY DRIP",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950,
+   "t0": 2.35,
+   "fade_in": 0
+  },
+  {
+   "type": "panel",
+   "span": [
+    19,
+    19
+   ],
+   "kind": "balance",
+   "title": "WITH AMINO ACIDS AVAILABLE",
+   "fade_in": 0,
+   "build": 1.9,
+   "brk": 1.2,
+   "tilt_from": -0.4,
+   "tilt": 0.8,
+   "tilt_at": 1.82,
+   "state": "THE BALANCE TIPS TO *NET GAIN*",
+   "state_at": 1.15,
+   "state_size": 30,
+   "state_x": 0.4,
+   "state_w": 0.7
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    19,
+    19
+   ],
+   "text": "KUMAR 2009 (REVIEW)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    20,
+    20
+   ],
+   "strength": 0.7,
+   "dim": 0.42
+  },
+  {
+   "type": "pulse",
+   "span": [
+    21,
+    21
+   ],
+   "strength": 0.6,
+   "dim": 0.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    20,
+    20
+   ],
+   "text": "A FULL DAY LATER:",
+   "x": 1340,
+   "y": 330,
+   "size": 48,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    20,
+    20
+   ],
+   "text": "STILL *MORE RESPONSIVE*\nTO PROTEIN",
+   "x": 1340,
+   "y": 500,
+   "size": 56,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    20,
+    20
+   ],
+   "text": "BURD 2011 · 15 YOUNG MEN · TRAINED TO FAILURE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    21,
+    21
+   ],
+   "text": "“MUSCLES GROW BY\nREPAIRING *TINY TEARS*”",
+   "x": 1340,
+   "y": 430,
+   "size": 64,
+   "max_w": 900
+  },
+  {
+   "type": "panel",
+   "span": [
+    22,
+    22
+   ],
+   "kind": "sarcomere",
+   "title": "AFTER UNFAMILIAR EXERCISE",
+   "fade_out": 0,
+   "anchor": "vl",
+   "mode": "damage",
+   "at": 1.1
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    22,
+    22
+   ],
+   "text": "SCHOENFELD 2012 · DAMAS 2016: “Z-BAND STREAMING”",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    23,
+    23
+   ],
+   "kind": "weeks",
+   "title": "10 WEEKS OF TRAINING",
+   "fade_in": 0,
+   "fade_out": 0,
+   "cols": [
+    "WEEK 1",
+    "WEEK 3",
+    "WEEK 10"
+   ],
+   "delay": 2.43,
+   "stagger": 1.075,
+   "rows": [
+    {
+     "label": "MUSCLE DAMAGE",
+     "cells": [
+      [
+       "HIGHEST",
+       [
+        255,
+        110,
+        110
+       ]
+      ],
+      [
+       "LOWER",
+       [
+        255,
+        200,
+        70
+       ]
+      ],
+      [
+       "MINIMAL",
+       [
+        120,
+        255,
+        170
+       ]
+      ]
+     ]
+    },
+    {
+     "label": "BUILDING LINKED\nTO GROWTH?",
+     "cells": [
+      [
+       "NO",
+       [
+        150,
+        160,
+        180
+       ]
+      ],
+      [
+       "YES",
+       [
+        120,
+        255,
+        170
+       ]
+      ],
+      [
+       "YES",
+       [
+        120,
+        255,
+        170
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    23,
+    23
+   ],
+   "text": "DAMAS 2016 · 10 YOUNG MEN · THIGH BIOPSIES",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    24,
+    24
+   ],
+   "kind": "fiber",
+   "title": "SATELLITE CELLS ADD NUCLEI",
+   "fade_in": 0,
+   "mode": "fuse",
+   "fuse_at": 0.9,
+   "labels": [
+    {
+     "text": "MUSCLE FIBER",
+     "x": 150,
+     "y": 205,
+     "size": 26,
+     "max_w": 700
+    },
+    {
+     "text": "*SATELLITE CELLS*",
+     "x": 215,
+     "y": 585,
+     "size": 28,
+     "max_w": 400
+    },
+    {
+     "text": "ONE FUSES WITH THE FIBER:\nA *NEW NUCLEUS*",
+     "x": 570,
+     "y": 170,
+     "size": 28,
+     "max_w": 560,
+     "after": 1.7
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    24,
+    24
+   ],
+   "text": "SNIJDERS 2015 · MURACH 2021 · NOT TO SCALE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    25,
+    25
+   ],
+   "strength": 0.6,
+   "dim": 0.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    25,
+    25
+   ],
+   "text": "REPAIR: *REAL*",
+   "x": 1340,
+   "y": 290,
+   "size": 60,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    25,
+    25
+   ],
+   "text": "DAMAGE AS THE DRIVER:\n*PROBABLY NOT*",
+   "x": 1340,
+   "y": 460,
+   "size": 46,
+   "max_w": 900,
+   "t0": 1.03
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    25,
+    25
+   ],
+   "text": "DOES IT ADD ANYTHING?\n*STILL DEBATED*",
+   "x": 1340,
+   "y": 660,
+   "size": 46,
+   "max_w": 900,
+   "t0": 3.52
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    25,
+    25
+   ],
+   "text": "WACKERHAGE 2019 · DAMAS 2018 (REVIEWS)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "mover",
+   "span": [
+    26,
+    26
+   ],
+   "path": "eat",
+   "sprite": "dot",
+   "halo": 70,
+   "size": 0.9,
+   "color": [
+    255,
+    200,
+    70
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    26,
+    26
+   ],
+   "text": "HOW MUCH PROTEIN CAN A MUSCLE\nUSE FROM *ONE MEAL?*",
+   "x": 1340,
+   "y": 430,
+   "size": 42,
+   "max_w": 940
+  },
+  {
+   "type": "panel",
+   "span": [
+    27,
+    27
+   ],
+   "kind": "weeks",
+   "title": "EGG PROTEIN AFTER EXERCISE",
+   "cols": [
+    "5-10 G",
+    "20 G",
+    "40 G"
+   ],
+   "ys": [
+    0.5
+   ],
+   "delay": 2.28,
+   "stagger": 1.1,
+   "rows": [
+    {
+     "label": "MUSCLE PROTEIN\nBUILDING",
+     "cells": [
+      [
+       "RISING",
+       [
+        255,
+        200,
+        70
+       ]
+      ],
+      [
+       "MAX",
+       [
+        120,
+        255,
+        170
+       ]
+      ],
+      [
+       "NO HIGHER",
+       [
+        150,
+        160,
+        180
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    27,
+    27
+   ],
+   "text": "MOORE 2009 · 6 YOUNG MEN · MEASURED OVER 4 HOURS",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    28,
+    28
+   ],
+   "text": "THE FAMOUS CEILING",
+   "x": 1340,
+   "y": 290,
+   "size": 48,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    28,
+    28
+   ],
+   "text": "*20-25 G* PER MEAL",
+   "x": 1340,
+   "y": 440,
+   "size": 88,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    28,
+    28
+   ],
+   "text": "ANYTHING MORE: *ASSUMED* TO BE BURNED",
+   "x": 1340,
+   "y": 610,
+   "size": 34,
+   "max_w": 900,
+   "t0": 2.36
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    28,
+    28
+   ],
+   "text": "THE BELIEF, AS DESCRIBED BY SCHOENFELD & ARAGON 2018",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    29,
+    29
+   ],
+   "kind": "glasses",
+   "title": "2023: THREE DRINKS, 12 HOURS",
+   "fade_out": 0,
+   "note": "MILK PROTEIN AFTER A FULL-BODY WORKOUT",
+   "stagger": 1.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    29,
+    29
+   ],
+   "text": "TROMMELEN 2023 · 36 YOUNG MEN · RANDOMIZED TRIAL",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "stream",
+   "span": [
+    30,
+    30
+   ],
+   "path": "eat",
+   "n": 14,
+   "period": 3.2,
+   "size": 13,
+   "color": [
+    255,
+    200,
+    70
+   ],
+   "grow": 0.2
+  },
+  {
+   "type": "panel",
+   "span": [
+    30,
+    30
+   ],
+   "kind": "bars",
+   "title": "100 G VS 25 G: PROTEIN BUILDING",
+   "fade_in": 0,
+   "max": 60,
+   "right": 0.5,
+   "top": 0.1,
+   "bottom": 0.84,
+   "label_size": 28,
+   "value_size": 44,
+   "title_size": 32,
+   "bars": [
+    {
+     "label": "HOURS 0-4",
+     "value": 20,
+     "text": "~20% HIGHER",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 2.79
+    },
+    {
+     "label": "HOURS 4-12",
+     "value": 40,
+     "text": "~40% HIGHER",
+     "color": [
+      120,
+      255,
+      170
+     ],
+     "at": 4.18
+    }
+   ]
+  },
+  {
+   "type": "label",
+   "span": [
+    30,
+    30
+   ],
+   "anchor": "gut",
+   "text": "100 G: STILL BEING\nABSORBED AT 12 H",
+   "dx": -330,
+   "dy": 120,
+   "size": 34,
+   "max_w": 420
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    30,
+    30
+   ],
+   "text": "TROMMELEN 2023 · 100 G GROUP VS 25 G GROUP",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    31,
+    31
+   ],
+   "text": "*ONE SESSION* · HEALTHY YOUNG MEN",
+   "x": 1340,
+   "y": 290,
+   "size": 38,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    31,
+    31
+   ],
+   "text": "“…DO NOT KNOW IF OUR OBSERVATIONS\nCAN BE EXTRAPOLATED TO OTHER\nPOPULATIONS AND/OR CONDITIONS”",
+   "x": 1340,
+   "y": 520,
+   "size": 38,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    31,
+    31
+   ],
+   "text": "THE AUTHORS' OWN WORDS · TROMMELEN 2023",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    32,
+    32
+   ],
+   "kind": "bars",
+   "title": "AMINO ACIDS BUILT INTO MUSCLE",
+   "max": 100,
+   "top": 0.08,
+   "bottom": 0.82,
+   "label_size": 26,
+   "right": 0.7,
+   "note": "THE REST CAME FROM THE DRINK: 9% AND 27%",
+   "bars": [
+    {
+     "label": "25 G DRINK: FROM THE BODY'S OWN PROTEIN",
+     "value": 91,
+     "text": "91%",
+     "color": [
+      120,
+      225,
+      255
+     ],
+     "at": 4.33
+    },
+    {
+     "label": "100 G DRINK: FROM THE BODY'S OWN PROTEIN",
+     "value": 73,
+     "text": "73%",
+     "color": [
+      120,
+      225,
+      255
+     ],
+     "at": 5.03
+    }
+   ]
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    32,
+    32
+   ],
+   "text": "TROMMELEN 2023 · OVER 12 HOURS AFTER EXERCISE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    33,
+    34
+   ],
+   "strength": 0.5,
+   "dim": 0.4
+  },
+  {
+   "type": "pulse",
+   "span": [
+    36,
+    36
+   ],
+   "strength": 0.5,
+   "dim": 0.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    33,
+    33
+   ],
+   "text": "*TIMING* OF PROTEIN\nAROUND TRAINING",
+   "x": 1340,
+   "y": 290,
+   "size": 54,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    33,
+    33
+   ],
+   "text": "*NO IMPORTANT DIFFERENCE*\nTO LEAN MASS",
+   "x": 1340,
+   "y": 500,
+   "size": 54,
+   "max_w": 900,
+   "t0": 5.32
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    33,
+    33
+   ],
+   "text": "2025: 5 STUDIES, EACH 4 WEEKS OR LONGER:\nPROTEIN BEFORE VS AFTER TRAINING\n2013: 23 STUDIES, 525 PEOPLE",
+   "x": 1340,
+   "y": 706,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    33,
+    33
+   ],
+   "text": "CASUSO 2025 · SCHOENFELD 2013 (META-ANALYSES)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    34,
+    34
+   ],
+   "text": "*49 TRIALS* · 1,863 PEOPLE",
+   "x": 1340,
+   "y": 270,
+   "size": 50,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    34,
+    34
+   ],
+   "text": "EXTRA PROTEIN, ON TOP OF TRAINING:",
+   "x": 1340,
+   "y": 420,
+   "size": 34,
+   "max_w": 900,
+   "t0": 4.12
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    34,
+    34
+   ],
+   "text": "ABOUT *+300 G* OF LEAN MASS",
+   "x": 1340,
+   "y": 560,
+   "size": 46,
+   "max_w": 900,
+   "t0": 4.12
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    34,
+    34
+   ],
+   "text": "FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)",
+   "x": 1340,
+   "y": 700,
+   "size": 28,
+   "max_w": 950,
+   "t0": 4.12
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    34,
+    34
+   ],
+   "text": "MORTON 2018 · TRIALS OF 6 WEEKS OR LONGER",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    35,
+    35
+   ],
+   "kind": "plateau",
+   "title": "WHERE THE GAIN LEVELED OFF"
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    35,
+    35
+   ],
+   "text": "MORTON 2018 · SCHEMATIC OF A RESULT, NOT ADVICE",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    36,
+    36
+   ],
+   "text": "“RESISTANCE EXERCISE IS THE\n*PRIMARY DRIVER,* WITH PROTEIN\nPLAYING A *MINOR SUPPORTING ROLE*”",
+   "x": 1340,
+   "y": 450,
+   "size": 42,
+   "max_w": 940
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    36,
+    36
+   ],
+   "text": "GREYVENSTEIN ET AL. · PHYSIOLOGY 2026 (REVIEW)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "panel",
+   "span": [
+    37,
+    37
+   ],
+   "kind": "range",
+   "title": "SAME PROGRAM, DIFFERENT GAINS",
+   "anchor": "armL",
+   "title_size": 32,
+   "top": "CHANGE IN BICEPS SIZE AFTER 12 WEEKS",
+   "note": "585 PEOPLE · THE SAME ARM TRAINING PROGRAM"
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    37,
+    37
+   ],
+   "text": "HUBAL 2005 · 585 PEOPLE · BICEPS MEASURED BY MRI",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    38,
+    40
+   ],
+   "strength": 0.55,
+   "dim": 0.42
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    38,
+    40
+   ],
+   "text": "STILL *UNKNOWN*",
+   "x": 1340,
+   "y": 250,
+   "size": 84,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    39,
+    39
+   ],
+   "text": "EARLY SPIKES IN PROTEIN BUILDING\n*DID NOT PREDICT* LATER GROWTH",
+   "x": 1340,
+   "y": 490,
+   "size": 42,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    39,
+    39
+   ],
+   "text": "DAMAS 2015 · DAMAS 2018 (REVIEWS)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    40,
+    40
+   ],
+   "text": "“WE ARE *FAR FROM UNDERSTANDING*\nEXACTLY HOW MUSCLE HYPERTROPHY\nDEVELOPS”",
+   "x": 1340,
+   "y": 520,
+   "size": 38,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    40,
+    40
+   ],
+   "text": "HYPERTROPHY = MUSCLE GROWTH · 2026 REVIEW: PRECISE\nMECHANISMS “REMAIN INCOMPLETELY UNDERSTOOD”",
+   "x": 1340,
+   "y": 706,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    40,
+    40
+   ],
+   "text": "DAMAS ET AL. 2018 · GREYVENSTEIN ET AL. 2026 (REVIEWS)",
+   "x": 1340,
+   "y": 862,
+   "size": 26,
+   "max_w": 950
+  },
+  {
+   "type": "pulse",
+   "span": [
+    41,
+    41
+   ],
+   "strength": 0.6,
+   "dim": 0.4
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    41,
+    41
+   ],
+   "text": "THE WORKOUT: *THE SIGNAL*",
+   "x": 1340,
+   "y": 300,
+   "size": 46,
+   "max_w": 900
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    41,
+    41
+   ],
+   "text": "THE BUILDING: *A DAY OR TWO*",
+   "x": 1340,
+   "y": 450,
+   "size": 46,
+   "max_w": 900,
+   "t0": 1.39
+  },
+  {
+   "type": "bigtext",
+   "span": [
+    41,
+    41
+   ],
+   "text": "FOOD PROTEIN: *RAW MATERIAL*",
+   "x": 1340,
+   "y": 600,
+   "size": 46,
+   "max_w": 900,
+   "t0": 3.3
+  },
+  {
+   "type": "endcard",
+   "span": [
+    42,
+    42
+   ],
+   "text": "WHICH HAD YOU HEARD BEFORE?\n*TINY TEARS* OR THE *PROTEIN LIMIT*",
+   "size": 66,
+   "max_w": 1500,
+   "y": 450
+  },
+  {
+   "type": "endcard",
+   "span": [
+    43,
+    43
+   ],
+   "text": "TELL US IN THE COMMENTS\n*SUBSCRIBE* TO BODYSCOPE",
+   "size": 76,
+   "max_w": 1400,
+   "y": 450,
+   "credit": "3D models: Z-Anatomy (CC BY-SA 4.0), based on BodyParts3D"
+  },
+  {
+   "type": "chapter",
+   "span": [
+    4,
+    7
+   ],
+   "text": "HOUR 0 · THE WORKOUT",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    8,
+    10
+   ],
+   "text": "HOURS 1-3 · THE SWITCH",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    11,
+    12
+   ],
+   "text": "HOURS 3-48 · THE BUILD",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    13,
+    16
+   ],
+   "text": "THE MEAL · WHERE PROTEIN GOES",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    17,
+    19
+   ],
+   "text": "THE MEAL · WHERE PROTEIN GOES",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    20,
+    20
+   ],
+   "text": "24 HOURS LATER",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    21,
+    21
+   ],
+   "text": "MYTH CHECK · TINY TEARS",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    22,
+    24
+   ],
+   "text": "MYTH CHECK · TINY TEARS",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    25,
+    25
+   ],
+   "text": "MYTH CHECK · TINY TEARS",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    26,
+    32
+   ],
+   "text": "THE DEBATE · PROTEIN PER MEAL",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    33,
+    37
+   ],
+   "text": "MONTHS LATER · WHAT ADDS UP",
+   "size": 32
+  },
+  {
+   "type": "chapter",
+   "span": [
+    38,
+    40
+   ],
+   "text": "WHAT WE STILL DON'T KNOW",
+   "size": 32
+  }
+ ],
+ "calc": [
+  {
+   "id": "resting_leg_rounding",
+   "what": "1.45 %/day (Wilkinson 2014, non-exercised leg, days 0-2) is said as 'about one and a half percent': the gap",
+   "expr": "1.5 - 1.45",
+   "between": [
+    0.04,
+    0.06
+   ]
+  },
+  {
+   "id": "blood_share",
+   "what": "100 - 44.7 % kept by gut and liver = share that reached the blood (Groen 2015 gives 55.3)",
+   "expr": "100 - 44.7",
+   "between": [
+    55.29,
+    55.31
+   ]
+  },
+  {
+   "id": "gut_liver_rounding",
+   "what": "44.7 % (Groen 2015) is said as 'about forty-five percent': the gap",
+   "expr": "45 - 44.7",
+   "between": [
+    0.29,
+    0.31
+   ]
+  },
+  {
+   "id": "muscle_grams",
+   "what": "~11 % of a 20 g drink in grams (Groen 2015 gives 2.2 +/- 0.3 g)",
+   "expr": "0.11 * 20",
+   "between": [
+    2.19,
+    2.21
+   ]
+  },
+  {
+   "id": "muscle_share_of_blood",
+   "what": "11 % built into muscle out of the 55.3 % that reached the blood, in % (the abstract says 'about 20%' is taken up by muscle)",
+   "expr": "11 / 55.3 * 100",
+   "between": [
+    19,
+    21
+   ]
+  },
+  {
+   "id": "two_days",
+   "what": "48 hours in days ('after two days')",
+   "expr": "48 / 24",
+   "equals": 2
+  },
+  {
+   "id": "own_supply_25",
+   "what": "100 - 9 % from the drink = share from the body's own protein, 25 g group (Trommelen 2023 gives 91)",
+   "expr": "100 - 9",
+   "equals": 91
+  },
+  {
+   "id": "own_supply_100",
+   "what": "100 - 27 % from the drink = share from the body's own protein, 100 g group (Trommelen 2023 gives 73)",
+   "expr": "100 - 27",
+   "equals": 73
+  },
+  {
+   "id": "lean_mass_grams",
+   "what": "0.30 kg fat-free mass (Morton 2018) in grams, said as 'about three hundred grams'",
+   "expr": "0.30 * 1000",
+   "between": [
+    299.9,
+    300.1
+   ]
+  },
+  {
+   "id": "plateau_rounding",
+   "what": "1.62 g/kg/day (Morton 2018) is said as 'about one point six': the gap",
+   "expr": "1.62 - 1.6",
+   "between": [
+    0.01,
+    0.03
+   ]
+  },
+  {
+   "id": "biolo_rest_rounding",
+   "what": "141 % (Biolo 1997, at rest) is said as 'about one hundred forty percent'; the bar shows +141%: the gap",
+   "expr": "141 - 140",
+   "equals": 1
+  },
+  {
+   "id": "biolo_ex_rounding",
+   "what": "291 % (Biolo 1997, after exercise) is said as 'about two hundred ninety percent'; the bar shows +291%: the gap",
+   "expr": "291 - 290",
+   "equals": 1
+  },
+  {
+   "id": "trial_size",
+   "what": "1,863 people in 49 trials (Morton 2018): average trial size, sanity check only",
+   "expr": "1863 // 49",
+   "equals": 38
+  }
+ ],
+ "voice_lex": {
+  "tears": "tares",
+  "mTOR": "em-tor",
+  "ribosomes": "rybosomes",
+  "nuclei": "nucleye"
+ },
+ "cap_map": {
+  "8": "eight",
+  "6": "six",
+  "3": "three",
+  "5": "five",
+  "15": "fifteen",
+  "36": "thirty-six",
+  "40": "forty",
+  "20": "twenty",
+  "25": "twenty-five",
+  "49": "forty-nine",
+  "59": "fifty-nine",
+  "300": "three hundred",
+  "585": "five hundred eighty-five",
+  "1,863": "one thousand eight hundred sixty-three",
+  "1.5%": "one and a half percent",
+  "112%": "one hundred twelve percent",
+  "65%": "sixty-five percent",
+  "34%": "thirty-four percent",
+  "45%": "forty-five percent",
+  "11%": "eleven percent",
+  "140%": "one hundred forty percent",
+  "290%": "two hundred ninety percent",
+  "1.6": "one point six",
+  "20-gram": "twenty-gram",
+  "100-gram": "hundred-gram",
+  "2009": "two thousand nine",
+  "2023": "twenty twenty-three",
+  "2026": "twenty twenty-six",
+  "2018": "twenty eighteen"
+ },
+ "facts": [
+  {
+   "claim": "Body tissues, muscle included, are constantly broken down and rebuilt (h1).",
+   "source": "Trommelen et al., Proc Nutr Soc 2021 (PubMed 33487181)",
+   "url": "https://doi.org/10.1017/S0029665120008034",
+   "quote": "All human tissues are in a constant state of remodelling, regulated by the balance between tissue protein synthesis and breakdown rates."
+  },
+  {
+   "claim": "Eight young men; resting (non-exercised) thigh muscle built about 1.5% of its myofibrillar (contractile) protein per day (h2).",
+   "source": "Wilkinson et al., Am J Physiol Endocrinol Metab 2014 (PubMed 24381002)",
+   "url": "https://doi.org/10.1152/ajpendo.00650.2013",
+   "quote": "In the nonexercised leg, MyoPS was 1.45 ± 0.10, 1.47 ± 0.06, and 1.35 ± 0.07%/day at 0-2, 0-4, and 0-8 days, respectively (~0.05-0.06%/h)."
+  },
+  {
+   "claim": "Who was tested in that study, and where the muscle samples came from (h2, d1).",
+   "source": "Wilkinson et al., Am J Physiol Endocrinol Metab 2014 (PubMed 24381002)",
+   "url": "https://doi.org/10.1152/ajpendo.00650.2013",
+   "quote": "Eight men (22 ± 3.5 yr) undertook one-legged resistance exercise over an 8-day period (4 × 8-10 repetitions, 80% 1RM every 2nd day, to yield \"nonexercised\" vs. \"exercise\" leg comparisons), with vastus lateralis biopsies taken bilaterally at 0, 2, 4, and 8 days."
+  },
+  {
+   "claim": "Net muscle protein balance stays raised for up to two days after one workout (h3).",
+   "source": "Phillips et al., Am J Physiol 1997 (PubMed 9252485)",
+   "url": "https://doi.org/10.1152/ajpendo.1997.273.1.E99",
+   "quote": "We conclude that exercise resulted in an increase in muscle net protein balance that persisted for up to 48 h after the exercise bout and was unrelated to the type of muscle contraction performed."
+  },
+  {
+   "claim": "Sarcomeres: repeating arrays of actin and myosin filaments that power contraction (d2).",
+   "source": "Sweeney & Hammers, Cold Spring Harb Perspect Biol 2018 (PubMed 29419405)",
+   "url": "https://doi.org/10.1101/cshperspect.a023200",
+   "quote": "Skeletal and cardiac muscles are known as striated muscles, because the filaments of actin and myosin that power their contraction are organized into repeating arrays, called sarcomeres, that have a striated microscopic appearance."
+  },
+  {
+   "claim": "During exercise itself, muscle protein synthesis appears to be depressed (d3).",
+   "source": "Kumar et al., J Appl Physiol 2009 (PubMed 19164770)",
+   "url": "https://doi.org/10.1152/japplphysiol.91481.2008",
+   "quote": "Exercise of both the resistance and nonresistance types appears to depress muscle protein synthesis (MPS), whereas muscle protein breakdown (MPB) probably remains unchanged during exercise."
+  },
+  {
+   "claim": "Mechanical tension is widely seen as the primary stimulus for growth (d4).",
+   "source": "Van Every et al., J Sport Health Sci 2025 (PubMed 41276164)",
+   "url": "https://doi.org/10.1016/j.jshs.2025.101104",
+   "quote": "Mechanical tension is widely recognized as the primary stimulus underlying the molecular mechanisms that influence muscle hypertrophy induced by resistance training."
+  },
+  {
+   "claim": "The sensor that detects the mechanical signal is not fully characterised (d4).",
+   "source": "Wackerhage et al., J Appl Physiol 2019 (PubMed 30335577)",
+   "url": "https://doi.org/10.1152/japplphysiol.00685.2018",
+   "quote": "Mechanical signals are the prime hypertrophy stimuli candidates, and a filamin-C-BAG3-dependent regulation of mTORC1, Hippo, and autophagy signaling is a plausible albeit still incompletely characterized hypertrophy sensor."
+  },
+  {
+   "claim": "mTORC1 signalling and muscle protein synthesis are stimulated together after contraction in humans (f1).",
+   "source": "Drummond et al., J Physiol 2009 (PubMed 19188252)",
+   "url": "https://doi.org/10.1113/jphysiol.2008.163816",
+   "quote": "Muscle protein synthesis and mTORC1 signalling are concurrently stimulated following muscle contraction in humans."
+  },
+  {
+   "claim": "A drug that inhibits mTORC1 (rapamycin), given before the contractions, blocked the early rise in muscle protein synthesis (f2).",
+   "source": "Drummond et al., J Physiol 2009 (PubMed 19188252)",
+   "url": "https://doi.org/10.1113/jphysiol.2008.163816",
+   "quote": "Here we show that rapamycin treatment blocks the early (1-2 h) acute contraction-induced increase ( approximately 40%) in human muscle protein synthesis."
+  },
+  {
+   "claim": "Ribosomes are the machines that make protein (f3).",
+   "source": "Figueiredo & McCarthy, Physiology 2019 (PubMed 30540235)",
+   "url": "https://doi.org/10.1152/physiol.00034.2018",
+   "quote": "The ribosome is the enzymatic macromolecular machine responsible for protein synthesis."
+  },
+  {
+   "claim": "Eight untrained volunteers, not fed: muscle protein synthesis +112% at 3 h, +65% at 24 h, +34% at 48 h (f4).",
+   "source": "Phillips et al., Am J Physiol 1997 (PubMed 9252485)",
+   "url": "https://doi.org/10.1152/ajpendo.1997.273.1.E99",
+   "quote": "Exercise resulted in significant increases above rest in muscle FSR at all times: 3 h = 112%, 24 h = 65%, 48 h = 34% (P < 0.01)."
+  },
+  {
+   "claim": "Who was tested, and that they were fasted (f4, f5).",
+   "source": "Phillips et al., Am J Physiol 1997 (PubMed 9252485)",
+   "url": "https://doi.org/10.1152/ajpendo.1997.273.1.E99",
+   "quote": "Subjects were eight untrained volunteers (4 males, 4 females). ... Subjects were studied in the fasted state on four occasions: at rest and 3, 24, and 48 h after a resistance exercise bout."
+  },
+  {
+   "claim": "Breakdown rose too, and net balance stayed negative at every time point (f5).",
+   "source": "Phillips et al., Am J Physiol 1997 (PubMed 9252485)",
+   "url": "https://doi.org/10.1152/ajpendo.1997.273.1.E99",
+   "quote": "Muscle net balance was significantly increased after exercise at all time points [(in %/h) rest = -0.0573 +/- 0.003 (SE), 3 h = -0.0298 +/- 0.003, 24 h = -0.0413 +/- 0.004, and 48 h = -0.0440 +/- 0.005], and was significantly different from zero at all time points (P < 0.05)."
+  },
+  {
+   "claim": "Protein is digested in the stomach and small intestine (the source also lists the mouth) (m2).",
+   "source": "Pinckaers et al., Sports Med 2021 (PubMed 34515966, full text PMC8566416)",
+   "url": "https://doi.org/10.1007/s40279-021-01540-8",
+   "quote": "Protein digestion occurs in the mouth, stomach, and small intestine, where protein undergoes mechanical and chemical breakdown into smaller constituents [40]."
+  },
+  {
+   "claim": "Twelve young men at rest, 20 g labelled protein: about 45% kept by the gut and liver region, 55.3% reached the circulation in 5 h (m3, m4).",
+   "source": "Groen et al., PLoS One 2015 (PubMed 26556791, full text PMC4640549)",
+   "url": "https://doi.org/10.1371/journal.pone.0141582",
+   "quote": "In this experiment, post-prandial L-[1-13C]-phenylalanine retention in the splanchnic area averaged 44.7±2.7%, with thus 55.3±2.7% of the ingested L-[1-13C]-phenylalanine appearing in the circulation during the 5 h post-prandial period."
+  },
+  {
+   "claim": "What 'splanchnic area' means here: precursors for gut and liver protein (m3).",
+   "source": "Groen et al., PLoS One 2015 (PubMed 26556791, full text PMC4640549)",
+   "url": "https://doi.org/10.1371/journal.pone.0141582",
+   "quote": "The other dietary protein derived amino acids (~45%) are retained in the splanchnic area, providing precursors for gut and liver protein synthesis to help sustain their functional mass [52]."
+  },
+  {
+   "claim": "About 11% of the drink's amino acids were built into muscle protein within 5 hours (an estimate for all limb muscle) (m4).",
+   "source": "Groen et al., PLoS One 2015 (PubMed 26556791, full text PMC4640549)",
+   "url": "https://doi.org/10.1371/journal.pone.0141582",
+   "quote": "Following ingestion of 20 g casein, ~11% of the dietary protein derived amino acids (2.2±0.3 g) were incorporated in de novo muscle protein within the 5 h post-prandial period."
+  },
+  {
+   "claim": "Leucine is both a building block and a signal that activates mTORC1 (m5).",
+   "source": "Pinckaers et al., Sports Med 2021 (PubMed 34515966, full text PMC8566416)",
+   "url": "https://doi.org/10.1007/s40279-021-01540-8",
+   "quote": "Leucine is sensed by sestrin2, which promotes translocation of mammalian target of rapamycin complex 1 (mTORC1) to the lysosome membrane where it becomes activated, resulting in the activation of the downstream anabolic signalling pathways that control muscle tissue protein synthesis [59-61]."
+  },
+  {
+   "claim": "The leucine sensor was identified in cell experiments (m5, on-screen limit).",
+   "source": "Wolfson et al., Science 2016 (PubMed 26449471)",
+   "url": "https://doi.org/10.1126/science.aab2674",
+   "quote": "These results indicate that Sestrin2 is a leucine sensor for the mTORC1 pathway."
+  },
+  {
+   "claim": "Six untrained men, amino acids by drip: synthesis rose 141% at rest and 291% after exercise (m6).",
+   "source": "Biolo et al., Am J Physiol 1997 (PubMed 9252488)",
+   "url": "https://doi.org/10.1152/ajpendo.1997.273.1.E122",
+   "quote": "Increases in muscle protein synthesis were also greater after exercise than at rest (291 +/- 42% vs. 141 +/- 45%)."
+  },
+  {
+   "claim": "Net balance turns positive only when amino acid availability is raised (m7).",
+   "source": "Kumar et al., J Appl Physiol 2009 (PubMed 19164770)",
+   "url": "https://doi.org/10.1152/japplphysiol.91481.2008",
+   "quote": "Positive net balance is achieved only when amino acid availability is increased, thereby raising MPS markedly."
+  },
+  {
+   "claim": "Fifteen young men: a muscle exercised to failure was still more sensitive to protein 24 h later (n1).",
+   "source": "Burd et al., J Nutr 2011 (PubMed 21289204)",
+   "url": "https://doi.org/10.3945/jn.110.135038",
+   "quote": "Our results suggest that resistance exercise performed until failure confers a sensitizing effect on human skeletal muscle for at least 24 h that is specific to the myofibrillar protein fraction."
+  },
+  {
+   "claim": "Damage comes mainly from unaccustomed exercise and is greatest when muscles are lengthened under load (t2).",
+   "source": "Schoenfeld, J Strength Cond Res 2012 (PubMed 22344059)",
+   "url": "https://doi.org/10.1519/JSC.0b013e31824f207e",
+   "quote": "Although concentric and isometric actions contribute to EIMD, the greatest damage to muscle tissue is seen with eccentric exercise, where muscles are forcibly lengthened."
+  },
+  {
+   "claim": "Ten young men, 10 weeks: damage highest in week 1, minimal in week 10; protein synthesis correlated with growth only at weeks 3 and 10 (t3).",
+   "source": "Damas et al., J Physiol 2016 (PubMed 27219125)",
+   "url": "https://doi.org/10.1113/JP272472",
+   "quote": "Muscle damage (Z-band streaming) was the highest during post-RE recovery at T1, lower at T2 and minimal at T3. When muscle damage was the highest, so was the integrated MyoPS (at T1), but neither were related to hypertrophy; however, integrated MyoPS at T2 and T3 were correlated with hypertrophy."
+  },
+  {
+   "claim": "Satellite cells take part in repair and can fuse with fibers, adding nuclei (t4).",
+   "source": "Murach et al., FASEB J 2021 (PubMed 34480776)",
+   "url": "https://doi.org/10.1096/fj.202101096R",
+   "quote": "The fusion of satellite cells, driven by cell-autonomous and/or extrinsic factors, contributes new myonuclei to muscle fibers, associates with load-induced hypertrophy, and may support focal membrane damage repair and long-term myonuclear transcriptional output."
+  },
+  {
+   "claim": "Damage is probably not essential for growth; whether it adds anything is unclear (t5).",
+   "source": "Wackerhage et al., J Appl Physiol 2019 (PubMed 30335577)",
+   "url": "https://doi.org/10.1152/japplphysiol.00685.2018",
+   "quote": "While exercise-induced muscle damage is probably not essential for hypertrophy, it is still unclear whether and how such muscle damage could augment a hypertrophic response."
+  },
+  {
+   "claim": "2009: six young men, 0 to 40 g egg protein after leg exercise, 4 h; synthesis maximal at 20 g (p2).",
+   "source": "Moore et al., Am J Clin Nutr 2009 (PubMed 19056590)",
+   "url": "https://doi.org/10.3945/ajcn.2008.26401",
+   "quote": "MPS displayed a dose response to dietary protein ingestion and was maximally stimulated at 20 g."
+  },
+  {
+   "claim": "The 20-25 g ceiling belief, with the rest assumed to be oxidised (p3).",
+   "source": "Schoenfeld & Aragon, J Int Soc Sports Nutr 2018 (PubMed 29497353)",
+   "url": "https://doi.org/10.1186/s12970-018-0215-1",
+   "quote": "It has been proposed that muscle protein synthesis is maximized in young adults with an intake of ~ 20-25 g of a high-quality protein; anything above this amount is believed to be oxidized for energy or transaminated to form urea and other organic acids."
+  },
+  {
+   "claim": "2023: 36 young men; 0, 25 or 100 g milk protein after whole-body exercise; 100 g gave a larger and longer (>12 h) response (p4, p5).",
+   "source": "Trommelen et al., Cell Rep Med 2023 (PubMed 38118410, full text PMC10772463)",
+   "url": "https://doi.org/10.1016/j.xcrm.2023.101324",
+   "quote": "In line with this, myofibrillar protein synthesis rates were only ~20% higher during the early 0- to 4-h period but ~40% higher during the subsequent 4- to 12- h period in 100PRO when compared to 25 PRO."
+  },
+  {
+   "claim": "The larger drink took longer to digest and absorb: 53% had reached the blood by 12 h and it had not levelled off (p5).",
+   "source": "Trommelen et al., Cell Rep Med 2023 (PubMed 38118410, full text PMC10772463)",
+   "url": "https://doi.org/10.1016/j.xcrm.2023.101324",
+   "quote": "In contrast, dietary-protein-derived amino acid release into the circulation following ingestion of 100 g protein did not plateau, with 26%, 44%, and 53% of the ingested-protein-derived amino acids appearing over 4, 8, and 12 h, respectively."
+  },
+  {
+   "claim": "The authors' own limits (p6).",
+   "source": "Trommelen et al., Cell Rep Med 2023 (PubMed 38118410, full text PMC10772463)",
+   "url": "https://doi.org/10.1016/j.xcrm.2023.101324",
+   "quote": "A final consideration is that we investigated healthy, young men following a bout of whole-body resistance exercise and do not know if our observations can be extrapolated to other populations and/or conditions."
+  },
+  {
+   "claim": "Most amino acids built into muscle came from the body's own protein: 91% (25 g) and 73% (100 g) (p7).",
+   "source": "Trommelen et al., Cell Rep Med 2023 (PubMed 38118410, full text PMC10772463)",
+   "url": "https://doi.org/10.1016/j.xcrm.2023.101324",
+   "quote": "Despite the dose-dependent increase in exogenous-protein-derived amino acid incorporation, endogenous amino acids provided a greater contribution to total amino acid incorporation in the postprandial state (91% and 73% in 25PRO and 100PRO, respectively)."
+  },
+  {
+   "claim": "2025 meta-analysis (5 studies, protein before vs after training): timing made no important difference to lean mass (o1).",
+   "source": "Casuso & Goossens, Nutrients 2025 (PubMed 40647175)",
+   "url": "https://doi.org/10.3390/nu17132070",
+   "quote": "Protein timing does not importantly modify exercise-induced changes in lean body mass."
+  },
+  {
+   "claim": "2013 meta-analysis (23 studies in the hypertrophy analysis): no significant timing effect in the full model (o1).",
+   "source": "Schoenfeld, Aragon & Krieger, J Int Soc Sports Nutr 2013 (PubMed 24299050)",
+   "url": "https://doi.org/10.1186/1550-2783-10-53",
+   "quote": "In the full meta-regression model controlling for all covariates, however, no significant differences were found between treatment and control for strength or hypertrophy."
+  },
+  {
+   "claim": "49 trials, 1,863 people: protein supplementation added 0.30 kg of fat-free mass during training (o2).",
+   "source": "Morton et al., Br J Sports Med 2018 (PubMed 28698222)",
+   "url": "https://doi.org/10.1136/bjsports-2017-097608",
+   "quote": "Data from 49 studies with 1863 participants showed that dietary protein supplementation significantly (all p<0.05) increased changes (means (95% CI)) in: strength-one-repetition-maximum (2.49 kg (0.64, 4.33)), FFM (0.30 kg (0.09, 0.52)) and muscle size-muscle fibre cross-sectional area (CSA; 310 µm^2^ (51, 570)) and mid-femur CSA (7.2 mm^2^ (0.20, 14.30)) during periods of prolonged RET."
+  },
+  {
+   "claim": "No further gain beyond a total of about 1.6 g of protein per kg per day (o3).",
+   "source": "Morton et al., Br J Sports Med 2018 (PubMed 28698222)",
+   "url": "https://doi.org/10.1136/bjsports-2017-097608",
+   "quote": "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM."
+  },
+  {
+   "claim": "2026 review: exercise is the primary driver, protein a minor supporting role (o4, quoted on screen).",
+   "source": "Greyvenstein, Newbold & Phillips, Physiology 2026 (PubMed 41324917)",
+   "url": "https://doi.org/10.1152/physiol.00034.2025",
+   "quote": "External variables, such as resistance exercise and dietary protein, influence hypertrophy; however, resistance exercise is the primary driver, with protein playing a minor supporting role."
+  },
+  {
+   "claim": "585 people, 12 weeks of arm training: biceps size changed by -2% to +59% (o5).",
+   "source": "Hubal et al., Med Sci Sports Exerc 2005 (PubMed 15947721)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15947721/",
+   "quote": "Size changes ranged from -2 to +59% (-0.4 to +13.6 cm), 1RM strength gains ranged from 0 to +250% (0 to +10.2 kg), and MVC changes ranged from -32 to +149% (-15.9 to +52.6 kg)."
+  },
+  {
+   "claim": "Early rises in protein synthesis do not correlate with later growth (u3).",
+   "source": "Damas et al., Sports Med 2015 (PubMed 25739559)",
+   "url": "https://doi.org/10.1007/s40279-015-0320-0",
+   "quote": "the initial responses of MPS to RE and nutrition are not correlated with subsequent hypertrophy."
+  },
+  {
+   "claim": "How growth develops is still not understood (u4, quoted on screen).",
+   "source": "Damas, Libardi & Ugrinowitsch, Eur J Appl Physiol 2018 (PubMed 29282529)",
+   "url": "https://doi.org/10.1007/s00421-017-3792-9",
+   "quote": "Despite substantial advances, we are far from understanding exactly how muscle hypertrophy develops during RT."
+  }
+ ],
+ "thumbnail": {
+  "shot": "thigh",
+  "zoom": 1.7,
+  "center": [
+   0.465,
+   0.75
+  ],
+  "text": "TINY\nTEARS?\n*NOT*\n*QUITE*",
+  "text_y": 540,
+  "text_x": 1430,
+  "text_w": 980,
+  "size": 190,
+  "band": false
+ },
+ "metadata": {
+  "youtube_title": "How Do Muscles Grow After a Workout? 💪 Hour by Hour, and Where the Protein Really Goes",
+  "description": "How do muscles grow after a workout? Here is what happens inside them hour by hour, and where the protein you eat goes, on real 3D anatomy plus labeled illustrations. Every number comes from a study, and the screen says who was tested.\n\nMuscle protein is always being broken down and rebuilt: in one study of 8 young men, about 1.5% of a resting thigh muscle's contractile protein was newly built per day. A workout does not add muscle on the spot. Tension is widely seen as the main signal, protein building stays raised for a day or two, and without food the balance stays negative. From a 20 g protein drink, the gut and liver kept about 45%, and an estimated 11% was built into muscle within 5 hours.\n\nWhere scientists disagree: \"tiny tears\" (the damage is real, but probably not what drives growth), the 20-25 g per-meal ceiling (a 2023 trial in 36 young men found a larger, longer response to 100 g after one session), and how much timing matters. This video reports what studies measured. It does not recommend any amount of protein or exercise.\n\n0:00 Your muscles rebuild every day\n0:25 Hour 0: the workout\n0:49 Hours 1-48: the switch and the build\n1:26 The meal: where the protein goes\n2:24 Myth check: tiny tears\n2:56 The debate: how much protein per meal?\n3:49 Months later: what adds up\n4:33 What we still don't know\n\nWhich one had you heard before: tiny tears, or the 25 g limit? Tell us in the comments. 👇\n\n#howmusclesgrow #musclegrowth #protein #anatomy #humanbody #science #3danimation #bodyscope\n\nMuscles and organs are from the Z-Anatomy atlas. Sarcomeres, ribosomes, signals, cells and charts are drawn illustrations, marked on screen, and are not to scale.\n\nSources: found and read through PubMed.\n• Wilkinson et al., Am J Physiol Endocrinol Metab 2014: https://doi.org/10.1152/ajpendo.00650.2013\n• Trommelen et al., Proc Nutr Soc 2021: https://doi.org/10.1017/S0029665120008034\n• Phillips et al., Am J Physiol 1997: https://doi.org/10.1152/ajpendo.1997.273.1.E99\n• Kumar et al., J Appl Physiol 2009: https://doi.org/10.1152/japplphysiol.91481.2008\n• Sweeney & Hammers, Cold Spring Harb Perspect Biol 2018: https://doi.org/10.1101/cshperspect.a023200\n• Van Every et al., J Sport Health Sci 2025: https://doi.org/10.1016/j.jshs.2025.101104\n• Wackerhage et al., J Appl Physiol 2019: https://doi.org/10.1152/japplphysiol.00685.2018\n• Drummond et al., J Physiol 2009: https://doi.org/10.1113/jphysiol.2008.163816\n• Figueiredo & McCarthy, Physiology 2019: https://doi.org/10.1152/physiol.00034.2018\n• Pinckaers et al., Sports Med 2021: https://doi.org/10.1007/s40279-021-01540-8\n• Groen et al., PLoS One 2015: https://doi.org/10.1371/journal.pone.0141582\n• Wolfson et al., Science 2016: https://doi.org/10.1126/science.aab2674\n• Biolo et al., Am J Physiol 1997: https://doi.org/10.1152/ajpendo.1997.273.1.E122\n• Burd et al., J Nutr 2011: https://doi.org/10.3945/jn.110.135038\n• Schoenfeld, J Strength Cond Res 2012: https://doi.org/10.1519/JSC.0b013e31824f207e\n• Damas et al., J Physiol 2016: https://doi.org/10.1113/JP272472\n• Snijders et al., Front Physiol 2015: https://doi.org/10.3389/fphys.2015.00283\n• Murach et al., FASEB J 2021: https://doi.org/10.1096/fj.202101096R\n• Damas, Libardi & Ugrinowitsch, Eur J Appl Physiol 2018: https://doi.org/10.1007/s00421-017-3792-9\n• Moore et al., Am J Clin Nutr 2009: https://doi.org/10.3945/ajcn.2008.26401\n• Schoenfeld & Aragon, J Int Soc Sports Nutr 2018: https://doi.org/10.1186/s12970-018-0215-1\n• Trommelen et al., Cell Rep Med 2023: https://doi.org/10.1016/j.xcrm.2023.101324\n• Schoenfeld, Aragon & Krieger, J Int Soc Sports Nutr 2013: https://doi.org/10.1186/1550-2783-10-53\n• Casuso & Goossens, Nutrients 2025: https://doi.org/10.3390/nu17132070\n• Morton et al., Br J Sports Med 2018: https://doi.org/10.1136/bjsports-2017-097608\n• Greyvenstein, Newbold & Phillips, Physiology 2026: https://doi.org/10.1152/physiol.00034.2025\n• Hubal et al., Med Sci Sports Exerc 2005: https://pubmed.ncbi.nlm.nih.gov/15947721/\n• Damas et al., Sports Med 2015: https://doi.org/10.1007/s40279-015-0320-0\n\n3D models: Z-Anatomy, the libre 3D atlas of anatomy (CC BY-SA 4.0), based on BodyParts3D, The Database Center for Life Science (CC BY-SA 2.1 Japan). This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "hashtags": [
+   "#howmusclesgrow",
+   "#musclegrowth",
+   "#protein",
+   "#anatomy",
+   "#humanbody",
+   "#science",
+   "#3danimation",
+   "#bodyscope"
+  ],
+  "youtube_tags": [
+   "how muscles grow",
+   "how do muscles grow",
+   "what happens to muscles after a workout",
+   "muscle growth explained",
+   "muscle protein synthesis",
+   "protein after workout",
+   "how much protein per meal",
+   "muscle recovery",
+   "tiny tears muscle myth",
+   "mTOR",
+   "satellite cells",
+   "muscle anatomy",
+   "human body",
+   "3d anatomy",
+   "bodyscope"
+  ],
+  "pinned_comment": "Which one had you heard before: “muscles grow by repairing tiny tears” or “your body can only use about 25 g of protein per meal”? 👇",
+  "tiktok_caption": "Your muscles are taking themselves apart and rebuilding right now 💪 Here is what a workout changes, hour by hour, and where the protein you eat goes.\n▶ More inside-the-body science on YouTube: search \"BodyScope\"\n#anatomy #humanbody #musclegrowth #sciencetok #learnontiktok #bodyscope\n3D models: Z-Anatomy / BodyParts3D (CC BY-SA). Cells and charts are illustrations. Sources in the YouTube description. Not medical advice."
+ }
+}
