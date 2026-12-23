@@ -5,7 +5,8 @@ muscles when you work and then they rebiuld using protien" (spelled "rebuild" an
 
 Based on articles retrieved from PubMed: every paper below was opened in this run through the PubMed connector
 (the paper's own abstract; the full text from PubMed Central for Trommelen 2023, Groen 2015, Pinckaers 2021 and the
-2020 correction to Morton 2018). Each source carries its DOI link (one paper, Hubal 2005, has no DOI in its PubMed
+2020 correction to Morton 2018; after the independent fact-check also the full text of Morton 2018 and of
+Schoenfeld 2013). Each source carries its DOI link (one paper, Hubal 2005, has no DOI in its PubMed
 record and is linked by its PubMed page). Quotes are verbatim. The quotes taken from the three saved full texts were
 matched against those files in code (last section); the abstract quotes were copied from the connector's output while
 it was open, and the abstracts of Damas 2016, Casuso 2025, Drummond 2009 and Hubal 2005 were fetched a second time
@@ -289,21 +290,30 @@ signal), mTORC1 (the switch), ribosomes (the builders), amino acids (material an
 - "While upper and lower limbs strength may respond differently, more investigation is needed to reach a more robust conclusion."
 => Used for: 2025 meta-analysis (5 studies, protein before vs after training): timing made no important difference to lean mass (o1).
 
-**Schoenfeld BJ, Aragon AA, Krieger JW. The effect of protein timing on muscle strength and hypertrophy: a meta-analysis. J Int Soc Sports Nutr. 2013;10(1):53.** PMID 24299050. https://doi.org/10.1186/1550-2783-10-53 (abstract read through the PubMed connector)
+**Schoenfeld BJ, Aragon AA, Krieger JW. The effect of protein timing on muscle strength and hypertrophy: a meta-analysis. J Int Soc Sports Nutr. 2013;10(1):53.** PMID 24299050. https://doi.org/10.1186/1550-2783-10-53 (abstract read through the PubMed connector; after the independent fact-check also the full text, PMC3879660)
 - "The hypertrophy analysis comprised 525 subjects and 132 ESs, nested with 47 treatment or control groups and 23 studies."
 - "In the full meta-regression model controlling for all covariates, however, no significant differences were found between treatment and control for strength or hypertrophy."
 - "With respect to hypertrophy, total protein intake was the strongest predictor of ES magnitude."
 - "These results refute the commonly held belief that the timing of protein intake in and around a training session is critical to muscular adaptations and indicate that consuming adequate protein in combination with resistance exercise is the key factor for maximizing muscle protein accretion."
+- Full text, results (basic model): "For hypertrophy, the mean ES was significantly greater in the treatment compared to the control (difference = 0.24 ± 0.10; CI: 0.04, 0.44; P = 0.02)."
+- Full text, results: "To confirm that total protein intake was mediator variable in the relationship between protein timing and hypertrophy, a model with only total protein intake as a covariate was created. The difference between treatment and control was not significant (difference = 0.14 ± 0.11; CI: -0.07, 0.35,; P = 0.19)."
+- Full text, discussion: "However, an expanded regression analysis found that any positive effects associated with protein timing on muscle protein accretion disappeared after controlling for covariates."
 => Used for: 2013 meta-analysis (23 studies in the hypertrophy analysis): no significant timing effect in the full model (o1).
+=> On screen since the fact-check (o1): "2013: 23 STUDIES, 525 PEOPLE: NO SIGNIFICANT EFFECT ONCE TOTAL PROTEIN WAS ACCOUNTED FOR". The simple pooled model did find a small effect (first full-text quote); it was no longer significant with total protein intake as the covariate (second quote).
 
-**Morton RW, Murphy KT, McKellar SR, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2018;52(6):376-384. (Correction: Br J Sports Med 2020;54(19):e7.)** PMID 28698222. https://doi.org/10.1136/bjsports-2017-097608 (abstract read through the PubMed connector)
+**Morton RW, Murphy KT, McKellar SR, et al. A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2018;52(6):376-384. (Correction: Br J Sports Med 2020;54(19):e7.)** PMID 28698222. https://doi.org/10.1136/bjsports-2017-097608 (abstract read through the PubMed connector; after the independent fact-check also the full text, PMC5867436)
 - "Only randomised controlled trials with RET ≥6 weeks in duration and dietary protein supplementation."
 - "Data from 49 studies with 1863 participants showed that dietary protein supplementation significantly (all p<0.05) increased changes (means (95% CI)) in: strength-one-repetition-maximum (2.49 kg (0.64, 4.33)), FFM (0.30 kg (0.09, 0.52)) and muscle size-muscle fibre cross-sectional area (CSA; 310 µm^2^ (51, 570)) and mid-femur CSA (7.2 mm^2^ (0.20, 14.30)) during periods of prolonged RET."
 - "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM."
 - "Dietary protein supplementation significantly enhanced changes in muscle strength and size during prolonged RET in healthy adults."
 - "With protein supplementation, protein intakes at amounts greater than ~1.6 g/kg/day do not further contribute RET-induced gains in FFM."
 => Used for: 49 trials, 1,863 people: protein supplementation added 0.30 kg of fat-free mass during training (o2). | No further gain beyond a total of about 1.6 g of protein per kg per day (o3).
+- Full text, table 1 (the table row, written out): "Table 1 Meta-regression output. Model: No covariates. 1RM (kg): N 28, Coeff. (95% CI) 2.49 (0.64 to 4.33). Fat-free mass (kg): N 27, Coeff. (95% CI) 0.30 (0.09 to 0.52)". N counts studies: for the training-status row the table has N 26 and the text has "training status (26 studies, 1089 participants, p=0.03)".
+- Full text, results: "In particular, four studies were removed from 1RM,[17 26 32 50] four from TBM,[17 18 63 64] three from FM,[17 18 63] five from FFM,[17 18 24 63 64] three from MVC[25 26 50] and one from fibre CSA.[50]"
+- Full text, results (break point analysis): "Biphasic regression (42 study arms, 723 participants) explained more variation than a linear regression between the change in FFM and daily protein intake (break point=1.62 (1.03, 2.20) g/kg/day, slope=1.75, R^2^=0.19, df=36) and is presented as a segmental regression despite not being statistically significant (p=0.079;figure 5)"
+- Full text, figure 5: "Each circle represents a single group from a study. Dashed arrow indicates the break point=1.62 g protein/kg/day, p=0.079. Solid arrow indicates 95% CI, (1.03 to 2.20)."
 => Trials of 6 weeks or longer (on screen). The 2020 correction (full text read) adds a competing-interest statement only; the numbers are unchanged.
+=> On screen since the fact-check (o2): "POOLED FROM 27 OF THE TRIALS" under the +0.30 kg line. (o3): "~1.6 (95% CI 1.03 TO 2.20)" on the chart and "MORTON 2018 · 42 STUDY GROUPS, 723 PEOPLE · NOT ADVICE" under it ("study arms" in the paper; one arm is one group of a study).
 
 **Correction: A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults. Br J Sports Med. 2020;54(19):e7.** PMID 32943392. https://doi.org/10.1136/bjsports-2017-097608corr1 (abstract and full text (PubMed Central PMC7513243) read through the PubMed connector)
 - (full text) "Brad Schoenfeld declares that he served on the advisory board for Dymatize Nutrition, a manufacturer of sports supplements, at the time this paper was being written."
@@ -452,12 +462,21 @@ signal), mTORC1 (the switch), ribosomes (the builders), amino acids (material an
 - 2013 meta-analysis (23 studies in the hypertrophy analysis): no significant timing effect in the full model (o1).
   Source: Schoenfeld, Aragon & Krieger, J Int Soc Sports Nutr 2013 (PubMed 24299050) - https://doi.org/10.1186/1550-2783-10-53
   Quote: "In the full meta-regression model controlling for all covariates, however, no significant differences were found between treatment and control for strength or hypertrophy."
+- 2013 meta-analysis, on screen (o1): 23 studies, 525 people in the hypertrophy analysis; with total protein intake as the only covariate, the timing effect was not significant (full text).
+  Source: Schoenfeld, Aragon & Krieger, J Int Soc Sports Nutr 2013 (PubMed 24299050) - https://doi.org/10.1186/1550-2783-10-53
+  Quote: "To confirm that total protein intake was mediator variable in the relationship between protein timing and hypertrophy, a model with only total protein intake as a covariate was created. The difference between treatment and control was not significant (difference = 0.14 ± 0.11; CI: -0.07, 0.35,; P = 0.19)."
 - 49 trials, 1,863 people: protein supplementation added 0.30 kg of fat-free mass during training (o2).
   Source: Morton et al., Br J Sports Med 2018 (PubMed 28698222) - https://doi.org/10.1136/bjsports-2017-097608
   Quote: "Data from 49 studies with 1863 participants showed that dietary protein supplementation significantly (all p<0.05) increased changes (means (95% CI)) in: strength-one-repetition-maximum (2.49 kg (0.64, 4.33)), FFM (0.30 kg (0.09, 0.52)) and muscle size-muscle fibre cross-sectional area (CSA; 310 µm^2^ (51, 570)) and mid-femur CSA (7.2 mm^2^ (0.20, 14.30)) during periods of prolonged RET."
+- On screen (o2): the +0.30 kg of fat-free mass is pooled from 27 of the 49 trials (full text, table 1; the quote is the table row, written out).
+  Source: Morton et al., Br J Sports Med 2018 (PubMed 28698222) - https://doi.org/10.1136/bjsports-2017-097608
+  Quote: "Table 1 Meta-regression output. Model: No covariates. 1RM (kg): N 28, Coeff. (95% CI) 2.49 (0.64 to 4.33). Fat-free mass (kg): N 27, Coeff. (95% CI) 0.30 (0.09 to 0.52)"
 - No further gain beyond a total of about 1.6 g of protein per kg per day (o3).
   Source: Morton et al., Br J Sports Med 2018 (PubMed 28698222) - https://doi.org/10.1136/bjsports-2017-097608
   Quote: "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM."
+- On screen (o3): the break point comes from a separate analysis of 42 study arms with 723 people; 1.62 g/kg/day, 95% CI 1.03 to 2.20 (full text).
+  Source: Morton et al., Br J Sports Med 2018 (PubMed 28698222) - https://doi.org/10.1136/bjsports-2017-097608
+  Quote: "Biphasic regression (42 study arms, 723 participants) explained more variation than a linear regression between the change in FFM and daily protein intake (break point=1.62 (1.03, 2.20) g/kg/day, slope=1.75, R^2^=0.19, df=36) and is presented as a segmental regression despite not being statistically significant (p=0.079;figure 5)"
 - 2026 review: exercise is the primary driver, protein a minor supporting role (o4, quoted on screen).
   Source: Greyvenstein, Newbold & Phillips, Physiology 2026 (PubMed 41324917) - https://doi.org/10.1152/physiol.00034.2025
   Quote: "External variables, such as resistance exercise and dietary protein, influence hypertrophy; however, resistance exercise is the primary driver, with protein playing a minor supporting role."
@@ -493,8 +512,9 @@ signal), mTORC1 (the switch), ribosomes (the builders), amino acids (material an
 - Read as abstract only (the number is in the abstract; the methods were not read): Wilkinson 2014, Phillips 1997,
   Kumar 2009, Sweeney & Hammers 2018, Van Every 2025, Wackerhage 2019, Drummond 2009, Figueiredo & McCarthy 2019,
   Wolfson 2016, Biolo 1997, Burd 2011, Schoenfeld 2012, Damas 2016, Snijders 2015, Murach 2021, Damas 2018, Moore
-  2009, Schoenfeld & Aragon 2018, Schoenfeld 2013, Casuso 2025, Morton 2018, Greyvenstein 2026, Hubal 2005, Damas
-  2015, Trommelen 2021. Read in full: Trommelen 2023, Groen 2015, Pinckaers 2021, the Morton correction.
+  2009, Schoenfeld & Aragon 2018, Casuso 2025, Greyvenstein 2026, Hubal 2005, Damas 2015, Trommelen 2021. Read
+  in full: Trommelen 2023, Groen 2015, Pinckaers 2021, the Morton correction and, after the independent
+  fact-check, Morton 2018 and Schoenfeld 2013.
 - Different methods are compared in one timeline. Wilkinson 2014 measured contractile (myofibrillar) protein over
   days with heavy water; Phillips 1997 and Biolo 1997 measured mixed muscle protein over hours with infused
   tracers; Groen 2015 and Trommelen 2023 used labelled milk protein. The video never adds or compares these numbers
@@ -515,4 +535,18 @@ signal), mTORC1 (the switch), ribosomes (the builders), amino acids (material an
   saved full text: 9; found in the abstract instead (the abstract is not part of the saved full-text file): 0;
   found in neither: 0.
 - The other quotes come from abstracts, which the connector returns as text in the session, not as files; they
-  were copied from that text and could not be matched in code.
+  were copied from that text and could not be matched in code. The same holds for the full-text quotes from
+  Morton 2018 and Schoenfeld 2013 that were added after the independent fact-check.
+
+## After the independent fact-check (Dec 23): three on-screen texts made exact
+The narration was not changed. Both papers were opened in full for this (quotes above, section 8).
+- o1 (3:50): "2013: 23 STUDIES, 525 PEOPLE" became "2013: 23 STUDIES, 525 PEOPLE: NO SIGNIFICANT EFFECT ONCE TOTAL
+  PROTEIN WAS ACCOUNTED FOR" (Schoenfeld 2013: small effect in the simple pooled model, not significant with total
+  protein intake as the covariate, P = 0.19).
+- o2 (3:59): "POOLED FROM 27 OF THE TRIALS" was added under "FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)" (Morton
+  2018, table 1: 27 of the 49 trials are in the fat-free-mass analysis).
+- o3 (4:08): the chart's "~1.6" now carries "(95% CI 1.03 TO 2.20)" and the source strip reads "MORTON 2018 · 42
+  STUDY GROUPS, 723 PEOPLE · NOT ADVICE" (Morton 2018: the break point is a separate analysis of 42 study arms; the
+  two-segment fit is "presented as a segmental regression despite not being statistically significant", p = 0.079).
+  The spoken "about one point six" and "leveled off" follow the paper's own summary ("protein intakes at amounts
+  greater than ~1.6 g/kg/day do not further contribute RET-induced gains in FFM") and stay.

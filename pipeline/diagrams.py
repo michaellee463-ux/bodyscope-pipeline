@@ -1508,7 +1508,8 @@ def k_glasses(can, t, u, fx):
 
 def k_plateau(can, t, u, fx):
     """Schematic of a rise-then-flat result (a segmented regression): the line climbs to a knee and stays
-    level after it. Only the knee is a number from the source; the axes carry no other values."""
+    level after it. Only the knee is a number from the source; the axes carry no other values.
+    knee_note: small print right of the knee number (e.g. its 95% CI), written as text only, not drawn to scale."""
     h, w = can.shape[:2]
     x0, x1, y0, y1 = w * 0.13, w * 0.93, h * 0.76, h * 0.16
     cv2.line(can, (int(x0), int(y0)), (int(x1), int(y0)), C(WHITE, 0.8), 3, AA)
@@ -1528,7 +1529,10 @@ def k_plateau(can, t, u, fx):
         for yy in np.arange(ky, y0, 16):
             cv2.line(can, (int(kx), int(yy)), (int(kx), int(min(y0, yy + 8))), C(HUB), 3, AA)
         disc(can, kx, ky, 12, HUB)
-        _txt(can, fx.get("knee_text", "~1.6"), kx, y0 + h * 0.055, size=40, col=HUB, max_w=300, op=seg(d, 0.55, 0.7))
+        kw_, _ = _txt(can, fx.get("knee_text", "~1.6"), kx, y0 + h * 0.055, size=40, col=HUB, max_w=300, op=seg(d, 0.55, 0.7))
+        if fx.get("knee_note"):       # small print right of the knee number (e.g. its confidence interval)
+            _txt(can, fx["knee_note"], kx + kw_ / 2 - 11 + fx.get("knee_note_gap", 12), y0 + h * 0.055 + 5,
+                 size=fx.get("knee_note_size", 24), col=(235, 240, 250), max_w=440, op=seg(d, 0.55, 0.7), left=True)
         _txt(can, fx.get("flat_text", "NO FURTHER GAIN"), (kx + x1) / 2, ky - h * 0.07, size=28, col=(255, 255, 255), max_w=360,
              op=seg(d, 0.7, 0.9))
     # xlabel_x: centre of the x label (fraction of the panel width); keep its right end left of the tag

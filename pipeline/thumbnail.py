@@ -23,6 +23,7 @@ def main_long(ep, spec):
     """Long-form thumbnail: 1280x720 JPEG. Drawn at 1920x1080 (the video frame), then resized.
     spec["thumbnail"]: shot, zoom, center, mark (anchor for a red glow), text (*word* = accent), text_y,
     text_x, text_w, band (False = no dark band), shade [x0, x1] (dark strip behind a stacked text block),
+    erase [[x0, y0, x1, y1], ...] (1920x1080 frame pixels filled in from the background around them),
     inset {kind, p, x, y, r} = a round magnifier with a drawn diagram (pipeline/diagrams.py), tag."""
     import compose
     import diagrams
@@ -40,6 +41,10 @@ def main_long(ep, spec):
     frame = cv2.warpAffine(base, np.float32([[s, 0, -x0 * s], [0, s, -y0 * s]]), (W, H),
                            flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
     frame = cv2.convertScaleAbs(frame, alpha=1.15, beta=4)
+    for ex0, ey0, ex1, ey1 in th.get("erase", []):   # frame pixels: paint out a stray model piece cut off by the crop
+        m = np.zeros(frame.shape[:2], np.uint8)
+        m[max(0, ey0):ey1, max(0, ex0):ex1] = 255
+        frame = cv2.inpaint(frame, m, 5, cv2.INPAINT_TELEA)
     mx = my = None
     if th.get("mark"):
         ax, ay = meta["anchors"][th["mark"]]

@@ -506,7 +506,7 @@ Word times (start-end, s): Over 229.74-230.02 · months, 230.02-230.36 · pooled
 Cut-off check: last word "mass." ends about 238.381 s, clip ends 238.434 s; tail level -42.1 dB under the clip's loudest 50 ms; captions match the spoken words: True.
 On screen during this sentence (besides the captions and the BODYSCOPE watermark):
   - NEW  3:49.83-3:58.40 (8.6 s) text: TIMING OF PROTEIN / AROUND TRAINING
-  - NEW  3:49.83-3:58.40 (8.6 s) text: 2025: 5 STUDIES, EACH 4 WEEKS OR LONGER: / PROTEIN BEFORE VS AFTER TRAINING / 2013: 23 STUDIES, 525 PEOPLE
+  - NEW  3:49.83-3:58.40 (8.6 s) text: 2025: 5 STUDIES, EACH 4 WEEKS OR LONGER: / PROTEIN BEFORE VS AFTER TRAINING / 2013: 23 STUDIES, 525 PEOPLE: NO SIGNIFICANT EFFECT / ONCE TOTAL PROTEIN WAS ACCOUNTED FOR
   - NEW  3:49.83-3:58.40 (8.6 s) text: CASUSO 2025 · SCHOENFELD 2013 (META-ANALYSES)
   - NEW  3:49.83-4:32.91 (43.1 s) chapter chip: MONTHS LATER · WHAT ADDS UP
   - NEW  3:55.15-3:58.40 (3.2 s) text: NO IMPORTANT DIFFERENCE / TO LEAN MASS
@@ -523,7 +523,7 @@ On screen during this sentence (besides the captions and the BODYSCOPE watermark
   - NEW  3:58.68-4:07.59 (8.9 s) text: MORTON 2018 · TRIALS OF 6 WEEKS OR LONGER
   - NEW  4:02.80-4:07.59 (4.8 s) text: EXTRA PROTEIN, ON TOP OF TRAINING:
   - NEW  4:02.80-4:07.59 (4.8 s) text: ABOUT +300 G OF LEAN MASS
-  - NEW  4:02.80-4:07.59 (4.8 s) text: FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)
+  - NEW  4:02.80-4:07.59 (4.8 s) text: FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52) / POOLED FROM 27 OF THE TRIALS
 
 ## 35 (o3). [normal] 4:07.74-4:14.03 (247.74-254.03 s), shot `body`
 Text: That gain leveled off at a total of about one point six grams of protein per kilogram of body weight a day.
@@ -535,8 +535,8 @@ On screen during this sentence (besides the captions and the BODYSCOPE watermark
   - held 3:49.83-4:32.91 (43.1 s) chapter chip: MONTHS LATER · WHAT ADDS UP
   - NEW  4:07.87-4:14.00 (6.1 s) panel title (plateau drawing, tagged ILLUSTRATION): WHERE THE GAIN LEVELED OFF
   - NEW  4:07.87-4:14.00 (6.1 s) chart axes: LEAN MASS GAINED WITH TRAINING (y) / TOTAL PROTEIN PER DAY (G PER KG OF BODY WEIGHT) (x)
-  - NEW  4:07.87-4:14.00 (6.1 s) text: MORTON 2018 · SCHEMATIC OF A RESULT, NOT ADVICE
-  - NEW  4:10.09-4:14.00 (3.9 s) chart text: ~1.6 / NO FURTHER GAIN
+  - NEW  4:07.87-4:14.00 (6.1 s) text: MORTON 2018 · 42 STUDY GROUPS, 723 PEOPLE · NOT ADVICE
+  - NEW  4:10.09-4:14.00 (3.9 s) chart text: ~1.6 (95% CI 1.03 TO 2.20) / NO FURTHER GAIN
 
 ## 36 (o4). [normal] 4:14.15-4:22.35 (254.15-262.35 s), shot `body`
 Text: A twenty twenty-six review puts it this way: resistance exercise is the primary driver, with protein playing a minor supporting role.

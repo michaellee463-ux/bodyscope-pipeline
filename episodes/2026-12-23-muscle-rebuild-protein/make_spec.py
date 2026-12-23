@@ -453,16 +453,21 @@ fx("pulse", "o1", "o2", strength=0.5, dim=0.4)
 fx("pulse", "o4", strength=0.5, dim=0.4)
 big("o1", "*TIMING* OF PROTEIN\nAROUND TRAINING", y=290, size=54)
 big("o1", "*NO IMPORTANT DIFFERENCE*\nTO LEAN MASS", y=500, size=54, t0=at("o1", "made"))
-big("o1", "2025: 5 STUDIES, EACH 4 WEEKS OR LONGER:\nPROTEIN BEFORE VS AFTER TRAINING\n2013: 23 STUDIES, 525 PEOPLE",
-    y=706, size=26, max_w=950)
+# fact-check round 1, item 3: the 2013 pooled analysis did find a small effect before total protein was accounted for
+big("o1", "2025: 5 STUDIES, EACH 4 WEEKS OR LONGER:\nPROTEIN BEFORE VS AFTER TRAINING\n"
+          "2013: 23 STUDIES, 525 PEOPLE: NO SIGNIFICANT EFFECT\nONCE TOTAL PROTEIN WAS ACCOUNTED FOR",
+    y=704, size=26, max_w=950)
 src("o1", "CASUSO 2025 · SCHOENFELD 2013 (META-ANALYSES)")
 big("o2", "*49 TRIALS* · 1,863 PEOPLE", y=270, size=50)
 big("o2", "EXTRA PROTEIN, ON TOP OF TRAINING:", y=420, size=34, t0=at("o2", "extra"))
 big("o2", "ABOUT *+300 G* OF LEAN MASS", y=560, size=46, t0=at("o2", "extra"))
-big("o2", "FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)", y=700, size=28, max_w=950, t0=at("o2", "extra"))
+# fact-check round 1, item 2: the +0.30 kg is pooled from the 27 trials in the fat-free-mass analysis (Morton 2018, table 1)
+big("o2", "FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)\nPOOLED FROM 27 OF THE TRIALS", y=716, size=28, max_w=950,
+    t0=at("o2", "extra"))
 src("o2", "MORTON 2018 · TRIALS OF 6 WEEKS OR LONGER")
-panel("o3", "plateau", "WHERE THE GAIN LEVELED OFF")
-src("o3", "MORTON 2018 · SCHEMATIC OF A RESULT, NOT ADVICE")
+# fact-check round 1, item 1: the break point is its own analysis (42 study arms, 723 people) with a wide interval
+panel("o3", "plateau", "WHERE THE GAIN LEVELED OFF", knee_note="(95% CI 1.03 TO 2.20)")
+src("o3", "MORTON 2018 · 42 STUDY GROUPS, 723 PEOPLE · NOT ADVICE")
 big("o4", "“RESISTANCE EXERCISE IS THE\n*PRIMARY DRIVER,* WITH PROTEIN\nPLAYING A *MINOR SUPPORTING ROLE*”",
     y=450, size=42, max_w=940)
 src("o4", "GREYVENSTEIN ET AL. · PHYSIOLOGY 2026 (REVIEW)")
@@ -650,10 +655,16 @@ FACTS = [
          "Protein timing does not importantly modify exercise-induced changes in lean body mass."),
     fact("2013 meta-analysis (23 studies in the hypertrophy analysis): no significant timing effect in the full model (o1).", "schoenfeld2013",
          "In the full meta-regression model controlling for all covariates, however, no significant differences were found between treatment and control for strength or hypertrophy."),
+    fact("2013 meta-analysis, on screen (o1): 23 studies, 525 people in the hypertrophy analysis; with total protein intake as the only covariate, the timing effect was not significant (full text).", "schoenfeld2013",
+         "To confirm that total protein intake was mediator variable in the relationship between protein timing and hypertrophy, a model with only total protein intake as a covariate was created. The difference between treatment and control was not significant (difference = 0.14 ± 0.11; CI: -0.07, 0.35,; P = 0.19)."),
     fact("49 trials, 1,863 people: protein supplementation added 0.30 kg of fat-free mass during training (o2).", "morton2018",
          "Data from 49 studies with 1863 participants showed that dietary protein supplementation significantly (all p<0.05) increased changes (means (95% CI)) in: strength-one-repetition-maximum (2.49 kg (0.64, 4.33)), FFM (0.30 kg (0.09, 0.52)) and muscle size-muscle fibre cross-sectional area (CSA; 310 µm^2^ (51, 570)) and mid-femur CSA (7.2 mm^2^ (0.20, 14.30)) during periods of prolonged RET."),
+    fact("On screen (o2): the +0.30 kg of fat-free mass is pooled from 27 of the 49 trials (full text, table 1; the quote is the table row, written out).", "morton2018",
+         "Table 1 Meta-regression output. Model: No covariates. 1RM (kg): N 28, Coeff. (95% CI) 2.49 (0.64 to 4.33). Fat-free mass (kg): N 27, Coeff. (95% CI) 0.30 (0.09 to 0.52)"),
     fact("No further gain beyond a total of about 1.6 g of protein per kg per day (o3).", "morton2018",
          "Protein supplementation beyond total protein intakes of 1.62 g/kg/day resulted in no further RET-induced gains in FFM."),
+    fact("On screen (o3): the break point comes from a separate analysis of 42 study arms with 723 people; 1.62 g/kg/day, 95% CI 1.03 to 2.20 (full text).", "morton2018",
+         "Biphasic regression (42 study arms, 723 participants) explained more variation than a linear regression between the change in FFM and daily protein intake (break point=1.62 (1.03, 2.20) g/kg/day, slope=1.75, R^2^=0.19, df=36) and is presented as a segmental regression despite not being statistically significant (p=0.079;figure 5)"),
     fact("2026 review: exercise is the primary driver, protein a minor supporting role (o4, quoted on screen).", "greyvenstein2026",
          "External variables, such as resistance exercise and dietary protein, influence hypertrophy; however, resistance exercise is the primary driver, with protein playing a minor supporting role."),
     fact("585 people, 12 weeks of arm training: biceps size changed by -2% to +59% (o5).", "hubal2005",
@@ -758,7 +769,9 @@ spec = {
     "cap_map": CAP,
     "facts": FACTS,
     "thumbnail": {"shot": "thigh", "zoom": 1.7, "center": [0.465, 0.75], "text": "TINY\nTEARS?\n*NOT*\n*QUITE*",
-                  "text_y": 540, "text_x": 1430, "text_w": 980, "size": 190, "band": False},
+                  "text_y": 540, "text_x": 1430, "text_w": 980, "size": 190, "band": False,
+                  # a cropped piece of the model (pale blue, x 1030-1139, y 0-29) sat alone on the top edge
+                  "erase": [[1016, 0, 1154, 44]]},
     "metadata": {
         "youtube_title": TITLE,
         "description": DESC.format(chapters=chapter_lines(), tags=" ".join(HASHTAGS),
@@ -943,7 +956,8 @@ def layout():
                         name = it[0] if isinstance(it, (list, tuple)) else (it.get("label") if isinstance(it, dict) else str(it))
                         timed.append((f"glass {name}", 0.2 + gi * f.get("stagger", 0.5) + 0.4))
                 if f["kind"] == "plateau":
-                    timed.append((f.get("knee_text", "~1.6") + " / " + f.get("flat_text", "NO FURTHER GAIN"), f.get("draw_s", 2.6)))
+                    timed.append((f.get("knee_text", "~1.6") + (" " + f["knee_note"] if f.get("knee_note") else "") + " / "
+                                  + f.get("flat_text", "NO FURTHER GAIN"), f.get("draw_s", 2.6)))
                 if f["kind"] == "range":
                     timed.append((f.get("lo_text", "-2%") + " .. " + f.get("hi_text", "+59%"), 2.0))
                 for text, when in timed:

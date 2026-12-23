@@ -347,7 +347,7 @@ Word-level timings, phonemes, per-sentence cut-off checks and the on-screen text
 - 3:45.83-3:49.56 ( 3.7 s)  bar: 25 G DRINK: FROM THE BODY'S OWN PROTEIN: 91%
 - 3:46.53-3:49.56 ( 3.0 s)  bar: 100 G DRINK: FROM THE BODY'S OWN PROTEIN: 73%
 - 3:49.83-3:58.40 ( 8.6 s)  text: TIMING OF PROTEIN / AROUND TRAINING
-- 3:49.83-3:58.40 ( 8.6 s)  text: 2025: 5 STUDIES, EACH 4 WEEKS OR LONGER: / PROTEIN BEFORE VS AFTER TRAINING / 2013: 23 STUDIES, 525 PEOPLE
+- 3:49.83-3:58.40 ( 8.6 s)  text: 2025: 5 STUDIES, EACH 4 WEEKS OR LONGER: / PROTEIN BEFORE VS AFTER TRAINING / 2013: 23 STUDIES, 525 PEOPLE: NO SIGNIFICANT EFFECT / ONCE TOTAL PROTEIN WAS ACCOUNTED FOR
 - 3:49.83-3:58.40 ( 8.6 s)  text: CASUSO 2025 · SCHOENFELD 2013 (META-ANALYSES)
 - 3:49.83-4:32.91 (43.1 s)  chapter chip: MONTHS LATER · WHAT ADDS UP
 - 3:55.15-3:58.40 ( 3.2 s)  text: NO IMPORTANT DIFFERENCE / TO LEAN MASS
@@ -355,11 +355,11 @@ Word-level timings, phonemes, per-sentence cut-off checks and the on-screen text
 - 3:58.68-4:07.59 ( 8.9 s)  text: MORTON 2018 · TRIALS OF 6 WEEKS OR LONGER
 - 4:02.80-4:07.59 ( 4.8 s)  text: EXTRA PROTEIN, ON TOP OF TRAINING:
 - 4:02.80-4:07.59 ( 4.8 s)  text: ABOUT +300 G OF LEAN MASS
-- 4:02.80-4:07.59 ( 4.8 s)  text: FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52)
+- 4:02.80-4:07.59 ( 4.8 s)  text: FAT-FREE MASS +0.30 KG (95% CI 0.09 TO 0.52) / POOLED FROM 27 OF THE TRIALS
 - 4:07.87-4:14.00 ( 6.1 s)  panel title (plateau drawing, tagged ILLUSTRATION): WHERE THE GAIN LEVELED OFF
 - 4:07.87-4:14.00 ( 6.1 s)  chart axes: LEAN MASS GAINED WITH TRAINING (y) / TOTAL PROTEIN PER DAY (G PER KG OF BODY WEIGHT) (x)
-- 4:07.87-4:14.00 ( 6.1 s)  text: MORTON 2018 · SCHEMATIC OF A RESULT, NOT ADVICE
-- 4:10.09-4:14.00 ( 3.9 s)  chart text: ~1.6 / NO FURTHER GAIN
+- 4:07.87-4:14.00 ( 6.1 s)  text: MORTON 2018 · 42 STUDY GROUPS, 723 PEOPLE · NOT ADVICE
+- 4:10.09-4:14.00 ( 3.9 s)  chart text: ~1.6 (95% CI 1.03 TO 2.20) / NO FURTHER GAIN
 - 4:14.28-4:22.32 ( 8.0 s)  text: “RESISTANCE EXERCISE IS THE / PRIMARY DRIVER, WITH PROTEIN / PLAYING A MINOR SUPPORTING ROLE”
 - 4:14.28-4:22.32 ( 8.0 s)  text: GREYVENSTEIN ET AL. · PHYSIOLOGY 2026 (REVIEW)
 - 4:22.59-4:32.91 (10.3 s)  panel title (range drawing, tagged ILLUSTRATION): SAME PROGRAM, DIFFERENT GAINS
@@ -426,6 +426,10 @@ Word-level timings, phonemes, per-sentence cut-off checks and the on-screen text
   10. Two bar values were readable for under 3 s (2.90 s and 2.75 s at 50% opacity or more): their timing was
       moved and the first full encode was discarded (fix-and-rebuild round 1 of 2).
   11. Cover: one line of text across the knees became stacked text beside the thighs (letters about 1.5x taller).
+- Fixed after the independent fact-check (fix-and-rebuild round 2 of 2; text only, the narration is unchanged):
+  three on-screen texts at 3:49-4:14 were made exact: what the 2013 timing analysis found, that the +0.30 kg is
+  pooled from 27 of the 49 trials, and the interval and the size of the analysis behind "~1.6". Details in
+  qc-report.md.
 - Test for this video (one, labelled; logged in learnings.md): vidIQ-driven packaging on a long-form. The title
   is the exact search phrase and the structure follows the "hour by hour" breakout that vidIQ found. Compare
   with the Dec 9 long-form (blood clotting: 5 views, 15 s average view in Metricool on Dec 23).
