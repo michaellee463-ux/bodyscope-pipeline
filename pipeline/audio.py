@@ -148,6 +148,11 @@ def main(ep):
     b = ep / "build"
     tim = json.loads((b / "timings.json").read_text())
     duration = tim["duration"] + TAIL_S
+    tlp = b / "timeline.json"           # match the rendered video exactly when the timeline exists
+    if tlp.exists():
+        tl = json.loads(tlp.read_text())
+        fps = tl.get("fps", 30)
+        duration = round(tl["total"] * fps) / fps
 
     # 1) narration: resample, one compressor + one limiter on the whole track
     ff("-i", str(b / "narration_raw.wav"), "-ar", str(SR), "-ac", "1",
@@ -229,7 +234,9 @@ def main(ep):
     qc["checks"]["clicks_at_pauses"] = {"ok": not clicks, "at_s": clicks}
 
     dur = len(final) / SR
-    if json.loads((ep / "spec.json").read_text()).get("format") == "long":
+    fmt = json.loads((ep / "spec.json").read_text()).get("format")
+    kind = fmt if isinstance(fmt, str) else (fmt or {}).get("kind", "")
+    if "long" in str(kind):
         qc["checks"]["duration_180_360"] = {"ok": 180.0 <= dur <= 360.0, "value": round(dur, 2)}
     else:
         qc["checks"]["duration_61_75"] = {"ok": 61.0 <= dur <= 75.0, "value": round(dur, 2)}
