@@ -10,29 +10,33 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-W, H, STEP = 1920, 1080, 0.1
+STEP = 0.1
 READ = 0.60
+SKIP = ("cap", "src", "brand", "clock", "count")      # captions are spoken; clocks and count-ups change on purpose
+SAFE = (40, 110, 950, 1490)                            # Shorts: the app covers the rest of the frame
 
 
 def main(ep):
     ep = Path(ep)
     au = json.loads((ep / "build" / "text_audit.json").read_text())
-    seen, order = defaultdict(float), {}
+    tl = json.loads((ep / "build" / "timeline.json").read_text())
+    W, H, short = tl.get("w", 1920), tl.get("h", 1080), tl.get("kind") == "short"
+    runs = defaultdict(list)             # (text, group) -> [[first, last second it is readable], ...]
     for t, items in au:
         for it in items:
-            key = (it["s"], it["g"], round(it["x"] / 40), round(it["y"] / 40))
-            if it["a"] >= READ:
-                seen[key] += STEP
-            order.setdefault(key, t)
-    notes = []
-    for key, secs in sorted(seen.items(), key=lambda kv: order[kv[0]]):
-        s, g = key[0], key[1]
+            if it["a"] >= READ and it["g"] not in SKIP:
+                r = runs[(it["s"], it["g"])]
+                if r and t - r[-1][1] < 0.25:
+                    r[-1][1] = t
+                else:
+                    r.append([t, t])
+    end, notes = au[-1][0], []
+    for (s, g), rs in sorted(runs.items(), key=lambda kv: kv[1][0][0]):
         n = len(s.split())
-        need = max(3.0, 0.3 * n) if n >= 3 and g not in ("cap", "src", "brand") else 1.5
-        if g in ("cap", "src", "brand"):
-            continue
-        if secs + 1e-9 < need:
-            notes.append(f"SHORT {order[key]:.1f}s {s!r} readable {secs:.1f}s, needs {need:.1f}s ({g})")
+        need = max(3.0, 0.3 * n) if n >= 3 else 1.5
+        for a0, a1 in rs:
+            if a1 - a0 + STEP + 1e-9 < need and a1 < end:
+                notes.append(f"SHORT {a0:.1f}s {s!r} readable {a1 - a0 + STEP:.1f}s, needs {need:.1f}s ({g})")
     # outside the frame / overlapping boxes at the same moment
     for t, items in au:
         boxes = []
@@ -46,6 +50,11 @@ def main(ep):
                 band = bb if band is None else (min(band[0], bb[0]), min(band[1], bb[1]),
                                                 max(band[2], bb[2]), max(band[3], bb[3]))
         for it in items:
+            if short and it["a"] >= READ and it["s"].strip():
+                w = it.get("w") or 0
+                x0 = it["x"] - (w / 2 if it["al"] == "c" else w if it["al"] == "r" else 0)
+                if x0 < SAFE[0] - 1 or x0 + w > SAFE[2] + 1 or it["y"] - it["h"] / 2 < SAFE[1] - 1 or it["y"] + it["h"] / 2 > SAFE[3] + 1:
+                    notes.append(f"UNSAFE {t:.1f}s {it['s']!r} x {x0:.0f}..{x0 + w:.0f} y {it['y'] - it['h'] / 2:.0f}..{it['y'] + it['h'] / 2:.0f}")
             if it["a"] < READ or it["g"] in ("src", "brand", "cap"):
                 continue
             w = it.get("w") or len(it["s"]) * it["size"] * 0.56
@@ -63,11 +72,9 @@ def main(ep):
         for i in range(len(boxes)):
             for j in range(i + 1, len(boxes)):
                 a, b = boxes[i], boxes[j]
-                if a[5] == b[5] and a[4] != b[4]:
-                    continue
                 ox = min(a[2], b[2]) - max(a[0], b[0])
                 oy = min(a[3], b[3]) - max(a[1], b[1])
-                if ox > 24 and oy > 14 and a[4] != b[4]:
+                if ox > 24 and oy > (20 if a[5] == b[5] else 14) and a[4] != b[4]:
                     notes.append(f"OVERLAP {t:.1f}s {a[4]!r} / {b[4]!r}")
     seen_note = {}
     for n in notes:
@@ -75,8 +82,8 @@ def main(ep):
         key = (kind, rest.split("s ", 1)[-1][:90])
         seen_note.setdefault(key, n)
     notes = [v for _, v in sorted(seen_note.items())]
-    lab = [v for k, v in seen.items() if k[1] not in ("cap", "src", "brand")]
-    print(f"{len(seen)} texts, {len(notes)} notes; shortest {min(lab):.1f}s" if lab else "no texts")
+    lab = [a1 - a0 + STEP for rs in runs.values() for a0, a1 in rs]
+    print(f"{len(runs)} texts, {len(notes)} notes; shortest {min(lab):.1f}s" if lab else "no texts")
     for n in notes[:40]:
         print(n)
     if not notes:

@@ -6,20 +6,21 @@ import * as THREE from '/three/three/build/three.module.js';
 export const MM = 0.01;                       // 1 mm -> 0.01 scene units (a body is about 16.4 tall)
 const CENTRE = new THREE.Vector3(0, 0, 0);
 
-function parseSTL(buf) {                      // binary STL -> non-indexed BufferGeometry
-  const dv = new DataView(buf), n = dv.getUint32(80, true), pos = new Float32Array(n * 9);
-  for (let i = 0; i < n; i++) {
-    const o = 84 + i * 50;
-    for (let v = 0; v < 3; v++) {
-      const p = o + 12 + v * 12;
-      pos[i * 9 + v * 3] = dv.getFloat32(p, true);
-      pos[i * 9 + v * 3 + 1] = dv.getFloat32(p + 4, true);
-      pos[i * 9 + v * 3 + 2] = dv.getFloat32(p + 8, true);
-    }
+// binary STL -> indexed BufferGeometry: equal corners are merged, so the surface shades smoothly instead of
+// showing every triangle (the clustered meshes repeat each corner exactly)
+function parseSTL(buf) {
+  const dv = new DataView(buf), n = dv.getUint32(80, true), f = new Float32Array(3), u = new Uint32Array(f.buffer);
+  const seen = new Map(), pos = [], idx = new Uint32Array(n * 3);
+  for (let i = 0; i < n; i++) for (let v = 0; v < 3; v++) {
+    const p = 84 + i * 50 + 12 + v * 12;
+    f[0] = dv.getFloat32(p, true); f[1] = dv.getFloat32(p + 4, true); f[2] = dv.getFloat32(p + 8, true);
+    const k = u[0] + '_' + u[1] + '_' + u[2]; let j = seen.get(k);
+    if (j === undefined) { j = pos.length / 3; seen.set(k, j); pos.push(f[0], f[1], f[2]); }
+    idx[i * 3 + v] = j;
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.computeVertexNormals();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
   return g;
 }
 
@@ -72,6 +73,33 @@ export function fade(mesh, u) {                              // u 0..1 opacity, 
   const o = mesh.userData.o || {}, top = o.opacity ?? 1;
   mesh.visible = u > .02; mesh.material.transparent = true;
   mesh.material.opacity = top * u; mesh.material.depthWrite = top * u > .9;
+}
+
+// Glass skin: the outline glows, the middle is nearly clear, so organs show through and the figure stays modest.
+// Below waterY (scene units) it turns to the cold colour; `cold` 0..1 is how strongly.
+export function glass(geo, o = {}) {
+  const m = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.FrontSide,
+    uniforms: {
+      rim: { value: new THREE.Color(o.rim || '#bfe0ff') }, inner: { value: new THREE.Color(o.inner || '#7fb2e8') },
+      coldRim: { value: new THREE.Color(o.coldRim || '#5fe0ff') }, a0: { value: o.a0 ?? .07 }, a1: { value: o.a1 ?? .85 },
+      pw: { value: o.pw ?? 2.0 }, waterY: { value: -100 }, cold: { value: 0 }, fade: { value: 1 }, pulse: { value: -1 }, chest: { value: 0 }, deep: { value: 0 },
+    },
+    vertexShader: `uniform float chest; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){ vec3 q = position + normal * chest * exp(-pow((position.y - 12.4) / 1.05, 2.)) * (1. - smoothstep(1.35, 1.75, abs(position.x))); vec4 w = modelMatrix * vec4(q,1.); vY = w.y; vec4 mv = viewMatrix * w; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 rim, inner, coldRim; uniform float a0, a1, pw, waterY, cold, fade, pulse, deep; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){ float d = abs(dot(normalize(vN), normalize(vV))); float f = pow(1. - d, pw);
+        float under = smoothstep(waterY + .06, waterY - .06, vY) * cold;
+        float line = exp(-pow((vY - waterY) / .10, 2.)) * cold;
+        vec3 c = mix(mix(inner, rim, f), mix(coldRim * .75, coldRim, f), under);
+        float a = mix(a0, a1, f) + under * (.10 + .12 * f) + line * .5;
+        if (pulse >= 0.) { float r = exp(-pow((vY - pulse) / .55, 2.)); c = mix(c, vec3(1.), r * .7); a += r * .35; }
+        if (deep > 0.) a *= smoothstep(waterY - deep, waterY - deep * .15, vY);
+        gl_FragColor = vec4(c, clamp(a, 0., 1.) * fade);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const mesh = new THREE.Mesh(geo, m); mesh.renderOrder = 4; return mesh;
 }
 
 // centre of a geometry in scene units

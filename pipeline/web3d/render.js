@@ -2,7 +2,7 @@
 //   node render.js <ep> shots <t..>      single frames  -> <work>/shots/<t>.jpg
 //   node render.js <ep> audit            every text on screen, 10x a second -> <ep>/build/text_audit.json
 //   node render.js <ep> segs <n> [i..]   the video in 5 s pieces -> <work>/segs/seg_XXX.mp4
-//   node render.js <ep> thumb            1280x720 cover -> <ep>/thumbnail.jpg
+//   node render.js <ep> thumb            the cover (1280x720, or 1080x1920 for Shorts) -> <ep>/thumbnail.jpg
 // Needs three (THREE_DIR, default /tmp/ms_engine/node_modules), Playwright Chromium, and the decimated
 // atlas meshes in ATLAS_DIR (default /tmp/bs_work/dec).
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '../..'), THREE_DIR = process.env.THREE_DIR
 const ATLAS = process.env.ATLAS_DIR || '/tmp/bs_work/dec';
 const WORK = process.env.BS_WORK || path.join('/tmp/bs_render', path.basename(EP)), SEG_FRAMES = 150;
 const FLAGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'];
+const TLJ = path.join(EP, 'build', 'timeline.json'), TLO = fs.existsSync(TLJ) ? JSON.parse(fs.readFileSync(TLJ)) : {}, VW = TLO.w || 1920, VH = TLO.h || 1080;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.ttf': 'font/ttf', '.stl': 'model/stl' };
 const map = u => u === '/' ? path.join(__dirname, 'index.html')
   : u.startsWith('/three/') ? path.join(THREE_DIR, u.slice(7))
@@ -28,7 +29,7 @@ const serve = () => new Promise(ok => {
   }).listen(0, '127.0.0.1', () => ok(s));
 });
 async function page(port) {
-  const b = await pw.chromium.launch({ args: FLAGS }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const b = await pw.chromium.launch({ args: FLAGS }), p = await b.newPage({ viewport: { width: VW, height: VH } });
   p.on('pageerror', e => console.log('PAGE ERROR', e.message));
   p.on('console', m => { if (m.type() === 'error' || m.text().startsWith('FAILED') || m.text().startsWith('LOG')) console.log(m.text().slice(0, 600)); });
   await p.goto(`http://127.0.0.1:${port}/`);

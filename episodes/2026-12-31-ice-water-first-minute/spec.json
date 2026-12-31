@@ -1,0 +1,510 @@
+{
+ "slug": "2026-12-31-ice-water-first-minute",
+ "topic": "What a cold plunge does to your brain and body in the first 30 seconds (Claude's pick)",
+ "renderer": "web3d (three.js + Canvas 2D in headless Chromium; no Blender)",
+ "format": {
+  "kind": "short",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "min_s": 61,
+  "max_s": 75
+ },
+ "tail": 1.6,
+ "using_vidiq": "keyword research only: 'cold plunge' 112,180 searches a month (47,247 in the US), competition 58; 'cold plunge benefits' 8,264",
+ "voice": "Kokoro am_puck",
+ "sentences": [
+  {
+   "scene": "hook",
+   "kind": "hook",
+   "say": "Thirty seconds in ice water cut the blood flow to thirteen men's brains by forty-three percent.",
+   "captions": "*30 seconds* | in *ice water* | cut the blood flow | to *13 men's* brains | by *43%.*"
+  },
+  {
+   "scene": "why",
+   "kind": "reveal",
+   "say": "And not because they were freezing. The cause is something you're doing right now.",
+   "captions": "And not because | they were *freezing.* | The cause is something | you're doing | *right now.*"
+  },
+  {
+   "scene": "skin",
+   "kind": "normal",
+   "say": "First, sudden cold on the skin sets off a reflex called cold shock, and you gasp.",
+   "captions": "First, *sudden cold* | on the skin | sets off a reflex | called *cold shock,* | and you *gasp.*"
+  },
+  {
+   "scene": "breath",
+   "kind": "normal",
+   "say": "Breathing jumped from sixteen to thirty-eight breaths a minute, and each breath was more than twice as deep.",
+   "captions": "Breathing jumped | from *16* to *38* | breaths a minute, | and each breath was | more than *twice as deep.*"
+  },
+  {
+   "scene": "co2",
+   "kind": "normal",
+   "say": "That much breathing flushes out carbon dioxide, and low carbon dioxide makes the brain's arteries tighten.",
+   "captions": "That much breathing | flushes out | *carbon dioxide,* | and low carbon dioxide | makes the brain's | *arteries tighten.*"
+  },
+  {
+   "scene": "heart",
+   "kind": "normal",
+   "say": "So less blood gets through, right when the heart is racing: seventy-four beats a minute became a hundred and seven.",
+   "captions": "So *less blood* | gets through, | right when the heart | is *racing:* | *74* beats a minute | became *107.*"
+  },
+  {
+   "scene": "faint",
+   "kind": "reveal",
+   "say": "Two of the thirteen showed signs they were about to faint.",
+   "captions": "*Two* of the thirteen | showed signs | they were about | to *faint.*"
+  },
+  {
+   "scene": "minute",
+   "kind": "normal",
+   "say": "In open water, the first minute is the most dangerous: cold shock can kill long before hypothermia sets in.",
+   "captions": "In *open water,* | the *first minute* | is the most dangerous: | *cold shock* can kill | long before | *hypothermia* sets in."
+  },
+  {
+   "scene": "coach",
+   "kind": "normal",
+   "say": "Then the same team tried again, with nine volunteers coached to control their breathing.",
+   "captions": "Then the same team | *tried again,* | with nine volunteers | *coached* to control | their breathing."
+  },
+  {
+   "scene": "compare",
+   "kind": "reveal",
+   "say": "In water just as cold, for twice as long, their hearts still raced, but brain blood flow fell only seven percent.",
+   "captions": "In water | *just as cold,* | for *twice as long,* | their hearts | *still raced,* | but brain blood flow | fell only *7%.*"
+  },
+  {
+   "scene": "end",
+   "kind": "reveal",
+   "say": "So on a polar plunge, the first fight isn't with the cold. It's with your own breath.",
+   "captions": "So on a | *polar plunge,* | the first fight | isn't with | the *cold.* | It's with your | *own breath.*"
+  },
+  {
+   "scene": "card",
+   "kind": "last",
+   "say": "Follow BodyScope for more."
+  }
+ ],
+ "cap_map": {
+  "30": "thirty",
+  "13": "thirteen",
+  "43%": "forty-three percent",
+  "16": "sixteen",
+  "38": "thirty-eight",
+  "74": "seventy-four",
+  "107": "a hundred and seven",
+  "7%": "seven percent"
+ },
+ "facts": [
+  {
+   "id": "who1",
+   "what": "the first study",
+   "value": "13 men, 0 degrees C, 30 seconds",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "There were 13 male volunteers who were lowered into a 0 degrees C immersion tank for 30 s."
+  },
+  {
+   "id": "flow1",
+   "what": "brain blood flow, first study",
+   "value": "middle cerebral artery mean flow velocity down 43 +/- 8 percent",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "The end-tidal carbon dioxide tension decreased from 38 +/- 4 to 26 +/- 5 mmHg and MCA Vmean dropped by 43 +/- 8%."
+  },
+  {
+   "id": "cause",
+   "what": "why it dropped",
+   "value": "hyperventilation",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "Following ice-water immersion, hyperventilation induced a marked reduction in MCA Vmean to a level which has been associated with disorientation and loss of consciousness."
+  },
+  {
+   "id": "breath1",
+   "what": "breathing, first study",
+   "value": "16 to 38 breaths a minute; 883 to 2292 ml a breath",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "respiratory rate (from 16 +/- 3 to 38 +/- 14 breaths x min(-1)) and tidal volume (883 +/- 360 to 2292 +/- 689 ml)."
+  },
+  {
+   "id": "heart1",
+   "what": "heart rate, first study",
+   "value": "74 to 107 beats a minute",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "Within seconds after immersion in ice water, heart rate increased from 74 +/- 16 to 107 +/- 18 bpm"
+  },
+  {
+   "id": "faint",
+   "what": "two men nearly fainted",
+   "value": "2 of 13",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338",
+   "quote": "Signs of imminent syncope (drowsiness, blurred vision, loss of responsiveness) were shown by two subjects (MCA Vmean dropped 62% and 68%, respectively)."
+  },
+  {
+   "id": "gasp",
+   "what": "what cold shock is",
+   "value": "gasp, fast breathing, high blood pressure, from a fall in skin temperature",
+   "source": "Datta & Tipton 2006, J Appl Physiol 100:2057, doi 10.1152/japplphysiol.01201.2005",
+   "quote": "A fall in skin temperature elicits a powerful cardiorespiratory response, termed \"cold shock,\" comprising an initial gasp, hypertension, and hyperventilation despite a profound hypocapnia."
+  },
+  {
+   "id": "override",
+   "what": "the other view on conscious control",
+   "value": "the response overrides conscious control",
+   "source": "Datta & Tipton 2006, J Appl Physiol 100:2057, doi 10.1152/japplphysiol.01201.2005",
+   "quote": "The respiratory responses to skin cooling override both conscious and other autonomic respiratory controls and may act as a precursor to drowning."
+  },
+  {
+   "id": "brainstem",
+   "what": "where breathing is driven",
+   "value": "the brainstem",
+   "source": "Munoz-Ortiz et al. 2019, Neurologia 34:461, doi 10.1016/j.nrl.2016.05.011",
+   "quote": "the preBotzinger complex (preBotC) is a bilateral and symmetrical neural network located in the brainstem which is essential for the generation and modulation of respiratory rhythm"
+  },
+  {
+   "id": "co2",
+   "what": "low carbon dioxide and brain arteries",
+   "value": "vasoconstriction, less flow",
+   "source": "Ainslie & Duffin 2009, Am J Physiol Regul Integr Comp Physiol 296:R1473, doi 10.1152/ajpregu.91008.2008",
+   "quote": "hypocapnia causes cerebral vasoconstriction, which reduces CBF"
+  },
+  {
+   "id": "minute",
+   "what": "the most dangerous minute",
+   "value": "the first",
+   "source": "Barwood et al. 2018, Front Psychol 9:510, doi 10.3389/fpsyg.2018.00510",
+   "quote": "first minute of immersion is the most life-threatening as it is when the CSR peaks (Tipton, 1989)"
+  },
+  {
+   "id": "before",
+   "what": "cold shock kills before hypothermia",
+   "value": "long before general hypothermia",
+   "source": "Tipton 1989, Clin Sci 77:581, doi 10.1042/cs0770581",
+   "quote": "It is concluded that the cold-shock response can result in the death or serious incapacitation of an individual long before general hypothermia develops. As such, this response is probably responsible for the majority of annual open-water immersion deaths."
+  },
+  {
+   "id": "core",
+   "what": "how slowly the deep body cools",
+   "value": "2 to 4 degrees C an hour in water of 0 to 5 degrees C",
+   "source": "Hawley et al. 2024, Wilderness Environ Med 35:450, doi 10.1177/10806032241272127",
+   "quote": "cold water (eg, 0-5°C) immersion is expected to drop core temperature by 2 to 4°C/h"
+  },
+  {
+   "id": "who2",
+   "what": "the second study",
+   "value": "9 volunteers, four women, 0 degrees C, 60 seconds, coached",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "nine volunteers (four women) who were lowered into a 0 degrees C immersion tank for 60 s."
+  },
+  {
+   "id": "coach",
+   "what": "what the second study tested",
+   "value": "instruction to hold back the breathing response",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "This study examines whether thorough instruction enables non-habituated persons to attenuate the ventilatory component of cold-shock response."
+  },
+  {
+   "id": "heart2",
+   "what": "heart rate, second study",
+   "value": "95 to 126 beats a minute",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "heart rate increased significantly from 95 +/- 8 to 126 +/- 7 bpm (mean +/- SEM)"
+  },
+  {
+   "id": "flow2",
+   "what": "brain blood flow, second study",
+   "value": "down 7 +/- 4 percent, not significant; brief low of 21 percent",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "CBFV was insignificantly reduced by 7 +/- 4% during immersion with a brief nadir of 21 +/- 4%."
+  },
+  {
+   "id": "breath2",
+   "what": "breathing, second study",
+   "value": "12 to 21 breaths a minute",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "respiratory rate (from 12 +/- 3 to 21 +/- 5"
+  },
+  {
+   "id": "mild10",
+   "what": "milder water, 10 degrees C",
+   "value": "about 20 percent, 32 swimmers",
+   "source": "Button et al. 2015, Physiol Behav 138:254, doi 10.1016/j.physbeh.2014.10.024",
+   "quote": "MCAv down ~20 +/- 11%, respiratory frequency increased to 58 +/- 18"
+  },
+  {
+   "id": "mild12",
+   "what": "milder water, 12 degrees C",
+   "value": "about 6 percent in the first minute, 17 people",
+   "source": "Barwood et al. 2016, Physiol Behav 154:83, doi 10.1016/j.physbeh.2015.11.017",
+   "quote": "MCAv was significantly reduced in CWI-Rest (-6 (9)%; 1st minute of immersion) but was offset by leg only exercise immediately on cold water entry"
+  },
+  {
+   "id": "habit",
+   "what": "practice",
+   "value": "six 3-minute dips; breathing in the first 30 s fell from 47 to 24 breaths a minute, still lower after seven months; 8 men",
+   "source": "Tipton et al. 2000, Eur J Appl Physiol 83:17, doi 10.1007/s004210000255",
+   "quote": "respiratory frequency (47 to 24 breaths x min(-1)) ... during the first 30 s ... Seven months later these responses were still significantly reduced compared to day 1."
+  },
+  {
+   "id": "habit2",
+   "what": "practice, all studies pooled",
+   "value": "8 breaths a minute fewer on average (12 groups)",
+   "source": "Barwood et al. 2024, J Therm Biol 119:103775, doi 10.1016/j.jtherbio.2023.103775",
+   "quote": "Δf_R_ -8 (7) br. min^-1^ (d: -0.78)"
+  },
+  {
+   "id": "early",
+   "what": "the two men who nearly fainted",
+   "value": "taken out of the water before the end; neither passed out",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338 (full text, author copy)",
+   "quote": "were removed from the water before the experiment's end; loss of consciousness did not occur"
+  },
+  {
+   "id": "instant",
+   "what": "how fast the flow drops",
+   "value": "at once",
+   "source": "Mantoni et al. 2007, Aviat Space Environ Med 78(4):374-6, PMID 17484338 (full text)",
+   "quote": "The instant drop in MCA Vmean on immersion also argues against a pronounced BP rise."
+  },
+  {
+   "id": "hypo30",
+   "what": "when hypothermia becomes possible",
+   "value": "not for at least 30 minutes in adults",
+   "source": "Tipton et al. 2017, Exp Physiol 102(11):1335, doi 10.1113/EP086283",
+   "quote": "Even in ice-cold water, the possibility of hypothermia does not arise for at least 30 minutes in adults."
+  },
+  {
+   "id": "kayak",
+   "what": "a person who cooled much faster",
+   "value": "10.6 degrees C an hour in 3 degrees C water",
+   "source": "Hawley et al. 2024, Wilderness Environ Med 35:450, doi 10.1177/10806032241272127",
+   "quote": "a rectal temperature of 22.9°C following a 50-min immersion in 3°C water with an estimated core temperature cooling rate of 10.6°C/h"
+  },
+  {
+   "id": "rhythm",
+   "what": "the other danger",
+   "value": "heart rhythm problems",
+   "source": "Tipton et al. 2017, Exp Physiol 102(11):1335, doi 10.1113/EP086283",
+   "quote": "a larger number of deaths than once thought may be due to arrhythmias initiated on immersion"
+  },
+  {
+   "id": "before26",
+   "what": "cold shock and hypothermia",
+   "value": "cold shock can kill before the deep body starts to cool (2026 review)",
+   "source": "Leuci et al. 2026, J Appl Physiol 141(3):760, doi 10.1152/japplphysiol.00578.2026",
+   "quote": "The cold shock response, triggered within seconds of immersion, can cause death through aspiration, hypocapnia-induced cerebral hypoperfusion, and cardiac arrhythmia before core temperature begins to fall"
+  },
+  {
+   "id": "vol2",
+   "what": "size of each breath, second study",
+   "value": "1022 to 1992 ml, almost doubled",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "tidal volume (1022 +/- 142 to 1992 +/- 253 ml)"
+  },
+  {
+   "id": "hold",
+   "what": "could they control it",
+   "value": "yes, in this study",
+   "source": "Mantoni et al. 2008, Aviat Space Environ Med 79(8):765-8, doi 10.3357/asem.2216.2008",
+   "quote": "subjects were able to suppress reflex hyperventilation following ice-water immersion"
+  },
+  {
+   "id": "chain26",
+   "what": "is the chain still current",
+   "value": "yes (2026 review)",
+   "source": "Vrdoljak et al. 2026, Exp Physiol 111(11):5010, doi 10.1113/EP093359",
+   "quote": "In contrast to hypoxia, heat- or cold-induced hyperventilation and related hypocapnic-induced vasoconstriction, marked reductions in CBF and CD_O_2__ can occur. In the cold, however, the reductions in CBF seem to be partly compensated by elevations in blood pressure and haemoconcentration."
+  },
+  {
+   "id": "benefit",
+   "what": "do plunges make you healthier",
+   "value": "not settled; 11 randomized trials, 3,177 people, 3,018 of them in one trial",
+   "source": "Cain et al. 2025, PLoS One 20:e0317615, doi 10.1371/journal.pone.0317615",
+   "quote": "Eleven studies were included, comprising 3177 total participants; the current evidence base is constrained by few RCTs, small sample sizes, and a lack of diversity in study populations"
+  },
+  {
+   "id": "mood",
+   "what": "mood and stress",
+   "value": "13 studies, evidence limited",
+   "source": "Ngandeu Schepanski et al. 2026, Front Physiol 17:1926423, doi 10.3389/fphys.2026.1926423",
+   "quote": "The evidence remains limited, heterogeneous, and at substantial risk of bias"
+  }
+ ],
+ "calc": [
+  {
+   "id": "deep",
+   "expr": "2292/883",
+   "between": [
+    2.5,
+    2.7
+   ],
+   "why": "each breath 2.6 times as big: 'more than twice as deep'"
+  },
+  {
+   "id": "rate",
+   "expr": "38/16",
+   "between": [
+    2.3,
+    2.4
+   ],
+   "why": "breaths a minute, 2.4 times as many"
+  },
+  {
+   "id": "liters0",
+   "expr": "883/1000",
+   "between": [
+    0.85,
+    0.95
+   ],
+   "why": "0.9 liters a breath, rounded"
+  },
+  {
+   "id": "liters1",
+   "expr": "2292/1000",
+   "between": [
+    2.25,
+    2.35
+   ],
+   "why": "2.3 liters a breath, rounded"
+  },
+  {
+   "id": "twice",
+   "expr": "60/30",
+   "between": [
+    2,
+    2
+   ],
+   "why": "60 seconds is twice as long as 30"
+  },
+  {
+   "id": "deep2",
+   "expr": "1992/1022",
+   "between": [
+    1.9,
+    2
+   ],
+   "why": "second study: each breath still almost doubled"
+  },
+  {
+   "id": "cool",
+   "expr": "4/3600*30",
+   "between": [
+    0.03,
+    0.04
+   ],
+   "why": "deep body cooling in 30 seconds at the fast end of 2 to 4 C an hour: barely changes"
+  },
+  {
+   "id": "small",
+   "expr": "(3177-3018)/10",
+   "between": [
+    15.8,
+    16
+   ],
+   "why": "people per trial in the other ten trials of the 2025 review: 'most of them small'"
+  },
+  {
+   "id": "cool2",
+   "expr": "10.6/3600*30",
+   "between": [
+    0.08,
+    0.09
+   ],
+   "why": "even the fastest cooling moves the deep body by less than a tenth of a degree in 30 seconds"
+  },
+  {
+   "id": "fahr",
+   "expr": "0*9/5+32",
+   "between": [
+    32,
+    32
+   ],
+   "why": "0 C is 32 F"
+  },
+  {
+   "id": "fahr37",
+   "expr": "37*9/5+32",
+   "between": [
+    98.6,
+    98.6001
+   ],
+   "why": "37 C is 98.6 F"
+  }
+ ],
+ "allowed_numbers": [
+  {
+   "n": 100,
+   "why": "the starting level, before the water"
+  },
+  {
+   "n": 37,
+   "why": "normal deep body temperature in degrees C"
+  },
+  {
+   "n": 1,
+   "why": "step number"
+  },
+  {
+   "n": 2,
+   "why": "step number; the 2 in CO2; two studies"
+  },
+  {
+   "n": 3,
+   "why": "step number"
+  },
+  {
+   "n": 4,
+   "why": "step number"
+  },
+  {
+   "n": 2025,
+   "why": "year of the review"
+  },
+  {
+   "n": 2.1,
+   "why": "licence version"
+  },
+  {
+   "n": 0.9,
+   "why": "883 ml rounded to 0.9 liters"
+  },
+  {
+   "n": 2.3,
+   "why": "2292 ml rounded to 2.3 liters"
+  }
+ ],
+ "atlas": "BodyParts3D 3.0 STL (The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, lungs, heart, great vessels, brain. Brain arteries, nerve signals, CO2 and water are drawn and marked ILLUSTRATION. The inferior frontal gyrus is missing from the atlas and is rebuilt from its white matter (fill_cortex.py).",
+ "thumbnail": {
+  "size": [
+   1080,
+   1920
+  ],
+  "text": [
+   "WHAT ICE WATER",
+   "DOES TO",
+   "YOUR BRAIN",
+   "IN 30 SECONDS"
+  ]
+ },
+ "metadata": {
+  "title": "What Does an Ice-Cold Plunge Do to Your Brain in 30 Seconds? 🧊🧠",
+  "description": "Researchers in Copenhagen lowered 13 men into ice water for 30 seconds and measured the blood on its way to their brains. On average, the flow fell by 43%. Two of the men showed signs they were about to faint and were taken out of the water early (neither passed out). The cause wasn't freezing. It was their own breathing.\n\nThe chain, step by step:\n1. Sudden cold on the skin sets off a reflex called cold shock: a gasp, fast breathing and a racing heart.\n2. Breathing went from 16 to 38 breaths a minute, and each breath from about 0.9 to 2.3 liters.\n3. That flushes out carbon dioxide.\n4. Low carbon dioxide makes the brain's arteries tighten, so less blood gets through, right when the heart goes from 74 to 107 beats a minute.\n\nThen the same team coached 9 volunteers to control their breathing. In water just as cold, for 60 seconds, their breathing still sped up (12 to 21 breaths a minute), each breath still almost doubled, and their hearts still raced (95 to 126 beats a minute), but brain blood flow fell by only 7% on average, too small to be statistically significant, with a brief dip of 21%.\n\nNew Year's Day ice plunge: are you IN or OUT? 👇\n\nWhat to know about the evidence:\n• \"Blood flow\" here is the speed of blood in one main brain artery, the usual stand-in.\n• These are two small, separate lab studies, not one head-to-head test. The first paper doesn't say whether its 43% is an average over the dip or the lowest point.\n• A 2026 review (Vrdoljak) still describes the same chain.\n• Smaller drops were measured in milder water: about 20% right after entering 10 °C water (while treading water), about 6% over the first minute at 12 °C (while staying still).\n• How much people can control their breathing is debated: a 2006 review (Datta & Tipton) says the breathing response to sudden cold overrides conscious control, while the second study here reports that instructed volunteers could hold it back, at least in part.\n• The body can adapt: after six 3-minute dips, 8 men's breathing in the first 30 seconds of cold water fell from 47 to 24 breaths a minute, and it was still lower seven months later. A 2024 pooled analysis (Barwood) found a smaller average drop: 8 breaths a minute.\n• Cold shock comes long before hypothermia: a 2026 review (Leuci) says it can kill before the deep body even starts to cool. In 0-5 °C water the deep body is expected to cool by 2 to 4 °C an hour, but one kayaker in 3 °C water cooled by an estimated 10.6 °C an hour.\n• Breathing isn't the only danger: a 2017 review (Tipton) says heart rhythm problems set off by the plunge may explain more deaths than once thought.\n• Whether cold plunges make you healthier isn't settled: a 2025 review (Cain) found only 11 randomized trials, most of them small, and a 2026 review of 13 studies on mood and stress (Ngandeu Schepanski) called the evidence \"limited\".\n\n#shorts #coldplunge #polarplunge #icebath #coldwater #brain #newyear #science #anatomy #bodyscope\n\nSources:\nMantoni et al. 2007, Aviat Space Environ Med 78:374. https://pubmed.ncbi.nlm.nih.gov/17484338/\nMantoni et al. 2008, Aviat Space Environ Med 79:765. https://doi.org/10.3357/asem.2216.2008\nVrdoljak et al. 2026, Exp Physiol. https://doi.org/10.1113/EP093359\nDatta & Tipton 2006, J Appl Physiol. https://doi.org/10.1152/japplphysiol.01201.2005\nAinslie & Duffin 2009, Am J Physiol. https://doi.org/10.1152/ajpregu.91008.2008\nTipton 1989, Clin Sci. https://doi.org/10.1042/cs0770581\nBarwood et al. 2018, Front Psychol. https://doi.org/10.3389/fpsyg.2018.00510\nLeuci et al. 2026, J Appl Physiol. https://doi.org/10.1152/japplphysiol.00578.2026\nHawley et al. 2024, Wilderness Environ Med. https://doi.org/10.1177/10806032241272127\nButton et al. 2015, Physiol Behav. https://doi.org/10.1016/j.physbeh.2014.10.024\nBarwood et al. 2016, Physiol Behav. https://doi.org/10.1016/j.physbeh.2015.11.017\nTipton et al. 2000, Eur J Appl Physiol. https://doi.org/10.1007/s004210000255\nBarwood et al. 2024, J Therm Biol. https://doi.org/10.1016/j.jtherbio.2023.103775\nTipton et al. 2017, Exp Physiol. https://doi.org/10.1113/EP086283\nCain et al. 2025, PLoS One. https://doi.org/10.1371/journal.pone.0317615\nNgandeu Schepanski et al. 2026, Front Physiol. https://doi.org/10.3389/fphys.2026.1926423\n\n3D anatomy: BodyParts3D, The Database Center for Life Science, CC BY-SA 2.1 Japan. The arteries over the brain, the nerve signals and the water are drawn illustrations, and one fold of the frontal lobe that the atlas lacks was filled in. This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "tags": [
+   "cold plunge",
+   "ice bath",
+   "polar plunge",
+   "new year's day plunge",
+   "cold shock response",
+   "ice water",
+   "brain blood flow",
+   "cold water immersion",
+   "hyperventilation",
+   "what happens to your body",
+   "how the body works",
+   "human anatomy",
+   "3d anatomy",
+   "science shorts",
+   "bodyscope"
+  ],
+  "pinned_comment": "New Year's Day ice plunge: are you IN or OUT? 👇"
+ }
+}

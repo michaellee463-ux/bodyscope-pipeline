@@ -172,6 +172,10 @@ def main(ep):
 
     # 3) mix, gain to target loudness, limiter, re-measure
     mix = music + voice[:, None]
+    if (b / "sfx.wav").exists():        # optional quiet effects at the mix's own scale (web3d/sfx.py)
+        fx, _ = sf.read(b / "sfx.wav", dtype="float32")
+        fx = fx[: len(mix)]
+        mix[: len(fx)] += fx
     mix *= 10 ** ((TARGET_LUFS - lufs(mix)) / 20)
     sf.write(b / "mix_pre.wav", mix, SR, subtype="FLOAT")
     ff("-i", str(b / "mix_pre.wav"), "-af",

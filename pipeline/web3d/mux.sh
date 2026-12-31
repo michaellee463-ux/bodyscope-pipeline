@@ -4,6 +4,9 @@ set -euo pipefail
 EP="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 WORK="${BS_WORK:-/tmp/bs_render/$(basename "$EP")}"
 cd "$WORK"
+NEED=$(python3 -c "import json,math; t=json.load(open('$EP/build/timeline.json')); print(math.ceil(round(t['total']*t['fps'])/150))")
+GOT=$(ls segs/seg_*.mp4 | grep -vc part || true)
+[ "$GOT" -eq "$NEED" ] || { echo "REFUSED: $GOT pieces rendered, the video needs $NEED"; exit 1; }
 ls segs/seg_*.mp4 | sort | sed "s|^|file '|;s|$|'|" > list.txt
 A="$EP/build/mix.wav"
 ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -i "$A" -map 0:v -map 1:a \

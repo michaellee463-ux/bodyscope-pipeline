@@ -1,6 +1,8 @@
 // BodyScope 2D layer: captions, chapter cards, labels with pointers, panels and the drawn charts.
-// Everything is drawn on one 1920x1080 canvas over the 3D view. Text is logged for the dwell check.
-export const W = 1920, H = 1080;
+// Everything is drawn on one canvas over the 3D view: 1920x1080, or 1080x1920 for Shorts (setSize). Text is logged for the dwell check.
+export let W = 1920, H = 1080;
+export const setSize = (w, h) => { W = w; H = h; };
+export const SAFE = { l: 40, r: 950, t: 110, b: 1490 };        // Shorts: the app's buttons and title cover the rest
 export const C = {
   bg: '#060b1c', panel: 'rgba(9,16,38,.90)', line: 'rgba(255,255,255,.14)',
   white: '#f2f6ff', mute: '#9fb0d9', gold: '#ffd54a', red: '#ff5f7a', green: '#39d98a',
@@ -83,7 +85,8 @@ export function label(s, x, y, size, col, px, py, o = {}) {
   const bx = o.al === 'r' ? x - w : o.al === 'c' ? x - w / 2 : x;
   box(bx, y - h / 2, w, h, 12, 'rgba(7,13,32,.86)', col, 2, a);
   text(s, bx + w / 2, y, size, col, { a, max, g: o.g, lh: size * 1.2 });
-  const ex = px, ey = py, sx = px > bx + w ? bx + w : px < bx ? bx : px, sy = y;
+  const over = px > bx && px < bx + w, ex = px, ey = py, sx = over ? px : px <= bx ? bx : bx + w, sy = over ? (py < y ? y - h / 2 : y + h / 2) : y;   // leaves from the edge of the box, never across its letters
+  if (over && Math.abs(py - y) < h / 2) return;
   line2([sx, sy], [ex, ey], col, 2.5, a * .9, [8, 7]);
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); ctx.restore();
 }
@@ -92,7 +95,8 @@ export function chapter(s, t, a0, a1, o = {}) {
   const a = win(t, a0, a1, .3, .3); if (a <= .004) return;
   chip(s, o.x || 300, o.y || 86, o.size || 30, 'rgba(90,169,255,.16)', C.blue, { a, g: 'chapter' });
 }
-export function source(s, a = 1) { if (a <= .004) return; shade(H, H - 108, .82, 0); text(s, W / 2, H - 26, 21, '#c3cfee', { a: a * .95, f: 'in', wt: 600, st: 3, g: 'src' }); }
+export function source(s, a = 1) { // long-form only: a Short's bottom belongs to the app
+  if (a <= .004) return; shade(H, H - 108, .82, 0); text(s, W / 2, H - 26, 21, '#c3cfee', { a: a * .95, f: 'in', wt: 600, st: 3, g: 'src' }); }
 export function brand(a = .5) { text('BODYSCOPE', W - 150, 56, 30, 'rgba(255,255,255,' + a + ')', { wt: 800, g: 'brand' }); }
 export function tag(s, x, y, size = 22, col = C.mute) { text(s, x, y, size, col, { f: 'in', wt: 700, g: 'tag', al: 'r' }); }
 

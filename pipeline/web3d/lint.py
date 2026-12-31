@@ -23,6 +23,9 @@ WORDNUM = re.compile(r"\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|
                      r"ninety|hundred|thousand|million|billion)\b", re.I)
 
 
+COUNTERS = ("clock", "count")            # numbers running up to a value that is checked itself
+
+
 def main(ep):
     ep = Path(ep)
     s = json.loads((ep / "spec.json").read_text())
@@ -66,13 +69,21 @@ def main(ep):
         if ADVICE.search(x["say"]):
             bad.append(f"sentence {i}: reads as advice: {x['say']}")
         cap = (x.get("caption") or x["say"]).replace("*", "")
+        if x.get("captions"):                 # Shorts: "two to four | *key* words", digits spelled out by cap_map
+            cm = s.get("cap_map") or {}
+            cap = " ".join(cm.get(w.strip(".,:;?!"), w) for w in x["captions"].replace("*", "").replace("|", " ").split())
+            for ch in x["captions"].split("|"):
+                if len(ch.split()) > 5:
+                    bad.append(f"sentence {i}: caption chunk over 5 words: {ch.strip()!r}")
         a = re.sub(r"[^a-z]+", " ", x["say"].lower()).split()
         b = re.sub(r"[^a-z]+", " ", cap.replace("|", " ").lower()).split()
         if a != b:
             d = [w for w in b if w not in a][:4] + [w for w in a if w not in b][:4]
             bad.append(f"sentence {i}: caption words differ from the speech ({d})")
         texts.append(x["say"])
-    for t in s.get("screen_texts", []):
+    au = ep / "build" / "text_audit.json"       # everything the scene file really draws, once the audit has run
+    drawn = sorted({it["s"] for _, items in json.loads(au.read_text()) for it in items if it["g"] not in COUNTERS}) if au.exists() else []
+    for t in s.get("screen_texts", []) + drawn:
         for m in NUM.finditer(t):
             if not known(m.group(0)):
                 bad.append(f"UNVERIFIED NUMBER {m.group(0)} on screen: {t[:70]!r}")
@@ -89,6 +100,9 @@ def main(ep):
         bad.append("description must credit the atlas (BodyParts3D, CC BY-SA 2.1 Japan)")
     if ADVICE.search(URLISH.sub(" ", d)) or ADVICE.search(md.get("title", "")):
         bad.append("upload copy reads as advice")
+    tags = re.findall(r"#\w+", d)
+    if (s.get("format") or {}).get("kind") == "short" and (len(tags) != 10 or tags[0] != "#shorts" or tags[-1] != "#bodyscope"):
+        bad.append(f"a Short's description needs 10 hashtags from #shorts to #bodyscope, found {len(tags)}")
     if len(md.get("title", "")) > 100:
         bad.append("title over 100 characters")
     for m in NUM.finditer(URLISH.sub(" ", d) + " " + md.get("title", "")):
@@ -104,7 +118,7 @@ def main(ep):
         fail(bad)
     words = sum(len(x["say"].split()) for x in s["sentences"])
     print(f"lint ok: {len(s['sentences'])} sentences, {words} words, {len(s['facts'])} facts, "
-          f"{len(s['calc'])} computed values, description {len(d.encode())} bytes")
+          f"{len(s['calc'])} computed values, {len(drawn)} texts drawn on screen, description {len(d.encode())} bytes")
 
 
 def fail(bad):
