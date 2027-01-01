@@ -1,0 +1,406 @@
+{
+ "slug": "2027-01-01-what-a-hiccup-does",
+ "topic": "What happens inside you when you hiccup, and why nobody knows what hiccups are for (Claude's pick)",
+ "renderer": "web3d (three.js + Canvas 2D in headless Chromium; no Blender)",
+ "format": {
+  "kind": "short",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "min_s": 61,
+  "max_s": 75
+ },
+ "lead": 1.05,
+ "tail": 1.6,
+ "using_vidiq": "keyword research only: 'hiccups' 211,643 searches a month (up 45.8%, competition 59), 'why do we get hiccups' 25,176 (56)",
+ "voice": "Kokoro am_puck",
+ "sentences": [
+  {
+   "scene": "hook",
+   "kind": "normal",
+   "say": "This video has the hiccups. Count how many you hear.",
+   "captions": "This video | has the *hiccups.* | *Count* how many | you *hear.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "tease",
+   "kind": "normal",
+   "say": "Here is what each one does inside you, and the question science still can't answer.",
+   "captions": "Here is what | each one does | *inside you,* | and the question | science *still* | *can't answer.*",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "pull",
+   "kind": "normal",
+   "say": "Your diaphragm, the big muscle under your lungs, suddenly yanks down, and air rushes in.",
+   "captions": "Your *diaphragm,* | the big muscle | under your lungs, | suddenly | *yanks down,* | and *air rushes in.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "slam",
+   "kind": "normal",
+   "say": "About thirty-five milliseconds later, your vocal cords slam shut. That slam makes the sound.",
+   "captions": "About *35* | *milliseconds* later, | your *vocal cords* | *slam shut.* | That slam | makes *the sound.*",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "reflex",
+   "kind": "normal",
+   "say": "You don't choose it. A reflex in your brain stem fires it for you.",
+   "captions": "You *don't choose* it. | A *reflex* | in your *brain stem* | fires it for you.",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "trigger",
+   "kind": "normal",
+   "say": "Fizzy drinks, alcohol, or a very full stomach can set it off.",
+   "captions": "*Fizzy drinks,* | *alcohol,* | or a *very full* | *stomach* | can set it off.",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "record",
+   "kind": "normal",
+   "say": "It usually stops within minutes. But one man hiccupped for sixty-eight years.",
+   "captions": "It usually stops | within *minutes.* | But one man | hiccupped for | *68 years.*",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "womb",
+   "kind": "normal",
+   "say": "You likely hiccupped before you were born: from about week nine, before your first practice breaths.",
+   "captions": "You likely | hiccupped | *before you were born:* | from about *week 9,* | before your first | *practice breaths.*",
+   "pause_after": 0.18
+  },
+  {
+   "scene": "what",
+   "kind": "normal",
+   "say": "So what are hiccups for? Nobody knows.",
+   "captions": "So *what* are | hiccups *for?* | *Nobody knows.*",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "gills",
+   "kind": "normal",
+   "say": "One idea: they're a leftover from gills. A tadpole closes the same valve to keep water out of its lungs.",
+   "captions": "*One idea:* | they're a leftover | from *gills.* | A *tadpole* closes | the *same valve* | to keep water | *out of its lungs.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "burp",
+   "kind": "normal",
+   "say": "Another: they burp a baby, making room for more milk.",
+   "captions": "*Another:* | they *burp* a baby, | making room | for *more milk.*",
+   "pause_after": 1.0
+  },
+  {
+   "scene": "brain",
+   "kind": "normal",
+   "say": "A third: they train the brain. In newborns, hiccups set off waves of brain activity.",
+   "captions": "*A third:* | they *train the brain.* | In *newborns,* | hiccups set off | waves of | *brain activity.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "none",
+   "kind": "normal",
+   "say": "None of them is proven yet.",
+   "captions": "*None* of them | is *proven* yet.",
+   "pause_after": 0.2
+  },
+  {
+   "scene": "count",
+   "kind": "normal",
+   "say": "How many did you count? Comment your number.",
+   "captions": "*How many* | did you count? | *Comment* | your *number.*",
+   "pause_after": 1.05
+  },
+  {
+   "scene": "last",
+   "kind": "normal",
+   "say": "Yes. The last one counts too.",
+   "captions": "Yes. | The *last one* | *counts too.*",
+   "pause_after": 0.2
+  },
+  {
+   "scene": "card",
+   "kind": "normal",
+   "say": "Follow BodyScope for more.",
+   "captions": "Follow *BodyScope* | for more.",
+   "pause_after": 0
+  }
+ ],
+ "cap_map": {
+  "35": "thirty-five",
+  "68": "sixty-eight",
+  "9": "nine"
+ },
+ "facts": [
+  {
+   "id": "def",
+   "what": "what a hiccup is",
+   "value": "sudden contraction of the diaphragm and rib muscles",
+   "source": "Nausheen et al. 2016, SpringerPlus 5:1357, doi 10.1186/s40064-016-3034-3",
+   "quote": "Hiccups are the sudden involuntary contractions of the diaphragm and intercostal muscles."
+  },
+  {
+   "id": "air",
+   "what": "air rushes in, then the larynx closes",
+   "value": "hic",
+   "source": "Chang & Lu 2012, J Neurogastroenterol Motil 18:123, doi 10.5056/jnm.2012.18.2.123",
+   "quote": "Hiccup is the sudden onset of erratic diaphragmatic and intercostal muscle contraction and immediately followed by laryngeal closure. The abrupt air rush into lungs elicits a \"hic\" sound."
+  },
+  {
+   "id": "ms35",
+   "what": "delay from the muscle jerk to the closing vocal cords",
+   "value": "about 35 milliseconds",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "the sound made by the abrupt closure of the vocal cords approximately 35 milliseconds after the forceful contraction of the respiratory muscles."
+  },
+  {
+   "id": "ms35b",
+   "what": "the same delay, second source",
+   "value": "35 milliseconds",
+   "source": "Kahrilas & Shi 1997, Gut 41(5):712-3, doi 10.1136/gut.41.5.712",
+   "quote": "Thirty five milliseconds after inspiratory activation, the recurrent laryngeal nerve effects glottic closure."
+  },
+  {
+   "id": "ms35c",
+   "what": "the same delay, third source",
+   "value": "about 35 ms",
+   "source": "Straus et al. 2003, BioEssays 25(2):182-8, doi 10.1002/bies.10224",
+   "quote": "This occurs about 35 ms after the beginning of inspiratory flow and is responsible for the peculiar sound."
+  },
+  {
+   "id": "sound",
+   "what": "what makes the sound",
+   "value": "the glottis closing",
+   "source": "Seifi & Fox 2022, BMJ Open Gastroenterol 9:e000918, doi 10.1136/bmjgast-2022-000918",
+   "quote": "the 'Hic' sound occurs due to rapid closure of the glottis"
+  },
+  {
+   "id": "left",
+   "what": "which half pulls",
+   "value": "often only the left half",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "often unilateral, involving only the left hemi-diaphragm"
+  },
+  {
+   "id": "rate",
+   "what": "how often",
+   "value": "4 to 60 a minute, steady in one person",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "hiccups usually occur at a rate of 4-60 per minute. The frequency remains fairly constant in the individual"
+  },
+  {
+   "id": "stem",
+   "what": "where the reflex is run",
+   "value": "the brain stem (medulla)",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "The central component of the reflex lies in the medulla"
+  },
+  {
+   "id": "stem26",
+   "what": "where the reflex is run, newest review",
+   "value": "pons and medulla",
+   "source": "Aubignat 2026, Rev Med Interne 47(12):662-8, doi 10.1016/j.revmed.2026.06.010",
+   "quote": "The pathophysiology involves a reflex arc comprising the phrenic and vagus nerves, integrated at the pontomedullary level."
+  },
+  {
+   "id": "stemmid",
+   "what": "where the reflex is run, another view",
+   "value": "midbrain",
+   "source": "Nausheen et al. 2016, SpringerPlus 5:1357, doi 10.1186/s40064-016-3034-3",
+   "quote": "(2) the central processing unit in the midbrain"
+  },
+  {
+   "id": "trig1",
+   "what": "what sets it off",
+   "value": "full stomach, eating fast, fizzy drinks",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "can be triggered by gastric distention, rapid eating, or drinking carbonated beverages"
+  },
+  {
+   "id": "trig2",
+   "what": "what sets it off; how long it lasts",
+   "value": "large meal, alcohol; a few minutes",
+   "source": "Nausheen et al. 2016, SpringerPlus 5:1357, doi 10.1186/s40064-016-3034-3",
+   "quote": "common in healthy individuals after a large meal, intake of alcoholic beverages, or sudden excitement ... disappear in a few minutes"
+  },
+  {
+   "id": "record",
+   "what": "the longest attack of hiccups",
+   "value": "Charles Osborne (USA, 1894-1991), 1922 to February 1990, 68 years",
+   "source": "Guinness World Records, Longest attack of hiccups",
+   "quote": "Charles Osborne (USA, 1894-1991) started hiccoughing in 1922 while attempting to weigh a hog before slaughtering it. He continued until a morning in February 1990."
+  },
+  {
+   "id": "week9",
+   "what": "how early hiccups start",
+   "value": "9 weeks of pregnancy",
+   "source": "Whitehead et al. 2019, Clin Neurophysiol 130(12):2216-21, doi 10.1016/j.clinph.2019.09.008",
+   "quote": "hiccups are present from just nine weeks gestational age"
+  },
+  {
+   "id": "before",
+   "what": "hiccups come before breathing movements",
+   "value": "before",
+   "source": "Straus et al. 2003, BioEssays 25(2):182-8, doi 10.1002/bies.10224",
+   "quote": "Hiccoughs appear before breathing movements"
+  },
+  {
+   "id": "before2",
+   "what": "the same, second source",
+   "value": "before",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "before swallowing or respiratory reflexes appear"
+  },
+  {
+   "id": "wk26",
+   "what": "hiccups before week 26",
+   "value": "the main movement of the diaphragm",
+   "source": "Pillai & James 1990, Arch Dis Child 65:1072, doi 10.1136/adc.65.10_spec_no.1072",
+   "quote": "hiccups were the predominant diaphragmatic movement before 26 weeks' gestational age"
+  },
+  {
+   "id": "unknown",
+   "what": "what they are for",
+   "value": "unknown",
+   "source": "Straus et al. 2003, BioEssays 25(2):182-8, doi 10.1002/bies.10224",
+   "quote": "The exact origin and physiological significance of hiccoughs are unknown"
+  },
+  {
+   "id": "gills",
+   "what": "idea 1",
+   "value": "left over from gill breathing",
+   "source": "Straus et al. 2003, BioEssays 25(2):182-8, doi 10.1002/bies.10224",
+   "quote": "leading to the hypothesis that hiccough is the expression of archaic motor patterns and particularly the motor pattern of gill ventilation in bimodal breathers such as most frogs."
+  },
+  {
+   "id": "tadpole",
+   "what": "what a tadpole does",
+   "value": "water over the gills, glottis closed",
+   "source": "Straus et al. 2003, BioEssays 25(2):182-8, doi 10.1002/bies.10224",
+   "quote": "continually push water from the buccal cavity over the gills ... the glottis is closed to prevent flooding the lung"
+  },
+  {
+   "id": "burp",
+   "what": "idea 2",
+   "value": "clears swallowed air so a baby can drink more",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "The hiccup may have evolved to remove swallowed air from the stomach, which may help suckling mammals to consume more milk."
+  },
+  {
+   "id": "noproof",
+   "what": "is idea 2 proven",
+   "value": "no",
+   "source": "Howes 2012, BioEssays 34(6):451-3, doi 10.1002/bies.201100194",
+   "quote": "There is, as yet, no proof for this hypothesis"
+  },
+  {
+   "id": "waves",
+   "what": "idea 3: what was measured",
+   "value": "13 infants, 1,316 contractions, three brain waves after each",
+   "source": "Whitehead et al. 2019, Clin Neurophysiol 130(12):2216-21, doi 10.1016/j.clinph.2019.09.008",
+   "quote": "Each diaphragm contraction evoked two initial event-related potentials with negativity predominantly across the central region, and a third event-related potential with positivity maximal across the central region."
+  },
+  {
+   "id": "train",
+   "what": "idea 3",
+   "value": "may help the brain learn to sense the body from inside",
+   "source": "Whitehead et al. 2019, Clin Neurophysiol 130(12):2216-21, doi 10.1016/j.clinph.2019.09.008",
+   "quote": "may provide the necessary information for the formation of interoceptive representations"
+  }
+ ],
+ "calc": [
+  {
+   "id": "years",
+   "expr": "1990-1922",
+   "between": [
+    68,
+    68
+   ],
+   "why": "1922 to 1990 is 68 years, the number Guinness gives"
+  },
+  {
+   "id": "hics",
+   "expr": "8",
+   "between": [
+    8,
+    8
+   ],
+   "why": "hiccup sounds in the video: one at the start, one after lines 1, 3, 5, 6, 8, 10 and 13"
+  }
+ ],
+ "allowed_numbers": [
+  {
+   "n": 1,
+   "why": "idea number; list number"
+  },
+  {
+   "n": 2,
+   "why": "idea number; list number"
+  },
+  {
+   "n": 3,
+   "why": "idea number; list number"
+  },
+  {
+   "n": 4,
+   "why": "list number"
+  },
+  {
+   "n": 0,
+   "why": "the start of the 35 ms bar"
+  },
+  {
+   "n": 2.1,
+   "why": "licence version"
+  },
+  {
+   "n": 2003,
+   "why": "year of a paper"
+  },
+  {
+   "n": 2012,
+   "why": "year of a paper"
+  },
+  {
+   "n": 2019,
+   "why": "year of a paper"
+  }
+ ],
+ "atlas": "BodyParts3D 3.0 STL (The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, skeleton, lungs, heart, great vessels, diaphragm, stomach, esophagus, windpipe, bronchi, thyroid cartilage, hyoid, brain. Vocal cords, nerves, tadpole, unborn baby, bubbles and milk are drawn (pipeline/web3d/blobs.py and scene/main.js) and marked ILLUSTRATION.",
+ "thumbnail": {
+  "size": [
+   1080,
+   1920
+  ],
+  "text": [
+   "WHY DO WE",
+   "HICCUP?",
+   "HIC!",
+   "COUNT THEM"
+  ]
+ },
+ "metadata": {
+  "title": "Why Do We Get Hiccups? Count the Ones in This Video 👀",
+  "description": "This video has the hiccups on purpose. How many did you count? The answer is further down.\n\nWhat happens inside you when you hiccup:\n1. The diaphragm, the big muscle under your lungs (often only its left half), and the muscles between your ribs suddenly pull, and air rushes in.\n2. About 35 milliseconds later, your vocal cords snap shut. That sudden stop makes the \"hic\".\n3. You don't choose it. It's a reflex run by the brain stem, with nerves to and from the diaphragm. Reviews still differ on the exact spot.\n\nWhat can set it off: fizzy drinks, alcohol, a very full stomach, eating fast. Most bouts stop by themselves within minutes. Each person tends to keep a steady rhythm, somewhere between 4 and 60 hiccups a minute.\n\nThe record: Charles Osborne (USA, 1894-1991) started hiccupping in 1922 and went on until February 1990. Guinness World Records lists it as the longest attack of hiccups: 68 years.\n\nBefore birth: hiccups are seen from about week 9 of pregnancy, before the first breathing movements. Until about week 26 they are the main movement the diaphragm makes.\n\nSo what are hiccups for? Nobody knows. Three ideas, none of them proven:\n• A leftover from gills (Straus 2003). Tadpoles push water over their gills while the glottis, the gap between the vocal cords, stays shut to keep it out of the lungs. A hiccup also shuts the glottis in the middle of a breath in.\n• A built-in burp (Howes 2012). A hiccup may help clear swallowed air from a nursing baby's stomach, which leaves more room for milk.\n• Brain training (Whitehead 2019). In 13 newborns, each hiccup was followed by three waves of brain activity, which may help the brain learn to sense the body from the inside.\n\nTHE ANSWER: 8 hiccups you can hear, counting the one at the very start and the last one.\n\nHow many did you count? Comment your number 👇\n\n#shorts #hiccups #hiccup #diaphragm #vocalcords #anatomy #humanbody #science #didyouknow #bodyscope\n\nSources:\nHowes 2012, BioEssays. https://doi.org/10.1002/bies.201100194\nStraus et al. 2003, BioEssays. https://doi.org/10.1002/bies.10224\nWhitehead et al. 2019, Clin Neurophysiol. https://doi.org/10.1016/j.clinph.2019.09.008\nKahrilas & Shi 1997, Gut. https://doi.org/10.1136/gut.41.5.712\nNausheen et al. 2016, SpringerPlus. https://doi.org/10.1186/s40064-016-3034-3\nChang & Lu 2012, J Neurogastroenterol Motil. https://doi.org/10.5056/jnm.2012.18.2.123\nAubignat 2026, Rev Med Interne. https://doi.org/10.1016/j.revmed.2026.06.010\nPillai & James 1990, Arch Dis Child. https://doi.org/10.1136/adc.65.10_spec_no.1072\nSeifi & Fox 2022, BMJ Open Gastroenterol. https://doi.org/10.1136/bmjgast-2022-000918\nGuinness World Records: https://www.guinnessworldrecords.com/world-records/67619-longest-attack-of-hiccups and https://www.guinnessworldrecords.com/news/2023/7/extreme-measures-person-with-68-year-attack-of-hiccups-took-to-try-and-stop-them-754877\n\n3D anatomy: BodyParts3D, The Database Center for Life Science, CC BY-SA 2.1 Japan. The vocal cords, nerves, tadpole, unborn baby, bubbles and milk are drawn illustrations. The hiccup is shown in slow motion, and the hiccup sounds are computer-made. This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "tags": [
+   "hiccups",
+   "why do we get hiccups",
+   "what are hiccups",
+   "what causes hiccups",
+   "hiccup",
+   "diaphragm",
+   "vocal cords",
+   "longest hiccups",
+   "charles osborne hiccups",
+   "baby hiccups in womb",
+   "how the body works",
+   "human anatomy",
+   "3d anatomy",
+   "science shorts",
+   "bodyscope"
+  ],
+  "pinned_comment": "How many hiccups did you count? 👇"
+ }
+}

@@ -68,6 +68,8 @@ def main(ep):
             bad.append(f"sentence {i}: digits in say (numbers must be words for the voice): {x['say']}")
         if ADVICE.search(x["say"]):
             bad.append(f"sentence {i}: reads as advice: {x['say']}")
+        if (s["format"].get("kind") == "short") and not x.get("captions"):
+            bad.append(f"sentence {i}: no captions, and every spoken word has to be on screen: {x['say']!r}")
         cap = (x.get("caption") or x["say"]).replace("*", "")
         if x.get("captions"):                 # Shorts: "two to four | *key* words", digits spelled out by cap_map
             cm = s.get("cap_map") or {}

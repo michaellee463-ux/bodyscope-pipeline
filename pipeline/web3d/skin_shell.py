@@ -28,6 +28,12 @@ for n_ in np.unique(nn):
 CL = int(sys.argv[3]) if len(sys.argv) > 3 else 11
 lab, n = ndi.label(~ndi.binary_dilation(occ, iterations=CL))
 outside = ndi.binary_dilation(lab == lab[0, 0, 0], iterations=CL + (int(sys.argv[4]) if len(sys.argv) > 4 else 14), mask=~occ)
+# the armpits are deep, narrow folds: let the outside run right up into them, or the wall ends in dark splinters there
+ax = np.zeros_like(occ); bx = lambda v_, k: np.clip(((np.array(v_) - lo[k]) / VX).astype(int), 0, dim[k])
+(z0, z1) = bx((1020, 1420), 2)
+for xs in ((95, 260), (-260, -95)):
+    x0, x1 = bx(xs, 0); ax[x0:x1, :, z0:z1] = True
+outside |= ndi.binary_dilation(outside & ax, iterations=90, mask=~occ & ax)
 near = ndi.binary_dilation(outside, iterations=1, structure=np.ones((3, 3, 3)))
 c = t.mean(1); i = ((c - lo) / VX).astype(int)
 keep = near[i[:, 0], i[:, 1], i[:, 2]]
@@ -93,6 +99,12 @@ for side in (1, -1):
 cx = np.abs(shell.mean(1)); zc = shell.mean(1)[:, 2]
 under = (zc > Z0 + 8) & (zc < 922) & (cx[:, 0] < np.interp(zc, [655, 800, 962], [205, 200, 172]))
 under |= (cx[:, 0] < 70) & (shell.mean(1)[:, 1] < -120) & (zc > 640) & (zc < 959)       # front centre: no skin may show through the shorts
-s = shrink(shell[~under], 3.4); write(f'{out}/SKIN.stl', s); print('skin 3.4 mm', len(s))
+def close_holes(t, n):
+    """Close every hole of up to n edges (armpits, nostrils, soles). The cut under the shorts is larger and stays open."""
+    import pymeshfix                                         # pip install pymeshfix
+    v, f = np.unique(np.round(t.reshape(-1, 3), 2), axis=0, return_inverse=True); f = f.reshape(-1, 3)
+    m = pymeshfix.PyTMesh(); m.set_quiet(True); m.load_array(v, f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])])
+    print('holes closed', m.fill_small_boundaries(nbe=n, refine=True)); v, f = m.return_arrays(); return v[f]
+s = close_holes(shrink(shell[~under], 3.4), 95); write(f'{out}/SKIN.stl', s); print('skin 3.4 mm', len(s))
 b = shrink(shell[zc > 1085], 6.5); write(f'{out}/BUST.stl', b); print('bust 6.5 mm', len(b))
 tri = np.array(tri); write(f'{out}/SHORTS.stl', tri); print('shorts', len(tri), tri.reshape(-1, 3).min(0).round(), tri.reshape(-1, 3).max(0).round())
