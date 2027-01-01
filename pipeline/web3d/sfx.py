@@ -5,7 +5,7 @@ that file under the voice when it exists. Everything is generated here from nois
 is deterministic.
 """
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, lfilter, sosfilt
 
 SR = 48000
 
@@ -76,4 +76,63 @@ def firework(seed=3):
     x = low(r.standard_normal(n), 150) * np.exp(-t * 6) * 6
     c = band(r.standard_normal(n), 2200, 6500) * (r.random(n) > .9985)
     x += np.convolve(c, np.exp(-np.arange(500) / 90), "same") * np.exp(-((t - .5) / .35) ** 2) * 2.5
+    return (x / np.abs(x).max()).astype(np.float32)
+
+
+def _res(x, f, bw):
+    """One resonance of the mouth and throat (a formant)."""
+    r, th = np.exp(-np.pi * bw / SR), 2 * np.pi * f / SR
+    return lfilter([1 - r], [1, -2 * r * np.cos(th), r * r], x)
+
+
+def hiccup(seed=1, pitch=1.0, bump=.0):
+    """A hiccup: a very short voiced breath in, cut off by the closing vocal cords (bump adds a low thump, but that
+    makes it sound like a "plop"). The numbers were tuned (2027-01-01) until two AudioSet sound taggers called the
+    result "Hiccup" first; seeds 2, 3, 4 and 7 score best (0.4 to 0.66)."""
+    r = np.random.default_rng(seed)
+    n = int(.052 * SR)
+    u, t = np.arange(n) / n, np.arange(n) / SR
+    f0 = (378 + (579 - 378) * u ** .85) * pitch              # the voice jumps up while the air rushes in
+    f0 = f0 * (1 + .021 * np.convolve(r.standard_normal(n), np.ones(400) / 20, "same"))
+    fr = np.cumsum(f0) / SR
+    fr -= np.floor(fr)
+    g = np.where(fr < .55, np.sin(np.pi * fr / .55) ** 2, 0)
+    src = lfilter([.577], [1, -.423], np.diff(g, prepend=0) * 20)
+    src /= np.abs(src).max() + 1e-9
+    s = src + .755 * band(r.standard_normal(n), 600, 6000) * .5 * (.4 + .6 * g)
+    k = 1.004
+    y = _res(s, 284 * k, 90) * 6 + .8 * _res(s, 1622 * k, 130) * 9 + .5 * _res(s, 3097.5, 190) * 12 + .05 * s
+    y = y * np.minimum(1, t / .0559) * np.minimum(1, (n - np.arange(n)) / (.00626 * SR))   # swells, then stops dead
+    y /= np.abs(y).max() + 1e-9
+    m = int(.1156 * SR)                                      # the gasp just before
+    pre = band(r.standard_normal(m + 1), 500, 4500)[:m] * np.linspace(0, 1, m) ** 2
+    x = np.concatenate([pre / (np.abs(pre).max() + 1e-9) * .087, y, np.zeros(int(.25 * SR))])
+    tt = np.arange(len(x)) / SR - m / SR
+    b = np.clip(tt + .035, 0, None)                          # the diaphragm pulls about 35 ms before the cords close
+    x += bump * np.sin(2 * np.pi * (74 + 50 * np.exp(-b * 35)) * b) * np.exp(-b * 17) * np.minimum(1, b / .006)
+    c = int(.22 * SR)
+    ir = band(r.standard_normal(c) * np.exp(-np.arange(c) / SR * 26), 200, 5000)
+    x = np.convolve(x, np.concatenate([[1], np.zeros(200), ir / np.sqrt((ir ** 2).sum()) * .23]))[:len(x)]
+    return (x / np.abs(x).max()).astype(np.float32), m / SR  # the sound, and where the voiced part starts in it
+
+
+def fizz(dur, seed=4):
+    """Carbonated drink: thousands of tiny clicks."""
+    r = np.random.default_rng(seed)
+    n = int(dur * SR)
+    x = band(r.standard_normal(n) * (r.random(n) > .996), 2500, 11000)
+    x = x / (np.abs(x).max() + 1e-9) + .05 * band(r.standard_normal(n), 4000, 10000)
+    return (x * np.clip(np.arange(n) / SR / .2, 0, 1) * np.clip((n - np.arange(n)) / SR / .3, 0, 1)).astype(np.float32)
+
+
+def bubbles(dur, seed=5, rate=7):
+    """Soft underwater bubbles."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(int(dur * SR))
+    for _ in range(int(dur * rate)):
+        f, d, a = 240 + r.random() * 520, .03 + r.random() * .04, int(r.random() * (dur - .25) * SR)
+        k = np.arange(int(d * 4 * SR)) / SR
+        b = np.sin(2 * np.pi * (f * k + f * 1.6 * k * k)) * np.exp(-k / d) * np.minimum(1, k / .006) * (.4 + .6 * r.random())
+        z = min(len(x), a + len(b))
+        x[a:z] += b[:z - a]
     return (x / np.abs(x).max()).astype(np.float32)

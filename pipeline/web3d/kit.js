@@ -87,8 +87,8 @@ export function label(s, x, y, size, col, px, py, o = {}) {
   text(s, bx + w / 2, y, size, col, { a, max, g: o.g, lh: size * 1.2 });
   const over = px > bx && px < bx + w, ex = px, ey = py, sx = over ? px : px <= bx ? bx : bx + w, sy = over ? (py < y ? y - h / 2 : y + h / 2) : y;   // leaves from the edge of the box, never across its letters
   if (over && Math.abs(py - y) < h / 2) return;
-  line2([sx, sy], [ex, ey], col, 2.5, a * .9, [8, 7]);
-  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); ctx.restore();
+  line2([sx, sy], [ex, ey], 'rgba(4,10,28,.72)', 9, a); line2([sx, sy], [ex, ey], col, 4.5, a);      // a solid line with a dark edge: readable on any organ colour
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.strokeStyle = 'rgba(4,10,28,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ex, ey, 9, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
 }
 // chapter card, top left
 export function chapter(s, t, a0, a1, o = {}) {

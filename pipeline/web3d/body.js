@@ -75,6 +75,15 @@ export function fade(mesh, u) {                              // u 0..1 opacity, 
   mesh.material.opacity = top * u; mesh.material.depthWrite = top * u > .9;
 }
 
+// The diaphragm and everything that touches it move together: how far a point sinks (scene units) when the muscle pulls by
+// `pull`. The left half (x > 0) moves more, as in most hiccups. Shared by glass({pull: true}) and soft().
+export const PULL = `uniform float pull; float sink(vec3 p){ return pull * (1. - smoothstep(11.9, 13.3, p.y)) * smoothstep(10.2, 11.6, p.y) * mix(.62, 1., smoothstep(-.35, .35, p.x)); }`;
+// gives a standard material the same movement: soft(material, { pull: uniform }); `warp` is extra GLSL working on `transformed`
+export function soft(m, u = {}, warp = '', head = '') {
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, u); sh.vertexShader = (u.pull ? PULL + '\n' : '') + head + '\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (u.pull ? 'transformed.y -= sink(position);\n' : '') + warp); };
+  m.customProgramCacheKey = () => 'soft' + !!u.pull + warp; return m;
+}
+
 // Glass skin: the outline glows, the middle is nearly clear, so organs show through and the figure stays modest.
 // Below waterY (scene units) it turns to the cold colour; `cold` 0..1 is how strongly.
 export function glass(geo, o = {}) {
@@ -83,10 +92,11 @@ export function glass(geo, o = {}) {
     uniforms: {
       rim: { value: new THREE.Color(o.rim || '#bfe0ff') }, inner: { value: new THREE.Color(o.inner || '#7fb2e8') },
       coldRim: { value: new THREE.Color(o.coldRim || '#5fe0ff') }, a0: { value: o.a0 ?? .07 }, a1: { value: o.a1 ?? .85 },
-      pw: { value: o.pw ?? 2.0 }, waterY: { value: -100 }, cold: { value: 0 }, fade: { value: 1 }, pulse: { value: -1 }, chest: { value: 0 }, deep: { value: 0 },
+      pw: { value: o.pw ?? 2.0 }, waterY: { value: -100 }, cold: { value: 0 }, fade: { value: 1 }, pulse: { value: -1 }, chest: { value: 0 }, deep: { value: 0 }, ...(o.uniforms || {}),
     },
-    vertexShader: `uniform float chest; varying vec3 vN; varying vec3 vV; varying float vY;
-      void main(){ vec3 q = position + normal * chest * exp(-pow((position.y - 12.4) / 1.05, 2.)) * (1. - smoothstep(1.35, 1.75, abs(position.x))); vec4 w = modelMatrix * vec4(q,1.); vY = w.y; vec4 mv = viewMatrix * w; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    vertexShader: (o.pull ? PULL + '\n' : '') + (o.head || '') + `
+      uniform float chest; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main(){ vec3 q = position + normal * chest * exp(-pow((position.y - 12.4) / 1.05, 2.)) * (1. - smoothstep(1.35, 1.75, abs(position.x))); ${o.pull ? 'q.y -= sink(position);' : ''} ${o.warp || ''} vec4 w = modelMatrix * vec4(q,1.); vY = w.y; vec4 mv = viewMatrix * w; vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform vec3 rim, inner, coldRim; uniform float a0, a1, pw, waterY, cold, fade, pulse, deep; varying vec3 vN; varying vec3 vV; varying float vY;
       void main(){ float d = abs(dot(normalize(vN), normalize(vV))); float f = pow(1. - d, pw);
         float under = smoothstep(waterY + .06, waterY - .06, vY) * cold;

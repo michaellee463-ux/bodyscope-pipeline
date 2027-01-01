@@ -170,6 +170,14 @@ def main(ep):
     music *= 10 ** ((v_l - MUSIC_BELOW_VOICE_DB - m_l) / 20)
     sf.write(b / "music.wav", music, SR, subtype="PCM_24")
 
+    if (b / "music_gain.json").exists():   # optional [[start, end, gain], ...]: the music ducks or stops for a moment
+        k = np.ones(len(music), np.float32)
+        for a, z, g in json.loads((b / "music_gain.json").read_text()):
+            i, j = int(a * SR), int(z * SR)
+            k[i:j] = np.minimum(k[i:j], g)
+        w = int(.016 * SR)
+        music *= np.convolve(k, np.ones(w, np.float32) / w, "same")[:, None].clip(0, 1)
+
     # 3) mix, gain to target loudness, limiter, re-measure
     mix = music + voice[:, None]
     if (b / "sfx.wav").exists():        # optional quiet effects at the mix's own scale (web3d/sfx.py)

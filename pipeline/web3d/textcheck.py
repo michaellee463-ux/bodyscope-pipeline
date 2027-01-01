@@ -3,9 +3,11 @@
     python3 pipeline/web3d/textcheck.py <episode_dir>      (needs build/text_audit.json from render.js audit)
 
 Rules (docs/PRODUCTION_STANDARDS.md and learnings.md): a text of 3 or more words that nobody speaks must be
-readable (60% opacity or more) for at least 3 s and at least 0.3 s a word; any label at least 1.5 s.
+readable (60% opacity or more) for at least 3 s and at least 0.3 s a word; any label at least 1.5 s. A text counts
+as spoken when the narrator says every one of its words while it is on screen (0.7 s of slack at both ends).
 """
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -31,10 +33,13 @@ def main(ep):
                 else:
                     r.append([t, t])
     end, notes = au[-1][0], []
+    clean = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
+    said = [(w["t"], clean(w["w"])) for l in tl["lines"] for w in l.get("words", [])]
+    spoken = lambda s, a0, a1: {clean(w) for w in s.split()} <= {w for t, w in said if a0 - .7 <= t <= a1 + .7} | {""}
     for (s, g), rs in sorted(runs.items(), key=lambda kv: kv[1][0][0]):
         n = len(s.split())
-        need = max(3.0, 0.3 * n) if n >= 3 else 1.5
         for a0, a1 in rs:
+            need = max(3.0, 0.3 * n) if n >= 3 and not spoken(s, a0, a1) else 1.5
             if a1 - a0 + STEP + 1e-9 < need and a1 < end:
                 notes.append(f"SHORT {a0:.1f}s {s!r} readable {a1 - a0 + STEP:.1f}s, needs {need:.1f}s ({g})")
     # outside the frame / overlapping boxes at the same moment

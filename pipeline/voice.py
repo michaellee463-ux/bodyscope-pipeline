@@ -210,7 +210,8 @@ def main(ep):
         y = (y * 10 ** (gain_db / 20)).astype(np.float32)
         clips.append((y, comma_log, lufs, gain_db))
 
-    out, timings, t = [], [], 0.0
+    lead = float(spec.get("lead", 0.0))          # silence before the first word (a sound effect or a picture goes first)
+    out, timings, t = [np.zeros(int(round(lead * SR)), dtype=np.float32)], [], lead
     n = len(clips)
     for i, ((y, comma_log, lufs, gain_db), s) in enumerate(zip(clips, spec["sentences"])):
         kind = s.get("kind", "normal")
