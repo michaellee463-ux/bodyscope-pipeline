@@ -1,0 +1,461 @@
+{
+ "slug": "2027-01-02-why-stomach-growls",
+ "topic": "Why your stomach growls: the cleaning wave between meals, and where you are on its clock (Claude's pick)",
+ "renderer": "web3d (three.js + Canvas 2D in headless Chromium; no Blender)",
+ "format": {
+  "kind": "short",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "min_s": 61,
+  "max_s": 75
+ },
+ "lead": 1.25,
+ "tail": 1.6,
+ "using_vidiq": "keyword research only: 'stomach growling' 83,229 searches a month (US 43%, up 81%, competition 52), 'growling stomach' 80,657 (44), 'stomach noises' 13,686 (up 116.9%, 32)",
+ "voice": "Kokoro am_puck",
+ "sentences": [
+  {
+   "scene": "hook",
+   "kind": "normal",
+   "say": "Hear that? Your stomach isn't just hungry. It's cleaning itself.",
+   "captions": "*Hear that?* | Your *stomach* | isn't just hungry. | It's *cleaning itself.*",
+   "pause_after": 0.15
+  },
+  {
+   "scene": "timer",
+   "kind": "normal",
+   "say": "It runs on a timer, and right now you're somewhere on it. Let's find out where.",
+   "captions": "It runs on | a *timer,* | and *right now* | you're somewhere | *on it.* | Let's find out | *where.*",
+   "pause_after": 0.25
+  },
+  {
+   "scene": "bite",
+   "kind": "normal",
+   "say": "Take a bite, and the cleaning stops. For the next few hours, your stomach grinds and empties.",
+   "captions": "Take *a bite,* | and the cleaning | *stops.* | For the next | *few hours,* | your stomach | *grinds and empties.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "motilin",
+   "kind": "normal",
+   "say": "Around hour four, it's nearly empty, and a hormone called motilin calls in the cleaners.",
+   "captions": "Around *hour 4,* | it's *nearly empty,* | and a hormone | called *motilin* | calls in | *the cleaners.*",
+   "pause_after": 0.12,
+   "phonemes": [
+    [
+     "mˈoʊɾɪlˌɪn",
+     "moʊtˈɪlɪn"
+    ]
+   ]
+  },
+  {
+   "scene": "clench",
+   "kind": "normal",
+   "say": "Your stomach clenches hard, about three times a minute, and shoves the leftovers out.",
+   "captions": "Your stomach | *clenches hard,* | about *3 times* | a minute, | and shoves | the *leftovers out.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "roll",
+   "kind": "normal",
+   "say": "Then the squeeze rolls on, down through your small intestine.",
+   "captions": "Then *the squeeze* | *rolls on,* | down through your | *small intestine.*",
+   "pause_after": 0.2
+  },
+  {
+   "scene": "noise",
+   "kind": "normal",
+   "say": "So why the noise? Gas. Pushed through liquid, bubbles wobble, and ring like tiny bells.",
+   "captions": "So *why* | the *noise?* | *Gas.* | Pushed through liquid, | *bubbles wobble,* | and *ring* | like tiny bells.",
+   "pause_after": 0.15
+  },
+  {
+   "scene": "pitch",
+   "kind": "normal",
+   "say": "Small ones sing high. Big ones go low.",
+   "captions": "*Small* ones | sing *high.* | *Big* ones | go *low.*",
+   "pause_after": 0.9
+  },
+  {
+   "scene": "loud",
+   "kind": "normal",
+   "say": "Scientists put microphones on fasting bellies. During the wave, they made about twice as much sound.",
+   "captions": "Scientists put | *microphones* | on *fasting bellies.* | During *the wave,* | they made about | *twice* as much | *sound.*",
+   "pause_after": 0.15
+  },
+  {
+   "scene": "hunger",
+   "kind": "normal",
+   "say": "Now the strange part. That wave can make you hungry. In one study, hunger more than doubled.",
+   "captions": "Now the | *strange part.* | That wave can | *make you hungry.* | In one study, | *hunger* more than | *doubled.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "fade",
+   "kind": "normal",
+   "say": "Then it passes, and hunger can ease until the next wave.",
+   "captions": "Then *it passes,* | and hunger | can *ease* | until the | *next wave.*",
+   "pause_after": 0.12
+  },
+  {
+   "scene": "again",
+   "kind": "normal",
+   "say": "Roughly two hours later, it starts again.",
+   "captions": "Roughly *2 hours* | later, | it *starts again.*",
+   "pause_after": 0.15
+  },
+  {
+   "scene": "after",
+   "kind": "normal",
+   "say": "A growl right after lunch? That's food on the move, not the cleaners.",
+   "captions": "A growl right | *after lunch?* | That's *food* | *on the move,* | not the cleaners.",
+   "pause_after": 0.2
+  },
+  {
+   "scene": "ask",
+   "kind": "normal",
+   "say": "So, are you under four hours, or over? Comment under, or over.",
+   "captions": "So, are you | under *4 hours,* | or *over?* | Comment *under,* | or *over.*",
+   "pause_after": 0.15
+  },
+  {
+   "scene": "card",
+   "kind": "normal",
+   "say": "Follow BodyScope for more.",
+   "captions": "Follow *BodyScope* | for more.",
+   "pause_after": 0
+  }
+ ],
+ "cap_map": {
+  "4": "four",
+  "3": "three",
+  "2": "two"
+ },
+ "facts": [
+  {
+   "id": "house",
+   "what": "what the wave does",
+   "value": "housekeeping",
+   "source": "Du et al. 2018, Sensors 18(12):4240, doi 10.3390/s18124240",
+   "quote": "The MMC is a cyclic, recurring motility pattern that occurs in the stomach and small bowel during fasting. It has a housekeeping role, ensuring contents move forward through the gastrointestinal tract."
+  },
+  {
+   "id": "house2",
+   "what": "the same, and its link to hunger",
+   "value": "housekeeper of the gut",
+   "source": "Deloose & Tack 2016, Am J Physiol Gastrointest Liver Physiol 310(4):G228-33, doi 10.1152/ajpgi.00212.2015",
+   "quote": "Historically this pattern was designated to be the housekeeper of the gut since disturbances in the pattern were associated with small intestinal bacterial overgrowth"
+  },
+  {
+   "id": "fed",
+   "what": "eating stops it",
+   "value": "interrupted by feeding",
+   "source": "Deloose et al. 2012, Nat Rev Gastroenterol Hepatol 9(5):271-85, doi 10.1038/nrgastro.2012.57",
+   "quote": "a cyclic, recurring motility pattern that occurs in the stomach and small bowel during fasting; it is interrupted by feeding."
+  },
+  {
+   "id": "four",
+   "what": "when the first cleaning wave comes after a meal",
+   "value": "239 minutes (standard error 23), 15 healthy people",
+   "source": "Cassilly et al. 2008, Neurogastroenterol Motil 20(4):311-9, doi 10.1111/j.1365-2982.2007.01061.x",
+   "quote": "SmartPill gastric residence time (261 +/- 22 min) correlated strongly with time to the first phase III MMC (239 +/- 23 min; r = 0.813; P < 0.01)"
+  },
+  {
+   "id": "empty",
+   "what": "what is left in the stomach after a low fat meal",
+   "value": "median 69% at 1 hour, 24% at 2 hours, 1.2% at 4 hours, 123 volunteers",
+   "source": "Tougas et al. 2000, Am J Gastroenterol 95(6):1456-62, doi 10.1111/j.1572-0241.2000.02076.x",
+   "quote": "Median values (95th percentile) for percent gastric retention at 60, 120, and 240 min were 69% (90%), 24% (60%) and 1.2% (10%) respectively."
+  },
+  {
+   "id": "big",
+   "what": "bigger meals take longer",
+   "value": "digesting pattern 168 minutes after 220 kcal, 305 after 440, 398 after 1,100; eight healthy men",
+   "source": "von Schönfeld et al. 1997, Gut 40(5):614-8, doi 10.1136/gut.40.5.614",
+   "quote": "Apart from two versus three portions (440 kcal v 660 kcal), postprandial motor activity was significantly prolonged by each 220 kcal increase in the caloric load of the lunch (168 (SEM 14), 305 (22), 298 (23), 368 (36), and 398 (38) min)"
+  },
+  {
+   "id": "solid",
+   "what": "what leaves with the wave",
+   "value": "things that don't digest",
+   "source": "Cassilly et al. 2008, Neurogastroenterol Motil 20(4):311-9, doi 10.1111/j.1365-2982.2007.01061.x",
+   "quote": "The non-digestible SmartPill given with a meal primarily empties from the stomach with the return of phase III MMCs occurring after emptying the solid-phase meal."
+  },
+  {
+   "id": "motilin",
+   "what": "what calls the wave",
+   "value": "motilin",
+   "source": "Tack et al. 2021, United European Gastroenterol J 9(6):727-34, doi 10.1002/ueg2.12097",
+   "quote": "The main hormone involved in the regulation of the MMC is motilin, a peptide hormone produced in the small intestine. Plasma motilin levels fluctuate in accordance with the phases of the MMC and reach a peak before the occurrence of a Phase III with gastric, but not with small intestinal onset."
+  },
+  {
+   "id": "three",
+   "what": "how the stomach squeezes",
+   "value": "three a minute for at least 3 minutes; then 11 a minute in the duodenum",
+   "source": "Tack et al. 2021, United European Gastroenterol J 9(6):727-34, doi 10.1002/ueg2.12097",
+   "quote": "Gastric phase III is characterized by at least 3 min of high amplitude (>50 mm Hg) antral contractions at the maximum rate of three per minute, which is followed by Phase 1 motor quiescence and propagates to a duodenal Phase 3 (11 contractions per minute for at least 3 min)."
+  },
+  {
+   "id": "cycle",
+   "what": "how often it comes back",
+   "value": "about 130 minutes",
+   "source": "Tack et al. 2021, United European Gastroenterol J 9(6):727-34, doi 10.1002/ueg2.12097",
+   "quote": "Phase I will start immediately after Phase III has stopped and this cycle will continue at intervals of approximately 130 min until the next meal is consumed."
+  },
+  {
+   "id": "cycle2",
+   "what": "the same, second source",
+   "value": "80 to 150 minutes",
+   "source": "Du et al. 2018, Sensors 18(12):4240, doi 10.3390/s18124240",
+   "quote": "The MMC repeats every 80 to 150 min"
+  },
+  {
+   "id": "bubble",
+   "what": "what makes the sound",
+   "value": "oscillating gas bubbles, radius 1.5 to 7.2 mm, 258.3 to 1,078 Hz; 24 sounds",
+   "source": "Liu et al. 2010, Chin J Physiol 53(4):245-53, doi 10.4077/cjp.2010.amk055",
+   "quote": "Freely oscillating bubbles were demonstrated clearly in both groups. Bubble radii ranged from 1.5 to 7.2 mm and frequencies from 258.3 to 1,078 Hz. The bubble frequency correlated inversely with the radius (P < 0.01)."
+  },
+  {
+   "id": "sound",
+   "what": "how much sound in each phase",
+   "value": "upper belly 59.0, 95.5, 132.8; lower belly 98.1, 127.4, 188.5 mV a minute",
+   "source": "Tomomasa et al. 1999, Am J Gastroenterol 94(2):374-81, doi 10.1111/j.1572-0241.1999.00862.x",
+   "quote": "The sound indices in the upper and lower abdomen were 59.0+/-24.8 and 98.1+/-21.6 mV/min in phase 1, 95.5+/-27.9 and 127.4+/-34.9 mV/min in phase 2, and 132.8+/-12.4 and 188.5+/-73.4 mV/min in phase 3, respectively."
+  },
+  {
+   "id": "gas",
+   "what": "why the wave is louder",
+   "value": "perhaps because the stomach pushes gas on",
+   "source": "Tomomasa et al. 1999, Am J Gastroenterol 94(2):374-81, doi 10.1111/j.1572-0241.1999.00862.x",
+   "quote": "suggest that antral contractions increase gastrointestinal sounds, perhaps by supplying gas into the intestine."
+  },
+  {
+   "id": "site",
+   "what": "where the sounds come from",
+   "value": "stomach first, then colon, then small bowel; 11 volunteers",
+   "source": "Politzer et al. 1976, Gastroenterology 71(2):282-5, PubMed 939390",
+   "quote": "It is concluded that the stomach is the most active site of production of bowel sounds, followed by the colon and then the small bowel"
+  },
+  {
+   "id": "hunger",
+   "what": "hunger scores in the quiet phase and during the stomach's wave",
+   "value": "27.4 and 62.5",
+   "source": "Tack et al. 2016, Gut 65(2):214-24, doi 10.1136/gutjnl-2014-308472",
+   "quote": "mean hunger ratings during a gastric (62.5+/-7.5) but not a duodenal (40.4+/-5.4) phase III were higher (p<0.0005) than during phase I (27.4+/-4.7) and phase II (37+/-4.5)."
+  },
+  {
+   "id": "signal",
+   "what": "the wave as a hunger signal",
+   "value": "hunger signal",
+   "source": "Tack et al. 2016, Gut 65(2):214-24, doi 10.1136/gutjnl-2014-308472",
+   "quote": "Motilin-induced gastric phase III is a hunger signal from GIT in man."
+  },
+  {
+   "id": "peaks",
+   "what": "hunger comes in peaks",
+   "value": "peaks with the stomach's wave",
+   "source": "Tack et al. 2021, United European Gastroenterol J 9(6):727-34, doi 10.1002/ueg2.12097",
+   "quote": "Peaks of hunger coincide with gastric Phase III of the migrating motor complex"
+  },
+  {
+   "id": "meal",
+   "what": "sounds after a meal",
+   "value": "the cleaning pattern disappears, the sounds don't; one volunteer, 7.12 to 45.88 sounds a minute on the lower belly",
+   "source": "Du et al. 2018, Sensors 18(12):4240, doi 10.3390/s18124240",
+   "quote": "During these four hours, the clear pattern disappears as the MMC is interrupted by food consumption, as expected. In addition, the sound index was much larger than under the fasting state."
+  },
+  {
+   "id": "people",
+   "what": "how different people are",
+   "value": "about 300 to more than 5,000 sounds in two hours, ten volunteers",
+   "source": "Du et al. 2018, Sensors 18(12):4240, doi 10.3390/s18124240",
+   "quote": "Some participants had more than 5000 BS for two hours, corresponding to 0.7 BS every second, while some only had 300 for two hours"
+  }
+ ],
+ "calc": [
+  {
+   "id": "h4",
+   "expr": "239/60",
+   "between": [
+    3.9,
+    4.1
+   ],
+   "why": "239 minutes is about four hours"
+  },
+  {
+   "id": "m3",
+   "expr": "168/60",
+   "between": [
+    2.7,
+    3.0
+   ],
+   "why": "168 minutes is about 3 hours"
+  },
+  {
+   "id": "m6",
+   "expr": "398/60",
+   "between": [
+    6.5,
+    6.7
+   ],
+   "why": "398 minutes is more than 6 hours"
+  },
+  {
+   "id": "h2",
+   "expr": "130/60",
+   "between": [
+    2.0,
+    2.3
+   ],
+   "why": "130 minutes is roughly two hours"
+  },
+  {
+   "id": "upper",
+   "expr": "132.8/59.0",
+   "between": [
+    2.2,
+    2.3
+   ],
+   "why": "upper belly: about twice as much sound (2.25 times)"
+  },
+  {
+   "id": "lower",
+   "expr": "188.5/98.1",
+   "between": [
+    1.9,
+    2.0
+   ],
+   "why": "lower belly: about twice as much sound (1.92 times)"
+  },
+  {
+   "id": "hung",
+   "expr": "62.5/27.4",
+   "between": [
+    2.2,
+    2.4
+   ],
+   "why": "hunger more than doubled (2.28 times)"
+  },
+  {
+   "id": "next",
+   "expr": "4+2",
+   "between": [
+    6,
+    6
+   ],
+   "why": "the clock on screen: the next wave around hour six"
+  },
+  {
+   "id": "next2",
+   "expr": "4+2+2",
+   "between": [
+    8,
+    8
+   ],
+   "why": "the clock on screen: and around hour eight"
+  }
+ ],
+ "allowed_numbers": [
+  {
+   "n": 0,
+   "why": "the start of the clock, your last bite"
+  },
+  {
+   "n": 1,
+   "why": "hour mark on the clock"
+  },
+  {
+   "n": 2,
+   "why": "hour mark on the clock"
+  },
+  {
+   "n": 3,
+   "why": "hour mark on the clock; list number"
+  },
+  {
+   "n": 8,
+   "why": "men in von Schonfeld 1997"
+  },
+  {
+   "n": 1997,
+   "why": "year of a paper"
+  },
+  {
+   "n": 5,
+   "why": "hour mark on the clock"
+  },
+  {
+   "n": 7,
+   "why": "hour mark on the clock"
+  },
+  {
+   "n": 69,
+   "why": "percent of the meal left after 1 hour, Tougas 2000"
+  },
+  {
+   "n": 2.1,
+   "why": "licence version"
+  },
+  {
+   "n": 4,
+   "why": "list number"
+  },
+  {
+   "n": 2021,
+   "why": "year of a paper"
+  },
+  {
+   "n": 2016,
+   "why": "year of a paper"
+  },
+  {
+   "n": 1999,
+   "why": "year of a paper"
+  },
+  {
+   "n": 2018,
+   "why": "year of a paper"
+  },
+  {
+   "n": 2010,
+   "why": "year of a paper"
+  }
+ ],
+ "atlas": "BodyParts3D 3.0 STL (The Database Center for Life Science, CC BY-SA 2.1 Japan): skin, ribs, spine, lungs, heart, great vessels, diaphragm, liver, esophagus, stomach, small and large intestine, brain. Food, gas, bubbles, hormone dots and the see-through bowel are drawn (scene/main.js) and marked ILLUSTRATION.",
+ "thumbnail": {
+  "size": [
+   1080,
+   1920
+  ],
+  "text": [
+   "WHY DOES YOUR",
+   "STOMACH",
+   "GROWL?",
+   "IT'S CLEANING"
+  ]
+ },
+ "metadata": {
+  "title": "Why Does Your Stomach Growl? It's Running a Cleaning Cycle 🧹",
+  "description": "Why does your stomach growl? Between meals, your gut runs a cleaning cycle, and you can hear it.\n\nWHERE ARE YOU ON THE CLOCK?\n• Hour 0, your last bite: eating switches the cleaning off. Your stomach grinds the food and empties it bit by bit.\n• Around hour 4: in 15 healthy people, the first cleaning wave came on average 239 minutes after a meal. In another study, a typical stomach was almost empty 4 hours after a light meal (about 1% left). Bigger meals take longer: in 8 healthy men, a 220 calorie lunch kept the small bowel in its digesting pattern for about 3 hours, and 1,100 calories for more than 6.\n• After that: the cycle repeats roughly every 2 hours (papers say about 130 minutes, or 80 to 150) until you eat again.\n\nWHAT THE WAVE DOES\nThe stomach squeezes hard, up to 3 times a minute, for at least a few minutes, and pushes out what is left, even bigger things that don't digest. Then the squeezing moves on into the small intestine. Scientists call it the migrating motor complex. Motilin, a hormone from the small intestine, peaks just before a wave that starts in the stomach. Some waves start lower down, in the intestine.\n\nWHY IT MAKES NOISE\nGas bubbles in liquid can wobble and ring. Scientists think that may be a main source of the sound. Filmed inside people, small bubbles rang high and big ones rang low. In fasting volunteers, the belly made about twice as much sound during the wave as in the quiet phase. The sounds come from the stomach and from the bowel. How noisy a belly is varies a lot: ten people who had skipped breakfast made from about 300 to more than 5,000 sounds in two hours.\n\nWHY YOU FEEL HUNGRY\nIn fasting volunteers, hunger scores averaged 62.5 during a wave that started in the stomach and 27.4 in the quiet phase. Hunger can ease between waves, but that does not mean your body needs no food.\n\nAFTER A MEAL\nYour belly can make plenty of noise then too, but the cleaning pattern is switched off.\n\nUnder 4 hours since your last bite, or over? Comment UNDER or OVER 👇\n\n#shorts #stomachgrowling #stomach #digestion #guthealth #hunger #anatomy #humanbody #science #bodyscope\n\nSources (found through PubMed):\nCassilly et al. 2008, Neurogastroenterol Motil. https://doi.org/10.1111/j.1365-2982.2007.01061.x\nTougas et al. 2000, Am J Gastroenterol. https://doi.org/10.1111/j.1572-0241.2000.02076.x\nvon Schönfeld et al. 1997, Gut. https://doi.org/10.1136/gut.40.5.614\nTack et al. 2021, United European Gastroenterol J. https://doi.org/10.1002/ueg2.12097\nTack et al. 2016, Gut. https://doi.org/10.1136/gutjnl-2014-308472\nTomomasa et al. 1999, Am J Gastroenterol. https://doi.org/10.1111/j.1572-0241.1999.00862.x\nLiu et al. 2010, Chin J Physiol. https://doi.org/10.4077/cjp.2010.amk055\nDu et al. 2018, Sensors. https://doi.org/10.3390/s18124240\nDeloose et al. 2012, Nat Rev Gastroenterol Hepatol. https://doi.org/10.1038/nrgastro.2012.57\nPolitzer et al. 1976, Gastroenterology. https://pubmed.ncbi.nlm.nih.gov/939390/\n\n3D anatomy: BodyParts3D, The Database Center for Life Science, CC BY-SA 2.1 Japan. The food, gas, bubbles, hormone dots and the see-through piece of bowel are drawn illustrations. The wave is sped up and its path is simplified. The belly sounds are computer-made. This video is shared under CC BY-SA 4.0.\n\nEducation only. Not medical advice.",
+  "tags": [
+   "stomach growling",
+   "why does my stomach growl",
+   "growling stomach",
+   "stomach noises",
+   "stomach rumbling",
+   "what causes stomach growling",
+   "hunger",
+   "migrating motor complex",
+   "motilin",
+   "digestion",
+   "how the body works",
+   "human anatomy",
+   "3d anatomy",
+   "science shorts",
+   "bodyscope"
+  ],
+  "pinned_comment": "Right now, are you UNDER or OVER 4 hours since your last bite? One word 👇"
+ }
+}

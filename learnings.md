@@ -98,6 +98,20 @@
     more.", needs captions like every other (`lint.py` now refuses a sentence without them). (j) `skin_shell.py`
     now closes the holes in the armpits (pip package pymeshfix); before that the glass body had dark splinters there.
 
+21. (New, 2027-01-02, from the stomach-growl Short) (a) Hollow organs that squeeze: `make_models.py` gives every mesh
+    point its place `s` along the way and the nearest point of the middle line `c`; the shader then moves the wall towards
+    `c` where the wave is. Anything inside (food) must be moved with the SAME formula, or it pokes through the wall.
+    (b) Never pull a whole organ inwards (`thin`): it tore the stomach off the gullet, the same fault as in the hiccup
+    video. Look at every joint between two organs in every scene, at the start, the middle and the end.
+    (c) When neighbours in one tract are faded, give them the same opacity, or the solid one ends as an open stump.
+    (d) A device that runs along the top (a clock) is a claim in every frame: "quiet phase, fasting" with the marker
+    in the "digesting" zone was wrong. (e) A headline may not drop the "can" of the sentence. (f) "Typical" needs its
+    condition: "after a light meal, big meals take longer". (g) Say in the description who the numbers come from: ten
+    FASTING people were listed under "after a meal". (h) Topics near hunger: never invite people to post how long they
+    have not eaten; ask "under or over 4 hours". (i) Rare words: a sentence in spec.json may carry "phonemes"
+    [[heard, wanted]] (`voice.py`); check the dictionary for the stress. (j) `sfx.growl` and `sfx.bubble` are new, tuned
+    like the hiccup (two taggers say "Stomach rumble"); a growl before the first word is a hook that needs no words.
+
 ## Log
 - 2026-11-28: channel planned; study done (10 vidIQ credits). Free plan = 150 credits/month, 25 left until Dec 22.
 - 2026-11-29: video 1 made (swallow a pill). No performance data yet.

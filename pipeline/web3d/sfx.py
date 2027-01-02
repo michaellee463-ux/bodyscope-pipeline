@@ -136,3 +136,44 @@ def bubbles(dur, seed=5, rate=7):
         z = min(len(x), a + len(b))
         x[a:z] += b[:z - a]
     return (x / np.abs(x).max()).astype(np.float32)
+
+
+def growl(seed=1, dur=1.5, rate=26, f_lo=170, f_hi=420, q=9, glide=.5, jit=.35, rum=.3, hum=.4, wet=.15):
+    """A stomach growl: a chain of bubbles that ring (decaying sines, big ones low), a soft hum and a little room
+    inside the belly. Tuned (2027-01-02) until two AudioSet sound taggers called it "Stomach rumble" first: use the
+    parameter sets in GROWLS."""
+    r=np.random.default_rng(seed); n=int(dur*SR); t=np.arange(n)/SR; x=np.zeros(n)
+    u=lambda a: a/dur
+    k=r.uniform(0,2*np.pi,4)
+    con=lambda v: .5+.5*np.sin(2*np.pi*(1.1*v)+k[0])*.6+.5*np.sin(2*np.pi*2.7*v+k[1])*.3
+    a=.02
+    while a<dur-.12:
+        c=np.clip(con(u(a)),0,1); f=(f_lo*(f_hi/f_lo)**c)*(1+jit*.5*r.standard_normal())
+        f=np.clip(f,90,1300); d=q/f/np.pi*(.7+.6*r.random()); m=int(min(6*d,.16)*SR); tt=np.arange(m)/SR
+        b=np.sin(2*np.pi*f*(tt+glide*tt*tt/(2*.05)*.2))*np.exp(-tt/d)*np.minimum(1,tt/.0015)*(.35+.65*r.random())
+        i=int(a*SR); z=min(n,i+m); x[i:z]+=b[:z-i]
+        a+=(1/rate)*(1-jit+2*jit*r.random())*(1.25-.5*c)
+    env=np.minimum(1,t/.18)*np.minimum(1,(dur-t)/.35)*(.55+.45*np.sin(2*np.pi*1.7*u(t)+k[2])**2)
+    f0=(70+60*np.array([con(v) for v in np.linspace(0,1,200)])); f0=np.interp(t,np.linspace(0,dur,200),f0)
+    ph=np.cumsum(f0)/SR; saw=2*(ph-np.floor(ph))-1
+    h=low(band(saw,90,700),600)
+    x=x/(np.abs(x).max()+1e-9)+hum*h/(np.abs(h).max()+1e-9)
+    nz=band(r.standard_normal(n),120,500); nz/=np.abs(nz).max(); x+=rum*nz
+    x*=env; 
+    x=low(x,1600)
+    ir=low(r.standard_normal(int(.12*SR))*np.exp(-np.arange(int(.12*SR))/SR*40),900); ir/=np.sqrt((ir**2).sum())
+    x=x+wet*np.convolve(x,ir)[:n]
+    return (x/np.abs(x).max()).astype(np.float32)
+
+
+GROWLS = [dict(rate=27.17, f_lo=99.08, f_hi=362.79, q=4.737, glide=1.2508, jit=.443, rum=.0052, hum=.1061, wet=.9659, seed=967, dur=1.5646),
+          dict(rate=27.23, f_lo=107.8, f_hi=401.9, q=4.654, glide=1.1614, jit=.5534, rum=.006, hum=.1035, wet=.6897, seed=967, dur=1.506),
+          dict(rate=26.51, f_lo=114.8, f_hi=402.6, q=5.304, glide=.753, jit=.4625, rum=.0054, hum=.0811, wet=1.069, seed=967, dur=1.4305)]
+
+
+def bubble(f, dur=.3, seed=1):
+    """One gas bubble ringing: a sine that slides up a little and dies away."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    d = dur / 5
+    return (np.sin(2 * np.pi * f * (t + .6 * t * t)) * np.exp(-t / d) * np.minimum(1, t / .002)).astype(np.float32)

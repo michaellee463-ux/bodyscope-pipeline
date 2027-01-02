@@ -172,6 +172,16 @@ def trim_edges(y):
     return fade(fade(y, int(0.008 * SR), "in"), int(0.012 * SR), "out")
 
 
+def phon(k, s):
+    """Phonemes of one sentence; a sentence may carry "phonemes": [[heard, wanted], ...] to correct a rare word."""
+    ph = k.tokenizer.phonemize(s["say"], "en-us")
+    for a, b in s.get("phonemes", []):
+        if a not in ph:
+            raise SystemExit(f"phoneme fix {a!r} not found in: {ph}")
+        ph = ph.replace(a, b)
+    return ph
+
+
 def main(ep):
     ep = Path(ep)
     spec = json.loads((ep / "spec.json").read_text())
@@ -188,7 +198,7 @@ def main(ep):
         text = s["say"]
         for p in check_text(text):
             errors.append(f"sentence {i}: {p}: {text!r}")
-        ph = k.tokenizer.phonemize(text, "en-us")
+        ph = phon(k, s)
         phon_lines.append(f"[{i}] {text}\n    {ph}")
         batches = k._split_phonemes(" ".join(ph.split()))
         if len(batches) != 1:
@@ -199,11 +209,11 @@ def main(ep):
 
     for i, s in enumerate(spec["sentences"]):
         # one call per whole sentence; no extra pauses added by the library
-        y, sr = k.create(s["say"], voice=VOICE, speed=SPEED, lang="en-us",
+        y, sr = k.create(phon(k, s) if s.get("phonemes") else s["say"], is_phonemes=bool(s.get("phonemes")), voice=VOICE, speed=SPEED, lang="en-us",
                          trim=True, sentence_pause=0.0, clause_pause=0.0)
         assert sr == SR
         y = trim_edges(y.astype(np.float32))
-        ph = k.tokenizer.phonemize(s["say"], "en-us")
+        ph = phon(k, s)
         y, comma_log = lengthen_commas(y, comma_targets(s["say"]), ph)
         lufs = meter.integrated_loudness(np.pad(y, (0, max(0, int(0.45 * SR) - len(y)))))
         gain_db = float(np.clip(SENTENCE_LEVEL_LUFS - lufs, -12, 12))
